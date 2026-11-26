@@ -20,6 +20,8 @@ _SECRET_FIELDS = (
     "db_password",
     "openai_api_key",
     "anthropic_api_key",
+    "erp_token",
+    "webhook_secret",
 )
 
 
@@ -115,6 +117,17 @@ class Settings(BaseSettings):
     # Review decision: critical values found on the page with a lower confidence than this go
     # to a person (chosen on the dev split with evals/calibrate.py).
     review_threshold: float = Field(0.9, ge=0.0, le=1.0)
+
+    # Delivery of accepted documents. The ERP adapter speaks the NetSuite REST record API; the
+    # bundled demo ERP implements the subset it uses. An empty webhook URL turns webhooks off.
+    erp_provider: Literal["none", "netsuite"] = "none"
+    erp_base_url: str = "http://demo-erp:8200"
+    erp_token: SecretStr = SecretStr("")
+    erp_timeout_s: float = Field(20.0, ge=1, le=300)
+    # How often the worker refreshes the master data from the ERP (0: never).
+    erp_sync_interval_s: int = Field(900, ge=0, le=86_400)
+    webhook_url: str = ""
+    webhook_secret: SecretStr = SecretStr("")
 
     # Data retention (CLI purge): documents older than this many days.
     retention_days: int = Field(365, ge=1, le=3650)

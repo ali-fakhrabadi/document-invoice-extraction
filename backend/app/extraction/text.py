@@ -59,8 +59,9 @@ def read_pdf(path: str, languages: str) -> dict[str, Any]:
                         result = _text_layer_page(plumber.pages[index]) | {"source": "text_layer"}
                         image = page.render(scale=PREVIEW_DPI / 72).to_pil()
                     else:
-                        image = page.render(scale=OCR_DPI / 72, grayscale=True).to_pil()
-                        result = ocr_page(image, languages) | {"source": "ocr"}
+                        scan = page.render(scale=OCR_DPI / 72, grayscale=True).to_pil()
+                        result = ocr_page(scan, languages) | {"source": "ocr"}
+                        image = result.pop("image")
                     previews.append(_preview(image))
                 finally:
                     page.close()
@@ -88,7 +89,7 @@ def read_image(path: str, languages: str) -> dict[str, Any]:
                     Image.Resampling.LANCZOS,
                 )
             result = ocr_page(frame, languages) | {"source": "ocr"}
-            previews.append(_preview(frame))
+            previews.append(_preview(result.pop("image")))
             result["page_no"] = index + 1
             result["duration_ms"] = int((time.perf_counter() - started) * 1000)
             pages.append(result)

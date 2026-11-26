@@ -147,6 +147,19 @@ class PageTextOut(BaseModel):
     lines: list[TextLine]
 
 
+def _schema_order(doc_type: str, data: dict[str, Any]) -> dict[str, Any]:
+    """Fields in the order the document type's schema lists them (PostgreSQL's JSONB does not
+    keep key order)."""
+    from app.extraction import schema as schemas
+
+    spec = schemas.registry().get(doc_type)
+    if spec is None:
+        return data
+    order = [f.name for f in spec.fields] + [t.name for t in spec.tables]
+    ordered = {key: data[key] for key in order if key in data}
+    return ordered | {k: v for k, v in data.items() if k not in ordered}
+
+
 class ExtractionOut(BaseModel):
     id: uuid.UUID
     version: int
@@ -175,7 +188,7 @@ class ExtractionOut(BaseModel):
             status=run.status,
             doc_type=run.doc_type,
             classification=run.classification,
-            data=run.data,
+            data=_schema_order(run.doc_type, run.data),
             evidence=run.evidence,
             provider=run.provider,
             model=run.model,
@@ -226,3 +239,16 @@ class MasterDataBundle(BaseModel):
     purchase_orders: list[dict[str, Any]] | None = Field(None, max_length=100_000)
     goods_receipts: list[dict[str, Any]] | None = Field(None, max_length=100_000)
     companies: list[dict[str, Any]] | None = Field(None, max_length=1_000)
+
+
+class DeliveryOut(ORM):
+    target: str
+    status: str
+    attempts: int
+    external_id: str | None
+    remote_id: str | None
+    http_status: int | None
+    last_error: str | None
+    delivered_at: datetime | None
+    created_at: datetime
+    updated_at: datetime

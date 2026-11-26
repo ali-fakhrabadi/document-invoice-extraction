@@ -123,12 +123,12 @@ def main() -> None:
     detail: dict[str, Any] = {}
     while time.monotonic() - started < args.timeout:
         _, detail = client.json("GET", f"/api/v1/documents/{doc_id}")
-        if detail["status"] in ("auto_accepted", "needs_review", "failed"):
+        if detail["status"] in ("auto_accepted", "needs_review", "exported", "failed"):
             break
         time.sleep(1.0)
     elapsed = time.monotonic() - started
     check(
-        detail.get("status") in ("auto_accepted", "needs_review"),
+        detail.get("status") in ("auto_accepted", "needs_review", "exported"),
         f"inspected, read, extracted and validated in {elapsed:.1f} s ({detail.get('status')})",
     )
     check(detail["page_count"] == 1, "page count 1")

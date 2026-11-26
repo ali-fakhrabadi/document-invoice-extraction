@@ -32,13 +32,20 @@ from app.db.session import session_scope
 from app.extraction import pipeline
 from app.extraction.providers import ProviderError, make_provider
 from app.intake import storage
-from app.services import audit, jobs, validation
+from app.integrations.netsuite import DeliveryError
+from app.services import audit, deliveries, jobs, validation
 from app.services import extraction as store
 from app.worker.inspect import InspectionError
 from app.worker.sandbox import run_inspection, run_task
 
 log = logging.getLogger("extract.worker")
 SWEEP_INTERVAL_S = 300
+# Status while a job of this kind runs; delivery jobs leave the status alone.
+PROCESSING = {
+    JobKind.INSPECT: DocumentStatus.PREPROCESSING,
+    JobKind.READ_TEXT: DocumentStatus.PREPROCESSING,
+    JobKind.EXTRACT: DocumentStatus.EXTRACTING,
+}
 
 
 class JobFailed(Exception):
@@ -69,12 +76,8 @@ class Worker:
             if claimed is None:
                 return False
             document = db.get(Document, claimed.document_id)
-            if document is not None:
-                document.status = (
-                    DocumentStatus.EXTRACTING
-                    if claimed.kind == JobKind.EXTRACT
-                    else DocumentStatus.PREPROCESSING
-                )
+            if document is not None and claimed.kind in PROCESSING:
+                document.status = PROCESSING[claimed.kind]
         started = time.perf_counter()
         context = {
             "job_id": str(claimed.id),
@@ -88,6 +91,8 @@ class Worker:
             JobKind.INSPECT: self._inspect,
             JobKind.READ_TEXT: self._read_text,
             JobKind.EXTRACT: self._extract,
+            JobKind.DELIVER_WEBHOOK: self._deliver,
+            JobKind.PUSH_ERP: self._deliver,
         }[claimed.kind]
         try:
             handler(claimed, started)
@@ -260,6 +265,10 @@ class Worker:
                 else DocumentStatus.NEEDS_REVIEW
             )
             routed.update(route=decision.route, reasons=decision.reasons)
+            if decision.route == "auto_accept":
+                routed["deliveries"] = deliveries.queue_for(
+                    db, self.settings, document, claimed.correlation_id
+                )
 
         self._finish(
             claimed,
@@ -281,7 +290,28 @@ class Worker:
         if routed:
             log.info("document routed", extra={"job_id": str(claimed.id)} | routed)
 
+    def _deliver(self, claimed: jobs.Claimed, started: float) -> None:
+        try:
+            with session_scope() as db:
+                deliveries.deliver(
+                    db, self.settings, claimed.document_id, claimed.kind, claimed.attempt,
+                    claimed.correlation_id,
+                )  # fmt: skip
+                duration_ms = int((time.perf_counter() - started) * 1000)
+                if not jobs.complete(db, claimed.id, self.worker_id, duration_ms):
+                    log.warning("job no longer held", extra={"job_id": str(claimed.id)})
+        except DeliveryError as exc:
+            raise JobFailed(exc.code, exc.message, permanent=not exc.transient) from exc
+
     def _failed(self, claimed: jobs.Claimed, exc: JobFailed) -> None:
+        if claimed.kind not in PROCESSING:
+            # A failed delivery is recorded on the delivery row; the document stays accepted.
+            with session_scope() as db:
+                dead = jobs.fail(db, self.settings, claimed.id, self.worker_id,
+                                 f"{exc.code}: {exc.message}", permanent=exc.permanent)  # fmt: skip
+            log.warning("delivery failed", extra={"job_id": str(claimed.id), "code": exc.code,
+                                                  "dead": dead})  # fmt: skip
+            return
         with session_scope() as db:
             dead = jobs.fail(
                 db,
@@ -333,18 +363,33 @@ class Worker:
         if removed:
             log.info("page images of deleted documents removed", extra={"documents": removed})
 
+    def sync_master(self) -> None:
+        """Refresh the master data from the ERP (when one is configured)."""
+        try:
+            with session_scope() as db:
+                counts = deliveries.sync_master(db, self.settings)
+            if counts:
+                log.info("master data synced from the ERP", extra=counts)
+        except DeliveryError as exc:
+            log.warning("master data sync failed", extra={"code": exc.code})
+
     def run(self) -> None:
         signal.signal(signal.SIGTERM, self._stop)
         signal.signal(signal.SIGINT, self._stop)
         threading.Thread(target=self._beat, name="heartbeat", daemon=True).start()
         log.info("worker started", extra={"worker_id": self.worker_id})
         last_sweep = 0.0
+        last_sync = -1e9
+        sync_every = self.settings.erp_sync_interval_s
         while not self.stopping:
             try:
                 busy = self.run_once()
                 if not busy and time.monotonic() - last_sweep > SWEEP_INTERVAL_S:
                     self.sweep()
                     last_sweep = time.monotonic()
+                if not busy and sync_every and time.monotonic() - last_sync > sync_every:
+                    last_sync = time.monotonic()
+                    self.sync_master()
             except Exception:
                 log.exception("worker round failed")
                 busy = False

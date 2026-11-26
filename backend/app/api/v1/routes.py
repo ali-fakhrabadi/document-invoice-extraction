@@ -7,10 +7,11 @@ also reprocesses and deletes.
 from __future__ import annotations
 
 import uuid
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, File, Query, Response, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core import ratelimit
@@ -24,10 +25,12 @@ from app.core.deps import (
     require_role,
 )
 from app.core.errors import Conflict, NotFound, Unprocessable
-from app.db.models import DocumentStatus, JobKind, Role, Source, User
+from app.db.models import Document, DocumentStatus, JobKind, Role, Source, User
 from app.intake import storage
+from app.integrations import exports
 from app.schemas import (
     CorrectionOut,
+    DeliveryOut,
     DocumentDetail,
     DocumentOut,
     ExtractionOut,
@@ -44,7 +47,7 @@ from app.schemas import (
     TokenResponse,
     UploadResponse,
 )
-from app.services import audit, auth, documents, jobs, master, review
+from app.services import audit, auth, deliveries, documents, jobs, master, review
 from app.services import extraction as extraction_store
 
 router = APIRouter()
@@ -312,3 +315,67 @@ def replace_master_data(body: MasterDataBundle, principal: Admin, db: Db, ip: Ip
         raise Unprocessable(str(exc)) from exc
     audit.record(db, "master_data.replaced", actor_user_id=principal.user_id, ip=ip, details=counts)
     return counts
+
+
+# --- exports and deliveries ------------------------------------------------------------------
+_EXPORTABLE = (DocumentStatus.APPROVED, DocumentStatus.AUTO_ACCEPTED, DocumentStatus.EXPORTED)
+
+
+@router.get("/documents/{document_id}/export.json", tags=["exports"])
+def export_document(document_id: uuid.UUID, _: Viewer, db: Db) -> JSONResponse:
+    """The document as the webhook delivers it: canonical values, findings, provenance."""
+    document = documents.get(db, document_id)
+    body = exports.envelope(document, extraction_store.current(db, document_id))
+    return JSONResponse(
+        body,
+        headers={
+            "Content-Disposition": f'attachment; filename="{document.display_reference}.json"'
+        },
+    )
+
+
+def _accepted(db: Session, doc_type: str | None, limit: int) -> list[tuple[Any, Any]]:
+    query = select(Document).where(Document.status.in_(_EXPORTABLE))
+    if doc_type:
+        query = query.where(Document.doc_type == doc_type)
+    rows = db.scalars(query.order_by(Document.created_at, Document.id).limit(limit))
+    return [(document, extraction_store.current(db, document.id)) for document in rows]
+
+
+@router.get("/exports/documents.csv", tags=["exports"], response_class=PlainTextResponse)
+def export_documents_csv(
+    _: Viewer,
+    db: Db,
+    doc_type: str | None = None,
+    limit: Annotated[int, Query(ge=1, le=5000)] = 1000,
+) -> PlainTextResponse:
+    """Accepted documents (approved, accepted automatically or exported), one row each."""
+    return PlainTextResponse(
+        exports.headers_csv(_accepted(db, doc_type, limit)),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="documents.csv"'},
+    )
+
+
+@router.get("/exports/line-items.csv", tags=["exports"], response_class=PlainTextResponse)
+def export_lines_csv(
+    _: Viewer,
+    db: Db,
+    doc_type: str | None = None,
+    limit: Annotated[int, Query(ge=1, le=5000)] = 1000,
+) -> PlainTextResponse:
+    """The line items of accepted documents, one row per line."""
+    return PlainTextResponse(
+        exports.lines_csv(_accepted(db, doc_type, limit)),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="line-items.csv"'},
+    )
+
+
+@router.get(
+    "/documents/{document_id}/deliveries", response_model=list[DeliveryOut], tags=["exports"]
+)
+def document_deliveries(document_id: uuid.UUID, _: Viewer, db: Db) -> list[DeliveryOut]:
+    """Webhook and ERP deliveries of the document: status, attempts, the ERP record."""
+    documents.get(db, document_id)
+    return [DeliveryOut.model_validate(d) for d in deliveries.for_document(db, document_id)]

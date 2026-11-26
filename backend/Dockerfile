@@ -31,14 +31,15 @@ WORKDIR /app
 # API and worker. One image; the worker runs `python -m app.worker.main`.
 FROM base AS runtime
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin app \
-    && mkdir -p /data/documents /data/derived \
-    && chown 10001:10001 /data/documents /data/derived \
-    && chmod 750 /data/documents /data/derived
+    && mkdir -p /data/documents /data/derived /data/erp \
+    && chown 10001:10001 /data/documents /data/derived /data/erp \
+    && chmod 750 /data/documents /data/derived /data/erp
 COPY --from=deps /opt/venv /opt/venv
 WORKDIR /app
 COPY alembic.ini ./
 COPY alembic ./alembic
 COPY app ./app
+COPY erp_demo ./erp_demo
 ENV PATH=/opt/venv/bin:$PATH
 USER 10001
 EXPOSE 8000

@@ -176,3 +176,36 @@ window or the vendor only in the footer; the prompt rule did not fix that, so ph
 - Found while testing: the integration fixture did not empty the new tables, so master data
   of one test leaked into the next; deleting a processed document returned 500 (fixed in
   phase 3's last commit, see above).
+
+## 2026-11-27: phase 5, exports, deliveries and the review screen
+
+- Exports: the document JSON envelope (also the webhook body), documents and line-items CSV
+  with spreadsheet formulas neutralised.
+- Deliveries as jobs in the existing queue (retries, backoff, dead jobs): a webhook signed with
+  HMAC-SHA256 (timestamped, idempotency key) and an ERP push through an adapter for the NetSuite
+  REST record API: vendor bills and vendor credits upserted by external ID, so retries and
+  later corrections update the same record; vendors, purchase orders and item receipts read
+  back as master data (synced by the worker every 15 minutes). One delivery row per extraction
+  version and target; a document that reached every target is `exported`. Migration `0004`.
+- Demo ERP (`backend/erp_demo`): a separate service with its own storage and tokens, the subset
+  of the NetSuite REST API the adapter uses, a webhook inbox that checks signatures, and fault
+  injection. The adapter has not been run against a real NetSuite account.
+- Review screen (React, TypeScript, Vite, the lead project's setup): document list with upload
+  and live status, review queue with reasons, review page with the page image and the evidence
+  of the selected field highlighted, findings, editable fields and line items, approve and
+  reject, deliveries and corrections, JSON and CSV downloads.
+- OCR page previews are now the cropped and deskewed page the OCR read (with the table rules
+  kept), so highlighted evidence lines up with the image; field order follows the schema.
+- Tests: 199 backend tests (90 % coverage), including deliveries end to end against the demo ERP
+  in-process (ERP outage retried, vendor unknown to the ERP failing visibly, correction after
+  export updating the same bill); 10 frontend tests (76 % statements); 221 dataset and
+  evaluation tests.
+- Live on lab host `24.179`: the demo ERP seeded with the dataset's 25 vendors, 38 purchase
+  orders and 38 goods receipts and synced into the service. A clean dev invoice (`doc-083`) was
+  extracted with every field correct, accepted automatically, delivered by webhook (signature
+  valid) and created as vendor bill 9001 in the demo ERP. A dev invoice from a vendor outside the
+  vendor master (`doc-043`) went to review for that reason, and for a misread VAT base the rules
+  caught.
+- Found while testing: the evaluation runner did not treat `exported` as finished and waited
+  for its timeout (fixed); the remote SSH session drops long quiet commands (runs now go to the
+  background on the host).

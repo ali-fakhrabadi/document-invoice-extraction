@@ -98,6 +98,7 @@ def test_a_clean_known_invoice_is_accepted_automatically(
         "auto_accepted", "auto_accept", [], [],
     )  # fmt: skip
     assert run["data"]["invoice_date"] == "2026-11-02"  # printed form parsed by the service
+    assert list(run["data"])[:3] == ["invoice_number", "invoice_date", "due_date"]  # schema order
 
 
 def test_findings_send_documents_to_review(

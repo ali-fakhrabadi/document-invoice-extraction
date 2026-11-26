@@ -35,6 +35,9 @@ from metrics import (  # noqa: E402
     summarise_routing,
 )
 
+# Statuses after which nothing more happens without a person (an accepted document may
+# already have been delivered and be "exported" by the time it is looked at).
+DONE = {"extracted", "auto_accepted", "needs_review", "approved", "rejected", "exported", "failed"}
 TYPES = {".pdf": "application/pdf", ".tif": "image/tiff", ".jpg": "image/jpeg", ".png": "image/png"}
 
 
@@ -103,12 +106,12 @@ def run_one(
     detail: dict[str, Any] = {}
     while time.monotonic() - started < timeout:
         detail = api.call("GET", f"/api/v1/documents/{doc_id}")
-        if detail["status"] in ("extracted", "auto_accepted", "needs_review", "failed"):
+        if detail["status"] in DONE:
             break
         time.sleep(2)
     wall_s = round(time.monotonic() - started, 1)
     extraction = None
-    if detail.get("status") in ("extracted", "auto_accepted", "needs_review"):
+    if detail.get("status") in DONE and detail.get("status") != "failed":
         extraction = api.call("GET", f"/api/v1/documents/{doc_id}/extraction")
     jobs = {j["kind"]: j["duration_ms"] for j in detail.get("jobs", []) if j["status"] == "done"}
     return {

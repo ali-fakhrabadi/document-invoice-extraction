@@ -5,10 +5,11 @@ JSON with an LLM: upload, OCR for scans, schema-validated extraction, accounting
 VAT, dates, duplicates, PO match), human review for low-confidence fields, and export or ERP push.
 Independent reference project; synthetic data only.
 
-> **Status: phase 4 of 8.** Intake, the sandboxed worker, the synthetic labelled dataset, the
-> extraction pipeline and validation with human review are done and tested. Exports, the ERP
-> adapters and the review screen follow; see [the implementation plan](docs/implementation-plan.md)
-> and [the progress log](docs/progress-log.md).
+> **Status: phase 5 of 8.** Intake, the sandboxed worker, the synthetic labelled dataset, the
+> extraction pipeline, validation with human review, exports, the ERP and webhook deliveries
+> and the review screen are done and tested. The benchmark on the test split, documentation and
+> presentation follow; see [the implementation plan](docs/implementation-plan.md) and
+> [the progress log](docs/progress-log.md).
 
 ## What works now
 
@@ -42,6 +43,14 @@ Independent reference project; synthetic data only.
   every critical value was found on the page with enough confidence; everything else goes to a
   review queue, where a person approves with corrections (stored per field) or rejects.
   Details: [docs/validation-and-review.md](docs/validation-and-review.md).
+- **Review screen** (React): document list with upload, review queue with reasons, and a
+  review page that highlights each value on the page image next to the fields, the rule
+  findings, editable values and line items, approve and reject.
+- **Exports and deliveries:** JSON and CSV downloads (formula-safe), a webhook signed with
+  HMAC-SHA256, and a push to the ERP through an adapter for the NetSuite REST record API
+  (vendor bills and credits upserted by external ID, vendor master and purchase orders read
+  back). A bundled demo ERP stands in for NetSuite. Details:
+  [docs/exports-and-integrations.md](docs/exports-and-integrations.md).
 
 ## Evaluation dataset
 
@@ -59,6 +68,7 @@ scripts/init-secrets.sh      # once: ./secrets (Docker secrets, git-ignored)
 cp .env.example .env         # model host, web port
 docker compose up -d --build --wait
 scripts/create-demo-users.sh
+scripts/seed-demo-erp.sh     # vendors, purchase orders, goods receipts into the demo ERP
 python3 scripts/smoke.py --base-url http://127.0.0.1:8080 \
     --email rita.reviewer@ledgerline.example --password-file secrets/demo_password
 ```
@@ -81,7 +91,9 @@ web entry point passed.
 |---|---|
 | `backend/app` | FastAPI app: `api/`, `core/` (config, auth, errors, logging), `db/`, `intake/` (type detection, storage), `services/` (documents, jobs, audit, auth), `worker/` (queue loop, sandbox, inspection) |
 | `backend/tests` | unit and integration tests |
-| `deploy/` | PostgreSQL role setup, the web entry point (nginx) |
+| `backend/erp_demo` | the demo ERP (NetSuite-shaped API subset, webhook inbox) |
+| `frontend/` | the review screen (React, TypeScript, Vite) behind unprivileged nginx |
+| `deploy/` | PostgreSQL role setup |
 | `evals/` | dataset generator and renderer, the dataset (`evals/dataset/`), its tests |
 | `scripts/` | secrets, demo users, lock files, checks, smoke test |
 | `docs/` | plan, progress log, deployment, evaluation (dataset statistics) |

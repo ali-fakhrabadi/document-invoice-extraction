@@ -3,6 +3,7 @@
     python -m app.cli create-user --email ops@example.com --role admin
     python -m app.cli set-password --email ops@example.com   # also signs the user out
     python -m app.cli purge --dry-run                         # retention: old documents
+    python -m app.cli sync-master                             # master data from the ERP now
 
 Passwords are read from EXTRACT_CLI_PASSWORD or prompted for; never accepted as arguments.
 """
@@ -68,6 +69,15 @@ def purge(args: argparse.Namespace) -> None:
     print(f"{verb} {len(rows)} documents older than {cutoff:%Y-%m-%d}")
 
 
+def sync_master(_args: argparse.Namespace) -> None:
+    """Pull vendors, purchase orders and goods receipts from the configured ERP now."""
+    from app.services import deliveries
+
+    with session_scope() as db:
+        counts = deliveries.sync_master(db, get_settings())
+    print(counts or "no ERP configured (EXTRACT_ERP_PROVIDER=none)")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m app.cli")
     sub = parser.add_subparsers(required=True)
@@ -79,6 +89,8 @@ def main() -> None:
     p = sub.add_parser("set-password")
     p.add_argument("--email", required=True)
     p.set_defaults(func=set_password)
+    p = sub.add_parser("sync-master")
+    p.set_defaults(func=sync_master)
     p = sub.add_parser("purge")
     p.add_argument("--dry-run", action="store_true")
     p.set_defaults(func=purge)

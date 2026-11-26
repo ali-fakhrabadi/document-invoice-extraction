@@ -52,6 +52,12 @@ x-app-env: &app-env
   EXTRACT_LLM_NUM_THREAD: ${EXTRACT_LLM_NUM_THREAD:-}
   EXTRACT_LLM_TIMEOUT_S: ${EXTRACT_LLM_TIMEOUT_S:-300}
   EXTRACT_REVIEW_THRESHOLD: ${EXTRACT_REVIEW_THRESHOLD:-0.9}
+  # Deliveries: the bundled demo ERP (NetSuite-shaped) and its webhook inbox by default.
+  EXTRACT_ERP_PROVIDER: ${EXTRACT_ERP_PROVIDER:-netsuite}
+  EXTRACT_ERP_BASE_URL: ${EXTRACT_ERP_BASE_URL:-http://demo-erp:8200}
+  EXTRACT_ERP_TOKEN_FILE: /run/secrets/erp_token
+  EXTRACT_WEBHOOK_URL: ${EXTRACT_WEBHOOK_URL:-http://demo-erp:8200/sink/webhook}
+  EXTRACT_WEBHOOK_SECRET_FILE: /run/secrets/webhook_secret
   EXTRACT_ANTHROPIC_MODEL: ${EXTRACT_ANTHROPIC_MODEL:-claude-sonnet-5-5}
   EXTRACT_OPENAI_MODEL: ${EXTRACT_OPENAI_MODEL:-gpt-4.1-mini}
   EXTRACT_OLLAMA_BASE_URL: ${EXTRACT_OLLAMA_BASE_URL:-http://ollama:11434}
@@ -63,6 +69,8 @@ x-app-secrets: &app-secrets
   - jwt_secret
   - openai_api_key
   - anthropic_api_key
+  - erp_token
+  - webhook_secret
 
 services:
   postgres:
@@ -162,12 +170,40 @@ services:
         # OCR runs in a child process limited to EXTRACT_OCR_MEMORY_MB (1280 MB by default).
         limits: {cpus: "2.0", memory: 2G}
 
+  # Stand-in for the ERP: a subset of the NetSuite REST record API (vendors, purchase orders,
+  # item receipts, vendor bills by external ID) plus a signed-webhook inbox. Its own storage
+  # and tokens; reachable on the internal network only. Seed: scripts/seed-demo-erp.sh
+  demo-erp:
+    <<: *hardened
+    image: ${EXTRACT_API_IMAGE:-invoice-extraction-api:local}
+    command: [uvicorn, erp_demo.app:app, --host, 0.0.0.0, --port, "8200", --no-server-header]
+    environment:
+      ERP_DEMO_DB: /data/erp/erp.sqlite3
+      ERP_DEMO_TOKEN_FILE: /run/secrets/erp_token
+      ERP_DEMO_ADMIN_TOKEN_FILE: /run/secrets/erp_admin_token
+      ERP_DEMO_WEBHOOK_SECRET_FILE: /run/secrets/webhook_secret
+    secrets: [erp_token, erp_admin_token, webhook_secret]
+    volumes: [erp-data:/data/erp]
+    tmpfs: [/tmp]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8200/health', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 192M}
+
   # Public entry point: the web app and /api/.
   web:
     <<: *hardened
     image: ${EXTRACT_WEB_IMAGE:-invoice-extraction-web:local}
     build:
-      context: ./deploy/web
+      context: ./frontend
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
     tmpfs:
       - /tmp
       - /var/cache/nginx:uid=101,gid=101
@@ -228,6 +264,7 @@ volumes:
   postgres-data:
   documents:
   derived:
+  erp-data:
   ollama-data:
 
 networks:
@@ -242,3 +279,6 @@ secrets:
   jwt_secret: {file: ./secrets/jwt_secret}
   openai_api_key: {file: ./secrets/openai_api_key}
   anthropic_api_key: {file: ./secrets/anthropic_api_key}
+  erp_token: {file: ./secrets/erp_token}
+  erp_admin_token: {file: ./secrets/erp_admin_token}
+  webhook_secret: {file: ./secrets/webhook_secret}

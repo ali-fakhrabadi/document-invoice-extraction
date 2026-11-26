@@ -81,6 +81,8 @@ class JobKind(enum.StrEnum):
     INSPECT = "inspect"
     READ_TEXT = "read_text"
     EXTRACT = "extract"
+    DELIVER_WEBHOOK = "deliver_webhook"
+    PUSH_ERP = "push_erp"
 
 
 class JobStatus(enum.StrEnum):
@@ -254,6 +256,35 @@ class Correction(Base):
     new_value: Mapped[Any] = mapped_column(JSONB, nullable=True)
     user_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Delivery(Base):
+    """One delivery of one extraction version to one target (the webhook or the ERP). The job
+    queue retries it; this row is what people see: status, attempts, the remote record."""
+
+    __tablename__ = "deliveries"
+    __table_args__ = (UniqueConstraint("extraction_id", "target"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
+    extraction_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("extractions.id", ondelete="CASCADE")
+    )
+    target: Mapped[str] = mapped_column(String(20))  # webhook | erp
+    status: Mapped[str] = mapped_column(String(20))  # pending | delivered | skipped | failed
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    external_id: Mapped[str | None] = mapped_column(String(120))
+    remote_id: Mapped[str | None] = mapped_column(String(120))
+    http_status: Mapped[int | None] = mapped_column(Integer)
+    last_error: Mapped[str | None] = mapped_column(String(300))
+    payload_sha256: Mapped[str | None] = mapped_column(String(64))
+    delivered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, onupdate=utcnow
+    )
 
 
 class MasterRecord(Base):

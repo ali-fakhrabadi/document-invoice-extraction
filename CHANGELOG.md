@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 - phase 5 (unreleased)
+
+- Exports: document JSON envelope, documents and line-items CSV with formula neutralisation.
+- Deliveries as queued jobs: HMAC-signed webhook; ERP push through a NetSuite REST record API
+  adapter (vendor bills and credits upserted by external ID); master data synced from the ERP;
+  delivery records per version and target; `exported` status.
+- Demo ERP service (NetSuite-shaped subset, webhook inbox, fault injection).
+- Review screen: documents with upload, review queue, page viewer with evidence highlights,
+  editable fields and line items, approve and reject, deliveries and corrections.
+
 ## 0.4.0 - phase 4 (unreleased)
 
 - Validation rules (the dataset's 15-code contract plus swapped-party checks), VAT ID and IBAN

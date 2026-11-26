@@ -17,7 +17,7 @@ from app.core.config import Settings
 from app.core.errors import Conflict, Unprocessable
 from app.db.models import Correction, Document, DocumentStatus, Extraction
 from app.extraction import schema as schemas
-from app.services import audit, documents
+from app.services import audit, deliveries, documents
 from app.services import extraction as store
 from app.services.validation import evaluate
 
@@ -25,6 +25,7 @@ REVIEWABLE = {
     DocumentStatus.NEEDS_REVIEW,
     DocumentStatus.AUTO_ACCEPTED,
     DocumentStatus.EXTRACTED,
+    DocumentStatus.EXPORTED,
 }
 
 
@@ -132,6 +133,7 @@ def approve(
             )
         )
     document.status = DocumentStatus.APPROVED
+    queued = deliveries.queue_for(db, settings, document, correlation_id)
     audit.record(
         db,
         "document.approved",
@@ -141,6 +143,7 @@ def approve(
         details={
             "corrections": len(changed),
             "open_findings": [f.code for f in findings],
+            "deliveries": queued,
             "note": (note or "")[:200],
         },
     )

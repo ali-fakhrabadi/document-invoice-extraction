@@ -13,7 +13,7 @@ random() {
     openssl rand -base64 48 | tr '+/' '-_' | tr -d '=\n'
 }
 for name in postgres_superuser_password db_owner_password db_app_password jwt_secret \
-    demo_password; do
+    demo_password erp_token erp_admin_token webhook_secret; do
     if [ ! -s "secrets/$name" ]; then
         random > "secrets/$name"
         echo "created secrets/$name"

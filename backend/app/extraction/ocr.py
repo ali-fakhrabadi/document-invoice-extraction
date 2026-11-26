@@ -173,6 +173,11 @@ def clear_dark_borders(gray: Image.Image) -> Image.Image:
 
 
 def prepare(image: Image.Image) -> tuple[Image.Image, float]:
+    ocr_image, angle, _display = prepare_with_display(image)
+    return ocr_image, angle
+
+
+def prepare_with_display(image: Image.Image) -> tuple[Image.Image, float, Image.Image]:
     """Photos: crop to the paper, enlarge narrow crops, clear the background left at the edges.
     Scans: erase table rules. Both: remove skew, stretch contrast."""
     gray, photo = crop_to_paper(image.convert("L"))
@@ -189,7 +194,9 @@ def prepare(image: Image.Image) -> tuple[Image.Image, float]:
     if angle:
         gray = gray.rotate(angle, resample=Image.Resampling.BICUBIC, expand=True, fillcolor=255)
     gray = ImageOps.autocontrast(gray, cutoff=1)
-    return (gray if photo else remove_rules(gray)), angle
+    # The display image has the same geometry as the OCR image (same crop and rotation), so
+    # line boxes fit it, but keeps the table rules a person expects to see.
+    return (gray if photo else remove_rules(gray)), angle, gray
 
 
 def ocr_page(image: Image.Image, languages: str = "eng+deu", psm: int = 6) -> dict[str, Any]:
@@ -197,7 +204,7 @@ def ocr_page(image: Image.Image, languages: str = "eng+deu", psm: int = 6) -> di
     import pytesseract
 
     os.environ.setdefault("OMP_THREAD_LIMIT", "1")
-    prepared, angle = prepare(image)
+    prepared, angle, display = prepare_with_display(image)
     data = pytesseract.image_to_data(
         prepared,
         lang=languages,
@@ -218,4 +225,7 @@ def ocr_page(image: Image.Image, languages: str = "eng+deu", psm: int = 6) -> di
         "mean_conf": round(sum(confs) / len(confs), 1) if confs else 0.0,
         "skew_deg": angle,
         "words": len(words),
+        # The line boxes are fractions of this image (cropped and deskewed); the page preview is
+        # made from it, so highlighted evidence lines up with what the reviewer sees.
+        "image": display,
     }
