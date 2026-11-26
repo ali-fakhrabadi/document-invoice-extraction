@@ -1,0 +1,235 @@
+# Invoice and document data extraction - Docker Compose stack.
+#
+#   scripts/init-secrets.sh          # once: generate ./secrets (Docker secrets, never in Git)
+#   cp .env.example .env             # set the model host and the web port
+#   docker compose up -d --build     # migrate, then start everything
+#   scripts/create-demo-users.sh     # demo accounts (admin, reviewer, viewer)
+#
+# Flow: upload (web / API) -> api (file stored by SHA-256, document + job in one transaction)
+#   -> worker (claims the job; parses the file in a sandboxed child process) -> PostgreSQL.
+#
+# Networks:
+#   backend  internal only, no internet: PostgreSQL, API, worker.
+#   edge     the published web port and outbound traffic to the model host.
+#
+# Database roles (deploy/postgres/initdb, on first start):
+#   postgres superuser (admin only), extraction_owner (migrations), extraction_app (API, worker).
+
+name: invoice-extraction
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+# Every long-running service: read-only root filesystem, no capabilities, no privilege
+# escalation, bounded logs.
+x-hardened: &hardened
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  logging: *default-logging
+
+x-app-env: &app-env
+  EXTRACT_ENVIRONMENT: ${EXTRACT_ENVIRONMENT:-production}
+  EXTRACT_LOG_LEVEL: ${EXTRACT_LOG_LEVEL:-INFO}
+  EXTRACT_DB_HOST: postgres
+  EXTRACT_DB_NAME: extraction
+  EXTRACT_DB_USER: extraction_app
+  EXTRACT_DB_PASSWORD_FILE: /run/secrets/db_app_password
+  EXTRACT_JWT_SECRET_FILE: /run/secrets/jwt_secret
+  EXTRACT_TRUST_PROXY_HEADERS: "true"
+  EXTRACT_STORAGE_DIR: /data/documents
+  EXTRACT_MAX_UPLOAD_BYTES: ${EXTRACT_MAX_UPLOAD_BYTES:-20971520}
+  EXTRACT_MAX_PAGES: ${EXTRACT_MAX_PAGES:-50}
+  EXTRACT_LLM_PROVIDER: ${EXTRACT_LLM_PROVIDER:-ollama}
+  EXTRACT_LLM_MODEL: ${EXTRACT_LLM_MODEL:-llama3.1:8b}
+  EXTRACT_LLM_NUM_CTX: ${EXTRACT_LLM_NUM_CTX:-8192}
+  EXTRACT_LLM_NUM_THREAD: ${EXTRACT_LLM_NUM_THREAD:-}
+  EXTRACT_LLM_TIMEOUT_S: ${EXTRACT_LLM_TIMEOUT_S:-300}
+  EXTRACT_OLLAMA_BASE_URL: ${EXTRACT_OLLAMA_BASE_URL:-http://ollama:11434}
+  EXTRACT_OPENAI_API_KEY_FILE: /run/secrets/openai_api_key
+  EXTRACT_ANTHROPIC_API_KEY_FILE: /run/secrets/anthropic_api_key
+
+x-app-secrets: &app-secrets
+  - db_app_password
+  - jwt_secret
+  - openai_api_key
+  - anthropic_api_key
+
+services:
+  postgres:
+    <<: *hardened
+    image: postgres:17.11-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b
+    user: postgres
+    environment:
+      POSTGRES_DB: extraction
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_superuser_password
+      # scram-sha-256 for every TCP connection; the Unix socket stays trust for administration.
+      POSTGRES_INITDB_ARGS: --data-checksums --auth-host=scram-sha-256 --auth-local=trust
+    command: [postgres, -c, max_connections=60, -c, shared_buffers=128MB, -c, log_min_duration_statement=500]
+    secrets: [postgres_superuser_password, db_owner_password, db_app_password]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./deploy/postgres/initdb:/docker-entrypoint-initdb.d:ro
+    tmpfs: [/var/run/postgresql, /tmp]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready --host=127.0.0.1 --username=postgres --dbname=extraction"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 384M}
+
+  # One-shot: apply database migrations as the schema owner, then exit.
+  migrate:
+    <<: *hardened
+    image: ${EXTRACT_API_IMAGE:-invoice-extraction-api:local}
+    build:
+      context: ./backend
+      target: runtime
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+    restart: "no"
+    command: [alembic, upgrade, head]
+    environment:
+      EXTRACT_DB_HOST: postgres
+      EXTRACT_DB_NAME: extraction
+      EXTRACT_DB_ADMIN_USER: extraction_owner
+      EXTRACT_DB_ADMIN_PASSWORD_FILE: /run/secrets/db_owner_password
+    secrets: [db_owner_password]
+    tmpfs: [/tmp]
+    networks: [backend]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  api:
+    <<: *hardened
+    image: ${EXTRACT_API_IMAGE:-invoice-extraction-api:local}
+    environment:
+      <<: *app-env
+    secrets: *app-secrets
+    volumes:
+      - documents:/data/documents
+    # Uploads are spooled to disk by the multipart parser before they are hashed.
+    tmpfs: ["/tmp:size=96m"]
+    networks: [backend]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 512M}
+
+  # Claims jobs from the PostgreSQL queue. Document parsers run in sandboxed child processes
+  # (memory and CPU-time limits, wall-clock timeout). Reaches the model host over `edge`.
+  worker:
+    <<: *hardened
+    image: ${EXTRACT_API_IMAGE:-invoice-extraction-api:local}
+    command: [python, -m, app.worker.main]
+    environment:
+      <<: *app-env
+    secrets: *app-secrets
+    volumes:
+      - documents:/data/documents:ro
+    tmpfs: [/tmp]
+    networks: [backend, edge]
+    # A model server on the host (Ollama) is reachable as host.docker.internal.
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    healthcheck:
+      # Healthy while the loop keeps running (also during a long job).
+      test: ["CMD", "python", "-c", "import os, sys, time; sys.exit(time.time() - os.path.getmtime('/tmp/worker-heartbeat') > 60)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    deploy:
+      resources:
+        limits: {cpus: "2.0", memory: 1536M}
+
+  # Public entry point: the web app and /api/.
+  web:
+    <<: *hardened
+    image: ${EXTRACT_WEB_IMAGE:-invoice-extraction-web:local}
+    build:
+      context: ./deploy/web
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx:uid=101,gid=101
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:8080"
+    networks: [backend, edge]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      api: {condition: service_healthy}
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 128M}
+
+  # Development and test tools (profile "dev"): the backend source mounted at /app, the test
+  # database as its owner. `docker compose --profile dev run --rm devtools pytest`
+  devtools:
+    profiles: [dev]
+    image: invoice-extraction-backend:devtools
+    build:
+      context: ./backend
+      target: dev
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+    user: "${DEV_UID:-1000}"
+    environment:
+      HOME: /tmp
+      EXTRACT_DB_HOST: postgres
+      EXTRACT_DB_NAME: extraction_test
+      EXTRACT_DB_USER: extraction_app
+      EXTRACT_DB_PASSWORD_FILE: /run/secrets/db_app_password
+      EXTRACT_DB_ADMIN_USER: extraction_owner
+      EXTRACT_DB_ADMIN_PASSWORD_FILE: /run/secrets/db_owner_password
+      RUFF_CACHE_DIR: /tmp/ruff
+      MYPY_CACHE_DIR: /tmp/mypy
+    secrets: [db_app_password, db_owner_password]
+    volumes:
+      - ./backend:/app
+    tmpfs: [/tmp]
+    networks: [backend]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  # Optional local model server: `docker compose --profile ollama up -d`, then
+  # `docker compose exec ollama ollama pull llama3.1:8b` (not downloaded automatically).
+  ollama:
+    profiles: [ollama]
+    image: ollama/ollama:0.12.9@sha256:889ae74bdb4aa541044574d3e5e5dedde3c682c8b7918b6792aa031e7dfc8f06
+    volumes: [ollama-data:/root/.ollama]
+    networks: [backend]
+    restart: unless-stopped
+    logging: *default-logging
+
+volumes:
+  postgres-data:
+  documents:
+  ollama-data:
+
+networks:
+  backend:
+    internal: true
+  edge:
+
+secrets:
+  postgres_superuser_password: {file: ./secrets/postgres_superuser_password}
+  db_owner_password: {file: ./secrets/db_owner_password}
+  db_app_password: {file: ./secrets/db_app_password}
+  jwt_secret: {file: ./secrets/jwt_secret}
+  openai_api_key: {file: ./secrets/openai_api_key}
+  anthropic_api_key: {file: ./secrets/anthropic_api_key}

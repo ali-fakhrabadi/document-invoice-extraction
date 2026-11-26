@@ -1,0 +1,56 @@
+[project]
+name = "document-invoice-extraction"
+version = "0.1.0"
+description = "Invoice and document data extraction to validated, structured JSON with an LLM."
+readme = "../README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM", "RUF", "PT", "RET", "ARG", "BLE"]
+ignore = [
+    "S101",   # assert is fine in tests
+    "B008",   # FastAPI Depends() in defaults is the framework's idiom
+    "RUF012", # class-level mutable defaults are used for constants
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Compound asserts and subprocess calls with fixed arguments are fine in tests.
+"tests/**" = ["S105", "S106", "S108", "S311", "S603", "ARG001", "ARG002", "ARG005", "PT012", "PT018", "PT022"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+warn_unused_ignores = true
+exclude = ["alembic/", "tests/"]
+
+[[tool.mypy.overrides]]
+module = ["pypdfium2", "pypdfium2.*", "pytesseract", "pdfplumber", "pdfplumber.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: needs a real PostgreSQL",
+]
+filterwarnings = ["error::pytest.PytestUnraisableExceptionWarning"]
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+omit = ["app/cli.py"]
+# The sandboxed parser runs in child processes.
+concurrency = ["thread", "multiprocessing"]
+parallel = true
+sigterm = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
