@@ -1,0 +1,452 @@
+[
+ {
+  "address": [
+   "Unit 4, Mill Lane",
+   "Leeds LS9 8AB",
+   "United Kingdom"
+  ],
+  "category": "office",
+  "country": "GB",
+  "email": "accounts@northwind-001.example",
+  "iban": "GB57ZLIB64027522239579",
+  "id": "V001",
+  "in_master": true,
+  "locale": "en-GB",
+  "name": "Northwind Paper Supplies Ltd",
+  "payment_terms_days": 30,
+  "phone": "01632 960791",
+  "tax_id": "GB415964828"
+ },
+ {
+  "address": [
+   "22 Dockside Road",
+   "Felixstowe IP11 3TN",
+   "United Kingdom"
+  ],
+  "category": "logistics",
+  "country": "GB",
+  "email": "accounts@harrow-002.example",
+  "iban": "GB36ZWQA72990838816497",
+  "id": "V002",
+  "in_master": true,
+  "locale": "en-GB",
+  "name": "Harrow & Pike Logistics Ltd",
+  "payment_terms_days": 30,
+  "phone": "01632 960118",
+  "tax_id": "GB799761644"
+ },
+ {
+  "address": [
+   "3 Granary Wharf",
+   "Bristol BS1 6QA",
+   "United Kingdom"
+  ],
+  "category": "it",
+  "country": "GB",
+  "email": "accounts@bramble-003.example",
+  "iban": "GB57ZJIF54899235389836",
+  "id": "V003",
+  "in_master": true,
+  "locale": "en-GB",
+  "name": "Bramble IT Services Ltd",
+  "payment_terms_days": 14,
+  "phone": "01632 960294",
+  "tax_id": "GB795691465"
+ },
+ {
+  "address": [
+   "71 Station Parade",
+   "York YO24 1AB",
+   "United Kingdom"
+  ],
+  "category": "catering",
+  "country": "GB",
+  "email": "accounts@copperleaf-004.example",
+  "iban": "GB48ZIXD06990852627311",
+  "id": "V004",
+  "in_master": true,
+  "locale": "en-GB",
+  "name": "Copperleaf Catering Ltd",
+  "payment_terms_days": 30,
+  "phone": "01632 960138",
+  "tax_id": "GB827568686"
+ },
+ {
+  "address": [
+   "9 Orchard Close",
+   "Reading RG1 7JX",
+   "United Kingdom"
+  ],
+  "category": "cleaning",
+  "country": "GB",
+  "email": "accounts@fenwick-005.example",
+  "iban": "GB89ZBEZ42838217745400",
+  "id": "V005",
+  "in_master": true,
+  "locale": "en-GB",
+  "name": "Fenwick Cleaning Co. Ltd",
+  "payment_terms_days": 30,
+  "phone": "01632 960923",
+  "tax_id": "GB100970800"
+ },
+ {
+  "address": [
+   "40 Bedford Row",
+   "London WC1R 4LE",
+   "United Kingdom"
+  ],
+  "category": "consulting",
+  "country": "GB",
+  "email": "accounts@ashdown-006.example",
+  "iban": "GB52ZYJU14156721517983",
+  "id": "V006",
+  "in_master": true,
+  "locale": "en-GB",
+  "name": "Ashdown Consulting LLP",
+  "payment_terms_days": 45,
+  "phone": "01632 960743",
+  "tax_id": "GB984087576"
+ },
+ {
+  "address": [
+   "Plot 12, Riverside Estate",
+   "Hull HU2 0LN",
+   "United Kingdom"
+  ],
+  "category": "packaging",
+  "country": "GB",
+  "email": "accounts@kestrel-007.example",
+  "iban": "GB38ZWYU88613727483824",
+  "id": "V007",
+  "in_master": true,
+  "locale": "en-GB",
+  "name": "Kestrel Packaging Ltd",
+  "payment_terms_days": 30,
+  "phone": "01632 960924",
+  "tax_id": "GB104807200"
+ },
+ {
+  "address": [
+   "18 Quay Street",
+   "Galway H91 F2X6",
+   "Ireland"
+  ],
+  "category": "office",
+  "country": "IE",
+  "email": "accounts@liffey-008.example",
+  "iban": "IE10ZTHJ42384762593633",
+  "id": "V008",
+  "in_master": true,
+  "locale": "en-IE",
+  "name": "Liffey Office Direct Ltd",
+  "payment_terms_days": 14,
+  "phone": null,
+  "tax_id": "IE7438592I"
+ },
+ {
+  "address": [
+   "Harbour Road",
+   "Limerick V94 K8D2",
+   "Ireland"
+  ],
+  "category": "logistics",
+  "country": "IE",
+  "email": "accounts@shannon-009.example",
+  "iban": "IE60ZBCU60072917147662",
+  "id": "V009",
+  "in_master": true,
+  "locale": "en-IE",
+  "name": "Shannon Freight Services Ltd",
+  "payment_terms_days": 60,
+  "phone": null,
+  "tax_id": "IE5575262K"
+ },
+ {
+  "address": [
+   "5 Eyre Square",
+   "Galway H91 E7P3",
+   "Ireland"
+  ],
+  "category": "it",
+  "country": "IE",
+  "email": "accounts@corrib-010.example",
+  "iban": "IE82ZAWZ97159879926798",
+  "id": "V010",
+  "in_master": true,
+  "locale": "en-IE",
+  "name": "Corrib Software Ltd",
+  "payment_terms_days": 30,
+  "phone": null,
+  "tax_id": "IE2112873F"
+ },
+ {
+  "address": [
+   "Main Street",
+   "Killarney V93 A1B2",
+   "Ireland"
+  ],
+  "category": "catering",
+  "country": "IE",
+  "email": "accounts@glenview-011.example",
+  "iban": "IE04ZGJW71912040752384",
+  "id": "V011",
+  "in_master": true,
+  "locale": "en-IE",
+  "name": "Glenview Catering Ltd",
+  "payment_terms_days": 30,
+  "phone": null,
+  "tax_id": "IE7957013I"
+ },
+ {
+  "address": [
+   "Unit 2, Ennis Road",
+   "Ennis V95 C3D4",
+   "Ireland"
+  ],
+  "category": "cleaning",
+  "country": "IE",
+  "email": "accounts@burren-012.example",
+  "iban": "IE94ZTCL01488775916020",
+  "id": "V012",
+  "in_master": true,
+  "locale": "en-IE",
+  "name": "Burren Facility Services Ltd",
+  "payment_terms_days": 45,
+  "phone": null,
+  "tax_id": "IE4634056A"
+ },
+ {
+  "address": [
+   "Lindenallee 8",
+   "50668 Köln",
+   "Deutschland"
+  ],
+  "category": "office",
+  "country": "DE",
+  "email": "accounts@brightfeld-013.example",
+  "iban": "DE90011788808954855727",
+  "id": "V013",
+  "in_master": true,
+  "locale": "de-DE",
+  "name": "Brightfeld Bürobedarf GmbH",
+  "payment_terms_days": 45,
+  "phone": null,
+  "tax_id": "DE434721913"
+ },
+ {
+  "address": [
+   "Industriestraße 44",
+   "70565 Stuttgart",
+   "Deutschland"
+  ],
+  "category": "metal",
+  "country": "DE",
+  "email": "accounts@kessler-014.example",
+  "iban": "DE26018009898702585657",
+  "id": "V014",
+  "in_master": true,
+  "locale": "de-DE",
+  "name": "Kessler Metallbau GmbH",
+  "payment_terms_days": 30,
+  "phone": null,
+  "tax_id": "DE662790261"
+ },
+ {
+  "address": [
+   "Am Containerhafen 3",
+   "20457 Hamburg",
+   "Deutschland"
+  ],
+  "category": "logistics",
+  "country": "DE",
+  "email": "accounts@nordlicht-015.example",
+  "iban": "DE79078855330473776173",
+  "id": "V015",
+  "in_master": true,
+  "locale": "de-DE",
+  "name": "Nordlicht Spedition GmbH",
+  "payment_terms_days": 14,
+  "phone": null,
+  "tax_id": "DE574118182"
+ },
+ {
+  "address": [
+   "Prinzregentenstraße 17",
+   "81675 München",
+   "Deutschland"
+  ],
+  "category": "it",
+  "country": "DE",
+  "email": "accounts@hoffmann-016.example",
+  "iban": "DE86017324378869507547",
+  "id": "V016",
+  "in_master": true,
+  "locale": "de-DE",
+  "name": "Hoffmann IT-Systeme GmbH",
+  "payment_terms_days": 45,
+  "phone": null,
+  "tax_id": "DE147145893"
+ },
+ {
+  "address": [
+   "Marktplatz 5",
+   "69117 Heidelberg",
+   "Deutschland"
+  ],
+  "category": "catering",
+  "country": "DE",
+  "email": "accounts@gastro-017.example",
+  "iban": "DE62029704832658161898",
+  "id": "V017",
+  "in_master": true,
+  "locale": "de-DE",
+  "name": "Gastro Weber GmbH",
+  "payment_terms_days": 45,
+  "phone": null,
+  "tax_id": "DE226420725"
+ },
+ {
+  "address": [
+   "Weserstraße 90",
+   "28199 Bremen",
+   "Deutschland"
+  ],
+  "category": "cleaning",
+  "country": "DE",
+  "email": "accounts@sauber-018.example",
+  "iban": "DE73069880033440475734",
+  "id": "V018",
+  "in_master": true,
+  "locale": "de-DE",
+  "name": "Sauber & Sohn Gebäudereinigung GmbH",
+  "payment_terms_days": 60,
+  "phone": null,
+  "tax_id": "DE985108967"
+ },
+ {
+  "address": [
+   "Gewerbering 12",
+   "33602 Bielefeld",
+   "Deutschland"
+  ],
+  "category": "packaging",
+  "country": "DE",
+  "email": "accounts@verpackungswerk-019.example",
+  "iban": "DE51039263407461294548",
+  "id": "V019",
+  "in_master": true,
+  "locale": "de-DE",
+  "name": "Verpackungswerk Lorenz GmbH",
+  "payment_terms_days": 45,
+  "phone": null,
+  "tax_id": "DE903964190"
+ },
+ {
+  "address": [
+   "1200 Commerce Drive",
+   "Des Moines, IA 50309",
+   "USA"
+  ],
+  "category": "office",
+  "country": "US",
+  "email": "accounts@prairie-020.example",
+  "iban": null,
+  "id": "V020",
+  "in_master": true,
+  "locale": "en-US",
+  "name": "Prairie Office Supply Co.",
+  "payment_terms_days": 60,
+  "phone": "(555) 0198",
+  "tax_id": "54-2862187"
+ },
+ {
+  "address": [
+   "88 Harbor Boulevard",
+   "Long Beach, CA 90802",
+   "USA"
+  ],
+  "category": "logistics",
+  "country": "US",
+  "email": "accounts@bluewater-021.example",
+  "iban": null,
+  "id": "V021",
+  "in_master": true,
+  "locale": "en-US",
+  "name": "Bluewater Freight LLC",
+  "payment_terms_days": 30,
+  "phone": "(555) 0116",
+  "tax_id": "92-1572410"
+ },
+ {
+  "address": [
+   "500 Innovation Way",
+   "Austin, TX 78701",
+   "USA"
+  ],
+  "category": "it",
+  "country": "US",
+  "email": "accounts@summit-022.example",
+  "iban": null,
+  "id": "V022",
+  "in_master": true,
+  "locale": "en-US",
+  "name": "Summit Tech Solutions Inc.",
+  "payment_terms_days": 30,
+  "phone": "(555) 0100",
+  "tax_id": "92-1029357"
+ },
+ {
+  "address": [
+   "27 Maple Street",
+   "Columbus, OH 43215",
+   "USA"
+  ],
+  "category": "catering",
+  "country": "US",
+  "email": "accounts@maple-023.example",
+  "iban": null,
+  "id": "V023",
+  "in_master": true,
+  "locale": "en-US",
+  "name": "Maple Street Catering LLC",
+  "payment_terms_days": 60,
+  "phone": "(555) 0158",
+  "tax_id": "37-1827255"
+ },
+ {
+  "address": [
+   "350 Market Street",
+   "Denver, CO 80202",
+   "USA"
+  ],
+  "category": "consulting",
+  "country": "US",
+  "email": "accounts@redwood-024.example",
+  "iban": null,
+  "id": "V024",
+  "in_master": true,
+  "locale": "en-US",
+  "name": "Redwood Consulting Group LLC",
+  "payment_terms_days": 45,
+  "phone": "(555) 0175",
+  "tax_id": "10-5336550"
+ },
+ {
+  "address": [
+   "6 Foundry Road",
+   "Pittsburgh, PA 15222",
+   "USA"
+  ],
+  "category": "metal",
+  "country": "US",
+  "email": "accounts@ironbridge-025.example",
+  "iban": null,
+  "id": "V025",
+  "in_master": true,
+  "locale": "en-US",
+  "name": "Ironbridge Fabrication Inc.",
+  "payment_terms_days": 60,
+  "phone": "(555) 0131",
+  "tax_id": "10-5358264"
+ }
+]

@@ -1,0 +1,1282 @@
+[
+ {
+  "lines": [
+   {
+    "description": "Corrugated boxes 400 x 300 x 300 mm",
+    "quantity_received": "50"
+   },
+   {
+    "description": "Stretch film, 500 mm x 300 m",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Pallet labels, roll of 1000",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Stretch film, 500 mm x 300 m (delivery 2)",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Void fill paper",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Pallet labels, roll of 1000 (delivery 2)",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Corrugated boxes 400 x 300 x 300 mm (delivery 2)",
+    "quantity_received": "100"
+   },
+   {
+    "description": "Pallet labels, roll of 1000 (delivery 3)",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Packing tape, 48 mm, pack of 36",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Pallet labels, roll of 1000 (delivery 4)",
+    "quantity_received": "4"
+   },
+   {
+    "description": "Void fill paper (delivery 2)",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Void fill paper (delivery 3)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Packing tape, 48 mm, pack of 36 (delivery 2)",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Stretch film, 500 mm x 300 m (delivery 3)",
+    "quantity_received": "4"
+   },
+   {
+    "description": "Void fill paper (delivery 4)",
+    "quantity_received": "4"
+   }
+  ],
+  "po_number": "PO-4500107",
+  "received_date": "2026-05-10"
+ },
+ {
+  "lines": [
+   {
+    "description": "Packing tape, 48 mm, pack of 36",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Pallet labels, roll of 1000",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Stretch film, 500 mm x 300 m",
+    "quantity_received": "1"
+   }
+  ],
+  "po_number": "PO-4500120",
+  "received_date": "2026-09-07"
+ },
+ {
+  "lines": [
+   {
+    "description": "Printed books: office safety handbook",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Ballpoint pens, blue, pack of 50",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Sticky notes 76 x 76 mm, 12 pads",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Lever arch files, A4, pack of 10",
+    "quantity_received": "4"
+   },
+   {
+    "description": "A4 copy paper 80 gsm, box of 5 reams",
+    "quantity_received": "10"
+   },
+   {
+    "description": "Ergonomic office chair",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Toner cartridge, black, high yield",
+    "quantity_received": "20"
+   }
+  ],
+  "po_number": "PO-4500131",
+  "received_date": "2026-08-06"
+ },
+ {
+  "lines": [
+   {
+    "description": "Express courier, next day",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Pallet freight, standard pallet",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Fuel surcharge",
+    "quantity_received": "1"
+   }
+  ],
+  "po_number": "PO-4500136",
+  "received_date": "2026-05-16"
+ },
+ {
+  "lines": [
+   {
+    "description": "On-site support",
+    "quantity_received": "4"
+   },
+   {
+    "description": "Software licence, annual, per user",
+    "quantity_received": "10"
+   },
+   {
+    "description": "27\" monitor, USB-C",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Software licence, annual, per user (delivery 2)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD",
+    "quantity_received": "4"
+   },
+   {
+    "description": "27\" monitor, USB-C (delivery 2)",
+    "quantity_received": "12"
+   },
+   {
+    "description": "On-site support (delivery 2)",
+    "quantity_received": "8"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD (delivery 2)",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Cloud backup, monthly",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD (delivery 3)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD (delivery 4)",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Software licence, annual, per user (delivery 3)",
+    "quantity_received": "5"
+   },
+   {
+    "description": "27\" monitor, USB-C (delivery 3)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD (delivery 5)",
+    "quantity_received": "4"
+   },
+   {
+    "description": "Software licence, annual, per user (delivery 4)",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Cloud backup, monthly (delivery 2)",
+    "quantity_received": "2"
+   },
+   {
+    "description": "27\" monitor, USB-C (delivery 4)",
+    "quantity_received": "4"
+   },
+   {
+    "description": "27\" monitor, USB-C (delivery 5)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD (delivery 6)",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Network switch, 24 ports",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Cloud backup, monthly (delivery 3)",
+    "quantity_received": "4"
+   },
+   {
+    "description": "On-site support (delivery 3)",
+    "quantity_received": "2.5"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD (delivery 7)",
+    "quantity_received": "4"
+   },
+   {
+    "description": "Cloud backup, monthly (delivery 4)",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD (delivery 8)",
+    "quantity_received": "20"
+   },
+   {
+    "description": "27\" monitor, USB-C (delivery 6)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Cloud backup, monthly (delivery 5)",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Cloud backup, monthly (delivery 6)",
+    "quantity_received": "1"
+   }
+  ],
+  "po_number": "PO-4500137",
+  "received_date": "2026-10-04"
+ },
+ {
+  "lines": [
+   {
+    "description": "Customs documentation fee",
+    "quantity_received": "10"
+   },
+   {
+    "description": "Pallet freight, standard pallet",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Tail-lift delivery",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Pallet freight, standard pallet (delivery 2)",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Pallet freight, standard pallet (delivery 3)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Express courier, next day",
+    "quantity_received": "10"
+   },
+   {
+    "description": "Express courier, next day (delivery 2)",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Warehouse storage per pallet per week",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Fuel surcharge",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Express courier, next day (delivery 3)",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Customs documentation fee (delivery 2)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Customs documentation fee (delivery 3)",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Pallet freight, standard pallet (delivery 4)",
+    "quantity_received": "1"
+   }
+  ],
+  "po_number": "PO-4500154",
+  "received_date": "2026-07-02"
+ },
+ {
+  "lines": [
+   {
+    "description": "Staff service",
+    "quantity_received": "2"
+   }
+  ],
+  "po_number": "PO-4500174",
+  "received_date": "2026-07-13"
+ },
+ {
+  "lines": [
+   {
+    "description": "Cloud backup, monthly",
+    "quantity_received": "5"
+   },
+   {
+    "description": "27\" monitor, USB-C",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Software licence, annual, per user",
+    "quantity_received": "12"
+   }
+  ],
+  "po_number": "PO-4500178",
+  "received_date": "2026-06-11"
+ },
+ {
+  "lines": [
+   {
+    "description": "Hot buffet per person",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Hot buffet per person (delivery 2)",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Fresh fruit bowl",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Fresh fruit bowl (delivery 2)",
+    "quantity_received": "4"
+   },
+   {
+    "description": "Fresh fruit bowl (delivery 3)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Hot buffet per person (delivery 3)",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Soft drinks, crate",
+    "quantity_received": "4"
+   },
+   {
+    "description": "Hot buffet per person (delivery 4)",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Fresh fruit bowl (delivery 4)",
+    "quantity_received": "4"
+   },
+   {
+    "description": "Fresh fruit bowl (delivery 5)",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Soft drinks, crate (delivery 2)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Fresh fruit bowl (delivery 6)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Hot buffet per person (delivery 5)",
+    "quantity_received": "4"
+   },
+   {
+    "description": "Sandwich platter, 10 people",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Soft drinks, crate (delivery 3)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Staff service",
+    "quantity_received": "2.5"
+   }
+  ],
+  "po_number": "PO-4500181",
+  "received_date": "2026-06-20"
+ },
+ {
+  "lines": [
+   {
+    "description": "Ballpoint pens, blue, pack of 50",
+    "quantity_received": "10"
+   },
+   {
+    "description": "Desk organiser, mesh",
+    "quantity_received": "1"
+   }
+  ],
+  "po_number": "PO-4500192",
+  "received_date": "2026-05-18"
+ },
+ {
+  "lines": [
+   {
+    "description": "Ordner A4, 10 Stück",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Ordner A4, 10 Stück (Lieferung 2)",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Kopierpapier A4 80 g/m², Karton à 5 Pakete",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Tonerkartusche schwarz, hohe Reichweite",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Fachbuch Arbeitssicherheit",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Ordner A4, 10 Stück (Lieferung 3)",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Kugelschreiber blau, 50er Pack",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Haftnotizen 76 x 76 mm, 12 Blöcke",
+    "quantity_received": "4"
+   }
+  ],
+  "po_number": "PO-4500202",
+  "received_date": "2026-05-29"
+ },
+ {
+  "lines": [
+   {
+    "description": "Software licence, annual, per user",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Software licence, annual, per user (delivery 2)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Cloud backup, monthly",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Network switch, 24 ports",
+    "quantity_received": "1"
+   },
+   {
+    "description": "On-site support",
+    "quantity_received": "1"
+   },
+   {
+    "description": "On-site support (delivery 2)",
+    "quantity_received": "2.5"
+   }
+  ],
+  "po_number": "PO-4500214",
+  "received_date": "2026-05-12"
+ },
+ {
+  "lines": [
+   {
+    "description": "Process review report",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Travel expenses (at cost)",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Senior consultant",
+    "quantity_received": "2.5"
+   },
+   {
+    "description": "Senior consultant (delivery 2)",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Workshop facilitation, half day",
+    "quantity_received": "2"
+   }
+  ],
+  "po_number": "PO-4500230",
+  "received_date": "2026-10-14"
+ },
+ {
+  "lines": [
+   {
+    "description": "Vor-Ort-Service",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Vor-Ort-Service (Lieferung 2)",
+    "quantity_received": "7.5"
+   },
+   {
+    "description": "Monitor 27 Zoll, USB-C",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Vor-Ort-Service (Lieferung 3)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Softwarelizenz, jährlich je Nutzer",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Netzwerk-Switch 24 Port",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Notebook 14 Zoll, 16 GB RAM, 512 GB SSD",
+    "quantity_received": "10"
+   },
+   {
+    "description": "Vor-Ort-Service (Lieferung 4)",
+    "quantity_received": "2"
+   }
+  ],
+  "po_number": "PO-4500242",
+  "received_date": "2026-08-04"
+ },
+ {
+  "lines": [
+   {
+    "description": "Carpet deep clean",
+    "quantity_received": "200"
+   },
+   {
+    "description": "Washroom supplies",
+    "quantity_received": "1"
+   }
+  ],
+  "po_number": "PO-4500251",
+  "received_date": "2026-09-03"
+ },
+ {
+  "lines": [
+   {
+    "description": "27\" monitor, USB-C",
+    "quantity_received": "4"
+   },
+   {
+    "description": "Network switch, 24 ports",
+    "quantity_received": "3"
+   },
+   {
+    "description": "On-site support",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Software licence, annual, per user",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Cloud backup, monthly",
+    "quantity_received": "20"
+   }
+  ],
+  "po_number": "PO-4500260",
+  "received_date": "2026-09-24"
+ },
+ {
+  "lines": [
+   {
+    "description": "Lever arch files, A4, pack of 10",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Ergonomic office chair",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Printed books: office safety handbook",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Sticky notes 76 x 76 mm, 12 pads",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Ballpoint pens, blue, pack of 50",
+    "quantity_received": "4"
+   },
+   {
+    "description": "A4 copy paper 80 gsm, box of 5 reams",
+    "quantity_received": "4"
+   }
+  ],
+  "po_number": "PO-4500273",
+  "received_date": "2026-07-27"
+ },
+ {
+  "lines": [
+   {
+    "description": "Kopierpapier A4 80 g/m², Karton à 5 Pakete",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Kugelschreiber blau, 50er Pack",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Ordner A4, 10 Stück",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Haftnotizen 76 x 76 mm, 12 Blöcke",
+    "quantity_received": "4"
+   }
+  ],
+  "po_number": "PO-4500277",
+  "received_date": "2026-11-10"
+ },
+ {
+  "lines": [
+   {
+    "description": "Servicepersonal",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Warmes Buffet je Person",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Getränkekiste Wasser",
+    "quantity_received": "2"
+   }
+  ],
+  "po_number": "PO-4500280",
+  "received_date": "2026-05-11"
+ },
+ {
+  "lines": [
+   {
+    "description": "Packing tape, 48 mm, pack of 36",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Corrugated boxes 400 x 300 x 300 mm",
+    "quantity_received": "100"
+   },
+   {
+    "description": "Stretch film, 500 mm x 300 m",
+    "quantity_received": "2"
+   }
+  ],
+  "po_number": "PO-4500293",
+  "received_date": "2026-09-20"
+ },
+ {
+  "lines": [
+   {
+    "description": "Kopierpapier A4 80 g/m², Karton à 5 Pakete",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Tonerkartusche schwarz, hohe Reichweite",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Ordner A4, 10 Stück",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Fachbuch Arbeitssicherheit",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Kugelschreiber blau, 50er Pack",
+    "quantity_received": "2"
+   }
+  ],
+  "po_number": "PO-4500309",
+  "received_date": "2026-05-05"
+ },
+ {
+  "lines": [
+   {
+    "description": "Netzwerk-Switch 24 Port",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Notebook 14 Zoll, 16 GB RAM, 512 GB SSD",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Softwarelizenz, jährlich je Nutzer",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Softwarelizenz, jährlich je Nutzer (Lieferung 2)",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Monitor 27 Zoll, USB-C",
+    "quantity_received": "10"
+   },
+   {
+    "description": "Vor-Ort-Service",
+    "quantity_received": "8"
+   }
+  ],
+  "po_number": "PO-4500325",
+  "received_date": "2026-08-10"
+ },
+ {
+  "lines": [
+   {
+    "description": "Process review report",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Process review report (delivery 2)",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Senior consultant",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Travel expenses (at cost)",
+    "quantity_received": "10"
+   },
+   {
+    "description": "Senior consultant (delivery 2)",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Workshop facilitation, half day",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 2)",
+    "quantity_received": "10"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 3)",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Process review report (delivery 3)",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Senior consultant (delivery 3)",
+    "quantity_received": "2.5"
+   },
+   {
+    "description": "Process review report (delivery 4)",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Process review report (delivery 5)",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Travel expenses (at cost) (delivery 2)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Travel expenses (at cost) (delivery 3)",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Process review report (delivery 6)",
+    "quantity_received": "4"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 4)",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Travel expenses (at cost) (delivery 4)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Process review report (delivery 7)",
+    "quantity_received": "10"
+   },
+   {
+    "description": "Process review report (delivery 8)",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Process review report (delivery 9)",
+    "quantity_received": "10"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 5)",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Process review report (delivery 10)",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Senior consultant (delivery 4)",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 6)",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Process review report (delivery 11)",
+    "quantity_received": "10"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 7)",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Travel expenses (at cost) (delivery 5)",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 8)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 9)",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Travel expenses (at cost) (delivery 6)",
+    "quantity_received": "1"
+   }
+  ],
+  "po_number": "PO-4500342",
+  "received_date": "2026-06-20"
+ },
+ {
+  "lines": [
+   {
+    "description": "Hot buffet per person",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Fresh fruit bowl",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Sandwich platter, 10 people",
+    "quantity_received": "12"
+   }
+  ],
+  "po_number": "PO-4500357",
+  "received_date": "2026-06-20"
+ },
+ {
+  "lines": [
+   {
+    "description": "Additional cleaning hours",
+    "quantity_received": "16"
+   },
+   {
+    "description": "Carpet deep clean",
+    "quantity_received": "500"
+   },
+   {
+    "description": "Office cleaning, weekly contract",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Washroom supplies",
+    "quantity_received": "2"
+   }
+  ],
+  "po_number": "PO-4500362",
+  "received_date": "2026-05-08"
+ },
+ {
+  "lines": [
+   {
+    "description": "Netzwerk-Switch 24 Port",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Monitor 27 Zoll, USB-C",
+    "quantity_received": "5"
+   }
+  ],
+  "po_number": "PO-4500372",
+  "received_date": "2026-07-03"
+ },
+ {
+  "lines": [
+   {
+    "description": "Software licence, annual, per user",
+    "quantity_received": "4"
+   },
+   {
+    "description": "On-site support",
+    "quantity_received": "7.5"
+   },
+   {
+    "description": "On-site support (delivery 2)",
+    "quantity_received": "16"
+   },
+   {
+    "description": "27\" monitor, USB-C",
+    "quantity_received": "6"
+   },
+   {
+    "description": "On-site support (delivery 3)",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Network switch, 24 ports",
+    "quantity_received": "20"
+   },
+   {
+    "description": "On-site support (delivery 4)",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Network switch, 24 ports (delivery 2)",
+    "quantity_received": "1"
+   }
+  ],
+  "po_number": "PO-4500381",
+  "received_date": "2026-10-13"
+ },
+ {
+  "lines": [
+   {
+    "description": "Workshop facilitation, half day",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Travel expenses (at cost)",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Travel expenses (at cost) (delivery 2)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 2)",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Process review report",
+    "quantity_received": "1"
+   }
+  ],
+  "po_number": "PO-4500397",
+  "received_date": "2026-06-19"
+ },
+ {
+  "lines": [
+   {
+    "description": "Ballpoint pens, blue, pack of 50",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Sticky notes 76 x 76 mm, 12 pads",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Desk organiser, mesh",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Sticky notes 76 x 76 mm, 12 pads (delivery 2)",
+    "quantity_received": "10"
+   },
+   {
+    "description": "A4 copy paper 80 gsm, box of 5 reams",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Ergonomic office chair",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Toner cartridge, black, high yield",
+    "quantity_received": "4"
+   },
+   {
+    "description": "Printed books: office safety handbook",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Ballpoint pens, blue, pack of 50 (delivery 2)",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Desk organiser, mesh (delivery 2)",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Toner cartridge, black, high yield (delivery 2)",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Ergonomic office chair (delivery 2)",
+    "quantity_received": "2"
+   }
+  ],
+  "po_number": "PO-4500407",
+  "received_date": "2026-10-05"
+ },
+ {
+  "lines": [
+   {
+    "description": "Tonerkartusche schwarz, hohe Reichweite",
+    "quantity_received": "10"
+   },
+   {
+    "description": "Ordner A4, 10 Stück",
+    "quantity_received": "3"
+   }
+  ],
+  "po_number": "PO-4500423",
+  "received_date": "2026-07-18"
+ },
+ {
+  "lines": [
+   {
+    "description": "Expresszustellung",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Dieselzuschlag",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Palettentransport Europalette",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Palettentransport Europalette (Lieferung 2)",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Zollabwicklung",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Dieselzuschlag (Lieferung 2)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Lagerung je Palette und Woche",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Palettentransport Europalette (Lieferung 3)",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Palettentransport Europalette (Lieferung 4)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Dieselzuschlag (Lieferung 3)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Expresszustellung (Lieferung 2)",
+    "quantity_received": "10"
+   },
+   {
+    "description": "Lagerung je Palette und Woche (Lieferung 2)",
+    "quantity_received": "12"
+   }
+  ],
+  "po_number": "PO-4500427",
+  "received_date": "2026-06-12"
+ },
+ {
+  "lines": [
+   {
+    "description": "Kaffee- und Teeservice je Person",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Belegte Brötchen, Platte für 10 Personen",
+    "quantity_received": "2"
+   }
+  ],
+  "po_number": "PO-4500432",
+  "received_date": "2026-11-06"
+ },
+ {
+  "lines": [
+   {
+    "description": "Belegte Brötchen, Platte für 10 Personen",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Kaffee- und Teeservice je Person",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Warmes Buffet je Person",
+    "quantity_received": "10"
+   }
+  ],
+  "po_number": "PO-4500440",
+  "received_date": "2026-05-27"
+ },
+ {
+  "lines": [
+   {
+    "description": "Fresh fruit bowl",
+    "quantity_received": "10"
+   },
+   {
+    "description": "Hot buffet per person",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Soft drinks, crate",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Staff service",
+    "quantity_received": "8"
+   },
+   {
+    "description": "Coffee and tea service per person",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Sandwich platter, 10 people",
+    "quantity_received": "1"
+   }
+  ],
+  "po_number": "PO-4500451",
+  "received_date": "2026-08-10"
+ },
+ {
+  "lines": [
+   {
+    "description": "Fuel surcharge",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Tail-lift delivery",
+    "quantity_received": "2"
+   }
+  ],
+  "po_number": "PO-4500455",
+  "received_date": "2026-11-16"
+ },
+ {
+  "lines": [
+   {
+    "description": "A4 copy paper 80 gsm, box of 5 reams",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Ergonomic office chair",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Sticky notes 76 x 76 mm, 12 pads",
+    "quantity_received": "5"
+   }
+  ],
+  "po_number": "PO-4500462",
+  "received_date": "2026-08-01"
+ },
+ {
+  "lines": [
+   {
+    "description": "Welding work",
+    "quantity_received": "2"
+   }
+  ],
+  "po_number": "PO-4500467",
+  "received_date": "2026-08-14"
+ },
+ {
+  "lines": [
+   {
+    "description": "Laserzuschnitt je Blech",
+    "quantity_received": "6"
+   },
+   {
+    "description": "Edelstahlrohr 40 x 2 mm, 6 m",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Edelstahlrohr 40 x 2 mm, 6 m (Lieferung 2)",
+    "quantity_received": "4"
+   },
+   {
+    "description": "Pulverbeschichtung je Teil",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Winkelhalter verzinkt",
+    "quantity_received": "4"
+   },
+   {
+    "description": "Laserzuschnitt je Blech (Lieferung 2)",
+    "quantity_received": "20"
+   },
+   {
+    "description": "Pulverbeschichtung je Teil (Lieferung 2)",
+    "quantity_received": "12"
+   },
+   {
+    "description": "Winkelhalter verzinkt (Lieferung 2)",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Laserzuschnitt je Blech (Lieferung 3)",
+    "quantity_received": "5"
+   },
+   {
+    "description": "Winkelhalter verzinkt (Lieferung 3)",
+    "quantity_received": "2"
+   },
+   {
+    "description": "Winkelhalter verzinkt (Lieferung 4)",
+    "quantity_received": "8"
+   },
+   {
+    "description": "Winkelhalter verzinkt (Lieferung 5)",
+    "quantity_received": "1"
+   },
+   {
+    "description": "Pulverbeschichtung je Teil (Lieferung 3)",
+    "quantity_received": "3"
+   },
+   {
+    "description": "Pulverbeschichtung je Teil (Lieferung 4)",
+    "quantity_received": "12"
+   }
+  ],
+  "po_number": "PO-4500473",
+  "received_date": "2026-07-13"
+ }
+]

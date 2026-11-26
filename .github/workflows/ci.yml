@@ -68,9 +68,16 @@ jobs:
       - name: Install locked dependencies (hash-checked)
         working-directory: backend
         run: python -m pip install --require-hashes -r requirements.txt -r requirements-dev.txt
-      - name: Lint and format
-        working-directory: backend
-        run: ruff check . && ruff format --check .
+      - name: Lint and format (backend, dataset tools, scripts)
+        run: |
+          (cd backend && ruff check . && ruff format --check .)
+          ruff check evals && ruff format --check evals
+          ruff check --config backend/pyproject.toml scripts
+          ruff format --check --config backend/pyproject.toml scripts
+      - name: Dataset - generator tests, labels and files match the committed dataset
+        run: |
+          python -m pytest -q -p no:cacheprovider evals/tests
+          python evals/build_dataset.py --check
       - name: Type check
         working-directory: backend
         run: mypy app

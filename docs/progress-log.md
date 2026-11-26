@@ -37,3 +37,25 @@
 - CI workflow written (backend checks with a PostgreSQL service, secret scan, image build,
   Trivy, stack + smoke test); not run yet because the GitHub repository does not exist yet.
 - Found while testing: `2 ** n` is typed as `Any` by mypy (backoff now uses `2.0 ** n`).
+
+## 2026-11-26: phase 2, synthetic labelled dataset
+
+- Generator (`evals/datasetgen`): fictional master data (4 buyer companies, 25 vendors in the
+  vendor master, 4 vendors outside it, 45 purchase orders with goods receipts), document specs
+  from one seed, HTML templates for 10 invoice layouts and 5 other document types, a reference
+  implementation of 15 validation rule codes that labels the expected findings.
+- Renderer: Chromium (Playwright image) prints each document; Pillow and pypdfium2 turn pages
+  into scans, 1-bit faxes, phone photos or PNG exports with recorded parameters.
+- Result: 200 documents, 208 pages, 16.8 MiB; 41 dev / 159 test; 65 must be reviewed; contact
+  sheet in `assets/dataset/`, statistics in `docs/evaluation/dataset-stats.md`.
+- Measured on lab host `24.179`: rendering all 200 files 43 s; re-rendering one document per
+  channel gave byte-identical files; `build_dataset.py --check` passes on the server and on the
+  workstation after copying.
+- Tests: 214 generator tests pass, including one per document that checks every labelled value
+  (numbers, dates and amounts in the locale's format, IDs, IBANs, line items) appears in the
+  printed document. The checks found two template bugs before any label was used: the
+  monospace layout printed wrapped descriptions after the figures, and the US layout dropped the
+  customer's tax ID.
+- Found while building: repeated catalogue items produced odd "batch 2" lines (items are now
+  drawn without repetition, repeats on long invoices read "delivery 2"); receipts were measured
+  against the viewport and got a long blank tail.

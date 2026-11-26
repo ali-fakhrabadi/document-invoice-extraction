@@ -1,0 +1,1621 @@
+[
+ {
+  "currency": "GBP",
+  "lines": [
+   {
+    "description": "Corrugated boxes 400 x 300 x 300 mm",
+    "quantity": "50",
+    "unit_price": "1.10"
+   },
+   {
+    "description": "Stretch film, 500 mm x 300 m",
+    "quantity": "1",
+    "unit_price": "16.94"
+   },
+   {
+    "description": "Pallet labels, roll of 1000",
+    "quantity": "12",
+    "unit_price": "15.10"
+   },
+   {
+    "description": "Stretch film, 500 mm x 300 m (delivery 2)",
+    "quantity": "20",
+    "unit_price": "16.20"
+   },
+   {
+    "description": "Void fill paper",
+    "quantity": "6",
+    "unit_price": "24.09"
+   },
+   {
+    "description": "Pallet labels, roll of 1000 (delivery 2)",
+    "quantity": "20",
+    "unit_price": "17.70"
+   },
+   {
+    "description": "Corrugated boxes 400 x 300 x 300 mm (delivery 2)",
+    "quantity": "100",
+    "unit_price": "1.40"
+   },
+   {
+    "description": "Pallet labels, roll of 1000 (delivery 3)",
+    "quantity": "3",
+    "unit_price": "18.83"
+   },
+   {
+    "description": "Packing tape, 48 mm, pack of 36",
+    "quantity": "1",
+    "unit_price": "54.30"
+   },
+   {
+    "description": "Pallet labels, roll of 1000 (delivery 4)",
+    "quantity": "4",
+    "unit_price": "24.30"
+   },
+   {
+    "description": "Void fill paper (delivery 2)",
+    "quantity": "2",
+    "unit_price": "32.50"
+   },
+   {
+    "description": "Void fill paper (delivery 3)",
+    "quantity": "1",
+    "unit_price": "38.26"
+   },
+   {
+    "description": "Packing tape, 48 mm, pack of 36 (delivery 2)",
+    "quantity": "20",
+    "unit_price": "52.20"
+   },
+   {
+    "description": "Stretch film, 500 mm x 300 m (delivery 3)",
+    "quantity": "4",
+    "unit_price": "12.00"
+   },
+   {
+    "description": "Void fill paper (delivery 4)",
+    "quantity": "4",
+    "unit_price": "22.70"
+   }
+  ],
+  "order_date": "2026-05-02",
+  "po_number": "PO-4500107",
+  "vendor_id": "V007"
+ },
+ {
+  "currency": "GBP",
+  "lines": [
+   {
+    "description": "Packing tape, 48 mm, pack of 36",
+    "quantity": "2",
+    "unit_price": "58.40"
+   },
+   {
+    "description": "Pallet labels, roll of 1000",
+    "quantity": "2",
+    "unit_price": "23.90"
+   },
+   {
+    "description": "Stretch film, 500 mm x 300 m",
+    "quantity": "1",
+    "unit_price": "18.90"
+   }
+  ],
+  "order_date": "2026-08-18",
+  "po_number": "PO-4500120",
+  "vendor_id": "V007"
+ },
+ {
+  "currency": "GBP",
+  "lines": [
+   {
+    "description": "Printed books: office safety handbook",
+    "quantity": "3",
+    "unit_price": "14.70"
+   },
+   {
+    "description": "Ballpoint pens, blue, pack of 50",
+    "quantity": "1",
+    "unit_price": "14.12"
+   },
+   {
+    "description": "Sticky notes 76 x 76 mm, 12 pads",
+    "quantity": "1",
+    "unit_price": "11.50"
+   },
+   {
+    "description": "Lever arch files, A4, pack of 10",
+    "quantity": "4",
+    "unit_price": "24.70"
+   },
+   {
+    "description": "A4 copy paper 80 gsm, box of 5 reams",
+    "quantity": "10",
+    "unit_price": "21.00"
+   },
+   {
+    "description": "Ergonomic office chair",
+    "quantity": "20",
+    "unit_price": "320.50"
+   },
+   {
+    "description": "Toner cartridge, black, high yield",
+    "quantity": "20",
+    "unit_price": "85.70"
+   }
+  ],
+  "order_date": "2026-07-11",
+  "po_number": "PO-4500131",
+  "vendor_id": "V026"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Express courier, next day",
+    "quantity": "1",
+    "unit_price": "32.70"
+   },
+   {
+    "description": "Pallet freight, standard pallet",
+    "quantity": "6",
+    "unit_price": "66.20"
+   },
+   {
+    "description": "Fuel surcharge",
+    "quantity": "1",
+    "unit_price": "17.13"
+   }
+  ],
+  "order_date": "2026-04-24",
+  "po_number": "PO-4500136",
+  "vendor_id": "V009"
+ },
+ {
+  "currency": "GBP",
+  "lines": [
+   {
+    "description": "On-site support",
+    "quantity": "4",
+    "unit_price": "100.20"
+   },
+   {
+    "description": "Software licence, annual, per user",
+    "quantity": "12",
+    "unit_price": "195.60"
+   },
+   {
+    "description": "27\" monitor, USB-C",
+    "quantity": "3",
+    "unit_price": "317.22"
+   },
+   {
+    "description": "Software licence, annual, per user (delivery 2)",
+    "quantity": "1",
+    "unit_price": "162.70"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD",
+    "quantity": "4",
+    "unit_price": "1053.29"
+   },
+   {
+    "description": "27\" monitor, USB-C (delivery 2)",
+    "quantity": "12",
+    "unit_price": "272.26"
+   },
+   {
+    "description": "On-site support (delivery 2)",
+    "quantity": "8",
+    "unit_price": "115.10"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD (delivery 2)",
+    "quantity": "6",
+    "unit_price": "1247.78"
+   },
+   {
+    "description": "Cloud backup, monthly",
+    "quantity": "3",
+    "unit_price": "147.70"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD (delivery 3)",
+    "quantity": "1",
+    "unit_price": "866.60"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD (delivery 4)",
+    "quantity": "12",
+    "unit_price": "1041.33"
+   },
+   {
+    "description": "Software licence, annual, per user (delivery 3)",
+    "quantity": "5",
+    "unit_price": "206.08"
+   },
+   {
+    "description": "27\" monitor, USB-C (delivery 3)",
+    "quantity": "1",
+    "unit_price": "336.08"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD (delivery 5)",
+    "quantity": "4",
+    "unit_price": "1210.60"
+   },
+   {
+    "description": "Software licence, annual, per user (delivery 4)",
+    "quantity": "20",
+    "unit_price": "178.25"
+   },
+   {
+    "description": "Cloud backup, monthly (delivery 2)",
+    "quantity": "2",
+    "unit_price": "99.30"
+   },
+   {
+    "description": "27\" monitor, USB-C (delivery 4)",
+    "quantity": "4",
+    "unit_price": "263.50"
+   },
+   {
+    "description": "27\" monitor, USB-C (delivery 5)",
+    "quantity": "1",
+    "unit_price": "273.90"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD (delivery 6)",
+    "quantity": "20",
+    "unit_price": "914.36"
+   },
+   {
+    "description": "Network switch, 24 ports",
+    "quantity": "6",
+    "unit_price": "225.25"
+   },
+   {
+    "description": "Cloud backup, monthly (delivery 3)",
+    "quantity": "4",
+    "unit_price": "70.10"
+   },
+   {
+    "description": "On-site support (delivery 3)",
+    "quantity": "2.5",
+    "unit_price": "119.05"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD (delivery 7)",
+    "quantity": "4",
+    "unit_price": "1025.93"
+   },
+   {
+    "description": "Cloud backup, monthly (delivery 4)",
+    "quantity": "5",
+    "unit_price": "144.80"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD (delivery 8)",
+    "quantity": "20",
+    "unit_price": "784.20"
+   },
+   {
+    "description": "27\" monitor, USB-C (delivery 6)",
+    "quantity": "1",
+    "unit_price": "225.60"
+   },
+   {
+    "description": "Cloud backup, monthly (delivery 5)",
+    "quantity": "2",
+    "unit_price": "102.31"
+   },
+   {
+    "description": "Cloud backup, monthly (delivery 6)",
+    "quantity": "1",
+    "unit_price": "51.60"
+   }
+  ],
+  "order_date": "2026-09-17",
+  "po_number": "PO-4500137",
+  "vendor_id": "V003"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Customs documentation fee",
+    "quantity": "10",
+    "unit_price": "33.30"
+   },
+   {
+    "description": "Pallet freight, standard pallet",
+    "quantity": "5",
+    "unit_price": "72.87"
+   },
+   {
+    "description": "Tail-lift delivery",
+    "quantity": "2",
+    "unit_price": "44.80"
+   },
+   {
+    "description": "Pallet freight, standard pallet (delivery 2)",
+    "quantity": "3",
+    "unit_price": "65.66"
+   },
+   {
+    "description": "Pallet freight, standard pallet (delivery 3)",
+    "quantity": "1",
+    "unit_price": "57.00"
+   },
+   {
+    "description": "Express courier, next day",
+    "quantity": "10",
+    "unit_price": "15.15"
+   },
+   {
+    "description": "Express courier, next day (delivery 2)",
+    "quantity": "2",
+    "unit_price": "30.80"
+   },
+   {
+    "description": "Warehouse storage per pallet per week",
+    "quantity": "20",
+    "unit_price": "8.39"
+   },
+   {
+    "description": "Fuel surcharge",
+    "quantity": "6",
+    "unit_price": "23.60"
+   },
+   {
+    "description": "Express courier, next day (delivery 3)",
+    "quantity": "2",
+    "unit_price": "33.90"
+   },
+   {
+    "description": "Customs documentation fee (delivery 2)",
+    "quantity": "1",
+    "unit_price": "46.74"
+   },
+   {
+    "description": "Customs documentation fee (delivery 3)",
+    "quantity": "12",
+    "unit_price": "41.11"
+   },
+   {
+    "description": "Pallet freight, standard pallet (delivery 4)",
+    "quantity": "1",
+    "unit_price": "65.53"
+   }
+  ],
+  "order_date": "2026-06-18",
+  "po_number": "PO-4500154",
+  "vendor_id": "V009"
+ },
+ {
+  "currency": "USD",
+  "lines": [
+   {
+    "description": "Staff service",
+    "quantity": "2",
+    "unit_price": "28.40"
+   }
+  ],
+  "order_date": "2026-06-27",
+  "po_number": "PO-4500174",
+  "vendor_id": "V023"
+ },
+ {
+  "currency": "GBP",
+  "lines": [
+   {
+    "description": "Cloud backup, monthly",
+    "quantity": "5",
+    "unit_price": "133.62"
+   },
+   {
+    "description": "27\" monitor, USB-C",
+    "quantity": "5",
+    "unit_price": "307.00"
+   },
+   {
+    "description": "Software licence, annual, per user",
+    "quantity": "12",
+    "unit_price": "215.60"
+   }
+  ],
+  "order_date": "2026-05-15",
+  "po_number": "PO-4500178",
+  "vendor_id": "V003"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Hot buffet per person",
+    "quantity": "1",
+    "unit_price": "21.10"
+   },
+   {
+    "description": "Hot buffet per person (delivery 2)",
+    "quantity": "6",
+    "unit_price": "19.70"
+   },
+   {
+    "description": "Fresh fruit bowl",
+    "quantity": "1",
+    "unit_price": "19.93"
+   },
+   {
+    "description": "Fresh fruit bowl (delivery 2)",
+    "quantity": "4",
+    "unit_price": "23.35"
+   },
+   {
+    "description": "Fresh fruit bowl (delivery 3)",
+    "quantity": "1",
+    "unit_price": "18.80"
+   },
+   {
+    "description": "Hot buffet per person (delivery 3)",
+    "quantity": "5",
+    "unit_price": "24.49"
+   },
+   {
+    "description": "Soft drinks, crate",
+    "quantity": "4",
+    "unit_price": "16.80"
+   },
+   {
+    "description": "Hot buffet per person (delivery 4)",
+    "quantity": "5",
+    "unit_price": "18.20"
+   },
+   {
+    "description": "Fresh fruit bowl (delivery 4)",
+    "quantity": "4",
+    "unit_price": "20.60"
+   },
+   {
+    "description": "Fresh fruit bowl (delivery 5)",
+    "quantity": "3",
+    "unit_price": "18.40"
+   },
+   {
+    "description": "Soft drinks, crate (delivery 2)",
+    "quantity": "1",
+    "unit_price": "12.50"
+   },
+   {
+    "description": "Fresh fruit bowl (delivery 6)",
+    "quantity": "1",
+    "unit_price": "27.20"
+   },
+   {
+    "description": "Hot buffet per person (delivery 5)",
+    "quantity": "4",
+    "unit_price": "17.69"
+   },
+   {
+    "description": "Sandwich platter, 10 people",
+    "quantity": "2",
+    "unit_price": "57.54"
+   },
+   {
+    "description": "Soft drinks, crate (delivery 3)",
+    "quantity": "1",
+    "unit_price": "15.93"
+   },
+   {
+    "description": "Staff service",
+    "quantity": "2.5",
+    "unit_price": "23.10"
+   }
+  ],
+  "order_date": "2026-06-11",
+  "po_number": "PO-4500181",
+  "vendor_id": "V011"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Ballpoint pens, blue, pack of 50",
+    "quantity": "10",
+    "unit_price": "11.10"
+   },
+   {
+    "description": "Desk organiser, mesh",
+    "quantity": "1",
+    "unit_price": "18.50"
+   }
+  ],
+  "order_date": "2026-04-29",
+  "po_number": "PO-4500192",
+  "vendor_id": "V008"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Ordner A4, 10 Stück",
+    "quantity": "5",
+    "unit_price": "24.84"
+   },
+   {
+    "description": "Ordner A4, 10 Stück (Lieferung 2)",
+    "quantity": "5",
+    "unit_price": "27.32"
+   },
+   {
+    "description": "Kopierpapier A4 80 g/m², Karton à 5 Pakete",
+    "quantity": "3",
+    "unit_price": "25.08"
+   },
+   {
+    "description": "Tonerkartusche schwarz, hohe Reichweite",
+    "quantity": "12",
+    "unit_price": "91.11"
+   },
+   {
+    "description": "Fachbuch Arbeitssicherheit",
+    "quantity": "1",
+    "unit_price": "34.70"
+   },
+   {
+    "description": "Ordner A4, 10 Stück (Lieferung 3)",
+    "quantity": "3",
+    "unit_price": "22.89"
+   },
+   {
+    "description": "Kugelschreiber blau, 50er Pack",
+    "quantity": "5",
+    "unit_price": "12.50"
+   },
+   {
+    "description": "Haftnotizen 76 x 76 mm, 12 Blöcke",
+    "quantity": "4",
+    "unit_price": "5.90"
+   }
+  ],
+  "order_date": "2026-05-08",
+  "po_number": "PO-4500202",
+  "vendor_id": "V013"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Software licence, annual, per user",
+    "quantity": "1",
+    "unit_price": "118.90"
+   },
+   {
+    "description": "Software licence, annual, per user (delivery 2)",
+    "quantity": "1",
+    "unit_price": "169.00"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD",
+    "quantity": "1",
+    "unit_price": "819.72"
+   },
+   {
+    "description": "Cloud backup, monthly",
+    "quantity": "3",
+    "unit_price": "58.90"
+   },
+   {
+    "description": "Network switch, 24 ports",
+    "quantity": "1",
+    "unit_price": "397.51"
+   },
+   {
+    "description": "On-site support",
+    "quantity": "1",
+    "unit_price": "81.80"
+   },
+   {
+    "description": "On-site support (delivery 2)",
+    "quantity": "2.5",
+    "unit_price": "95.10"
+   }
+  ],
+  "order_date": "2026-04-16",
+  "po_number": "PO-4500214",
+  "vendor_id": "V010"
+ },
+ {
+  "currency": "USD",
+  "lines": [
+   {
+    "description": "Process review report",
+    "quantity": "2",
+    "unit_price": "1734.78"
+   },
+   {
+    "description": "Travel expenses (at cost)",
+    "quantity": "12",
+    "unit_price": "318.36"
+   },
+   {
+    "description": "Senior consultant",
+    "quantity": "2.5",
+    "unit_price": "109.18"
+   },
+   {
+    "description": "Senior consultant (delivery 2)",
+    "quantity": "12",
+    "unit_price": "161.80"
+   },
+   {
+    "description": "Workshop facilitation, half day",
+    "quantity": "2",
+    "unit_price": "1128.90"
+   }
+  ],
+  "order_date": "2026-09-28",
+  "po_number": "PO-4500230",
+  "vendor_id": "V024"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Vor-Ort-Service",
+    "quantity": "12",
+    "unit_price": "92.90"
+   },
+   {
+    "description": "Vor-Ort-Service (Lieferung 2)",
+    "quantity": "7.5",
+    "unit_price": "116.52"
+   },
+   {
+    "description": "Monitor 27 Zoll, USB-C",
+    "quantity": "3",
+    "unit_price": "365.60"
+   },
+   {
+    "description": "Vor-Ort-Service (Lieferung 3)",
+    "quantity": "1",
+    "unit_price": "106.10"
+   },
+   {
+    "description": "Softwarelizenz, jährlich je Nutzer",
+    "quantity": "1",
+    "unit_price": "111.10"
+   },
+   {
+    "description": "Netzwerk-Switch 24 Port",
+    "quantity": "20",
+    "unit_price": "205.20"
+   },
+   {
+    "description": "Notebook 14 Zoll, 16 GB RAM, 512 GB SSD",
+    "quantity": "10",
+    "unit_price": "1146.80"
+   },
+   {
+    "description": "Vor-Ort-Service (Lieferung 4)",
+    "quantity": "2",
+    "unit_price": "107.76"
+   }
+  ],
+  "order_date": "2026-07-13",
+  "po_number": "PO-4500242",
+  "vendor_id": "V016"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Carpet deep clean",
+    "quantity": "200",
+    "unit_price": "4.29"
+   },
+   {
+    "description": "Washroom supplies",
+    "quantity": "1",
+    "unit_price": "44.80"
+   }
+  ],
+  "order_date": "2026-08-19",
+  "po_number": "PO-4500251",
+  "vendor_id": "V012"
+ },
+ {
+  "currency": "GBP",
+  "lines": [
+   {
+    "description": "27\" monitor, USB-C",
+    "quantity": "4",
+    "unit_price": "266.60"
+   },
+   {
+    "description": "Network switch, 24 ports",
+    "quantity": "3",
+    "unit_price": "408.40"
+   },
+   {
+    "description": "On-site support",
+    "quantity": "2",
+    "unit_price": "94.69"
+   },
+   {
+    "description": "Software licence, annual, per user",
+    "quantity": "5",
+    "unit_price": "212.80"
+   },
+   {
+    "description": "Laptop 14\", 16 GB RAM, 512 GB SSD",
+    "quantity": "2",
+    "unit_price": "1193.36"
+   },
+   {
+    "description": "Cloud backup, monthly",
+    "quantity": "20",
+    "unit_price": "101.65"
+   }
+  ],
+  "order_date": "2026-09-01",
+  "po_number": "PO-4500260",
+  "vendor_id": "V003"
+ },
+ {
+  "currency": "GBP",
+  "lines": [
+   {
+    "description": "Lever arch files, A4, pack of 10",
+    "quantity": "1",
+    "unit_price": "24.97"
+   },
+   {
+    "description": "Ergonomic office chair",
+    "quantity": "1",
+    "unit_price": "248.40"
+   },
+   {
+    "description": "Printed books: office safety handbook",
+    "quantity": "12",
+    "unit_price": "23.30"
+   },
+   {
+    "description": "Sticky notes 76 x 76 mm, 12 pads",
+    "quantity": "2",
+    "unit_price": "6.28"
+   },
+   {
+    "description": "Ballpoint pens, blue, pack of 50",
+    "quantity": "4",
+    "unit_price": "10.00"
+   },
+   {
+    "description": "A4 copy paper 80 gsm, box of 5 reams",
+    "quantity": "4",
+    "unit_price": "27.10"
+   }
+  ],
+  "order_date": "2026-07-08",
+  "po_number": "PO-4500273",
+  "vendor_id": "V001"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Kopierpapier A4 80 g/m², Karton à 5 Pakete",
+    "quantity": "2",
+    "unit_price": "21.23"
+   },
+   {
+    "description": "Kugelschreiber blau, 50er Pack",
+    "quantity": "3",
+    "unit_price": "11.80"
+   },
+   {
+    "description": "Ordner A4, 10 Stück",
+    "quantity": "1",
+    "unit_price": "25.38"
+   },
+   {
+    "description": "Haftnotizen 76 x 76 mm, 12 Blöcke",
+    "quantity": "4",
+    "unit_price": "9.60"
+   }
+  ],
+  "order_date": "2026-10-18",
+  "po_number": "PO-4500277",
+  "vendor_id": "V013"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Servicepersonal",
+    "quantity": "2",
+    "unit_price": "31.51"
+   },
+   {
+    "description": "Warmes Buffet je Person",
+    "quantity": "1",
+    "unit_price": "24.59"
+   },
+   {
+    "description": "Getränkekiste Wasser",
+    "quantity": "2",
+    "unit_price": "14.21"
+   }
+  ],
+  "order_date": "2026-04-23",
+  "po_number": "PO-4500280",
+  "vendor_id": "V017"
+ },
+ {
+  "currency": "GBP",
+  "lines": [
+   {
+    "description": "Packing tape, 48 mm, pack of 36",
+    "quantity": "1",
+    "unit_price": "46.70"
+   },
+   {
+    "description": "Corrugated boxes 400 x 300 x 300 mm",
+    "quantity": "100",
+    "unit_price": "1.50"
+   },
+   {
+    "description": "Stretch film, 500 mm x 300 m",
+    "quantity": "2",
+    "unit_price": "13.47"
+   }
+  ],
+  "order_date": "2026-09-19",
+  "po_number": "PO-4500293",
+  "vendor_id": "V007"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Kopierpapier A4 80 g/m², Karton à 5 Pakete",
+    "quantity": "20",
+    "unit_price": "24.20"
+   },
+   {
+    "description": "Tonerkartusche schwarz, hohe Reichweite",
+    "quantity": "1",
+    "unit_price": "60.23"
+   },
+   {
+    "description": "Ordner A4, 10 Stück",
+    "quantity": "1",
+    "unit_price": "24.30"
+   },
+   {
+    "description": "Fachbuch Arbeitssicherheit",
+    "quantity": "6",
+    "unit_price": "35.23"
+   },
+   {
+    "description": "Kugelschreiber blau, 50er Pack",
+    "quantity": "2",
+    "unit_price": "8.41"
+   }
+  ],
+  "order_date": "2026-04-24",
+  "po_number": "PO-4500309",
+  "vendor_id": "V013"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Netzwerk-Switch 24 Port",
+    "quantity": "1",
+    "unit_price": "393.56"
+   },
+   {
+    "description": "Notebook 14 Zoll, 16 GB RAM, 512 GB SSD",
+    "quantity": "2",
+    "unit_price": "1171.40"
+   },
+   {
+    "description": "Softwarelizenz, jährlich je Nutzer",
+    "quantity": "3",
+    "unit_price": "224.53"
+   },
+   {
+    "description": "Softwarelizenz, jährlich je Nutzer (Lieferung 2)",
+    "quantity": "2",
+    "unit_price": "148.70"
+   },
+   {
+    "description": "Monitor 27 Zoll, USB-C",
+    "quantity": "10",
+    "unit_price": "358.69"
+   },
+   {
+    "description": "Vor-Ort-Service",
+    "quantity": "8",
+    "unit_price": "96.70"
+   }
+  ],
+  "order_date": "2026-08-07",
+  "po_number": "PO-4500325",
+  "vendor_id": "V016"
+ },
+ {
+  "currency": "GBP",
+  "lines": [
+   {
+    "description": "Process review report",
+    "quantity": "3",
+    "unit_price": "1910.90"
+   },
+   {
+    "description": "Process review report (delivery 2)",
+    "quantity": "6",
+    "unit_price": "3288.30"
+   },
+   {
+    "description": "Senior consultant",
+    "quantity": "1",
+    "unit_price": "138.60"
+   },
+   {
+    "description": "Travel expenses (at cost)",
+    "quantity": "10",
+    "unit_price": "243.91"
+   },
+   {
+    "description": "Senior consultant (delivery 2)",
+    "quantity": "6",
+    "unit_price": "165.59"
+   },
+   {
+    "description": "Workshop facilitation, half day",
+    "quantity": "12",
+    "unit_price": "1044.80"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 2)",
+    "quantity": "10",
+    "unit_price": "881.52"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 3)",
+    "quantity": "5",
+    "unit_price": "917.14"
+   },
+   {
+    "description": "Process review report (delivery 3)",
+    "quantity": "2",
+    "unit_price": "3403.10"
+   },
+   {
+    "description": "Senior consultant (delivery 3)",
+    "quantity": "2.5",
+    "unit_price": "144.60"
+   },
+   {
+    "description": "Process review report (delivery 4)",
+    "quantity": "2",
+    "unit_price": "1882.60"
+   },
+   {
+    "description": "Process review report (delivery 5)",
+    "quantity": "12",
+    "unit_price": "1719.40"
+   },
+   {
+    "description": "Travel expenses (at cost) (delivery 2)",
+    "quantity": "1",
+    "unit_price": "190.50"
+   },
+   {
+    "description": "Travel expenses (at cost) (delivery 3)",
+    "quantity": "6",
+    "unit_price": "92.47"
+   },
+   {
+    "description": "Process review report (delivery 6)",
+    "quantity": "4",
+    "unit_price": "1854.20"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 4)",
+    "quantity": "5",
+    "unit_price": "986.40"
+   },
+   {
+    "description": "Travel expenses (at cost) (delivery 4)",
+    "quantity": "1",
+    "unit_price": "191.10"
+   },
+   {
+    "description": "Process review report (delivery 7)",
+    "quantity": "10",
+    "unit_price": "3252.45"
+   },
+   {
+    "description": "Process review report (delivery 8)",
+    "quantity": "12",
+    "unit_price": "1796.20"
+   },
+   {
+    "description": "Process review report (delivery 9)",
+    "quantity": "10",
+    "unit_price": "2403.31"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 5)",
+    "quantity": "2",
+    "unit_price": "889.33"
+   },
+   {
+    "description": "Process review report (delivery 10)",
+    "quantity": "3",
+    "unit_price": "2972.70"
+   },
+   {
+    "description": "Senior consultant (delivery 4)",
+    "quantity": "6",
+    "unit_price": "107.80"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 6)",
+    "quantity": "2",
+    "unit_price": "1139.80"
+   },
+   {
+    "description": "Process review report (delivery 11)",
+    "quantity": "10",
+    "unit_price": "1592.10"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 7)",
+    "quantity": "5",
+    "unit_price": "709.20"
+   },
+   {
+    "description": "Travel expenses (at cost) (delivery 5)",
+    "quantity": "6",
+    "unit_price": "48.51"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 8)",
+    "quantity": "1",
+    "unit_price": "925.17"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 9)",
+    "quantity": "2",
+    "unit_price": "1037.90"
+   },
+   {
+    "description": "Travel expenses (at cost) (delivery 6)",
+    "quantity": "1",
+    "unit_price": "166.80"
+   }
+  ],
+  "order_date": "2026-06-02",
+  "po_number": "PO-4500342",
+  "vendor_id": "V006"
+ },
+ {
+  "currency": "GBP",
+  "lines": [
+   {
+    "description": "Hot buffet per person",
+    "quantity": "5",
+    "unit_price": "24.58"
+   },
+   {
+    "description": "Fresh fruit bowl",
+    "quantity": "12",
+    "unit_price": "27.30"
+   },
+   {
+    "description": "Sandwich platter, 10 people",
+    "quantity": "12",
+    "unit_price": "49.47"
+   }
+  ],
+  "order_date": "2026-05-26",
+  "po_number": "PO-4500357",
+  "vendor_id": "V004"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Additional cleaning hours",
+    "quantity": "16",
+    "unit_price": "21.50"
+   },
+   {
+    "description": "Carpet deep clean",
+    "quantity": "500",
+    "unit_price": "3.70"
+   },
+   {
+    "description": "Office cleaning, weekly contract",
+    "quantity": "12",
+    "unit_price": "239.10"
+   },
+   {
+    "description": "Washroom supplies",
+    "quantity": "2",
+    "unit_price": "56.50"
+   }
+  ],
+  "order_date": "2026-04-24",
+  "po_number": "PO-4500362",
+  "vendor_id": "V012"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Netzwerk-Switch 24 Port",
+    "quantity": "6",
+    "unit_price": "190.22"
+   },
+   {
+    "description": "Monitor 27 Zoll, USB-C",
+    "quantity": "5",
+    "unit_price": "284.20"
+   }
+  ],
+  "order_date": "2026-06-22",
+  "po_number": "PO-4500372",
+  "vendor_id": "V016"
+ },
+ {
+  "currency": "USD",
+  "lines": [
+   {
+    "description": "Software licence, annual, per user",
+    "quantity": "4",
+    "unit_price": "186.90"
+   },
+   {
+    "description": "On-site support",
+    "quantity": "7.5",
+    "unit_price": "112.86"
+   },
+   {
+    "description": "On-site support (delivery 2)",
+    "quantity": "16",
+    "unit_price": "109.11"
+   },
+   {
+    "description": "27\" monitor, USB-C",
+    "quantity": "6",
+    "unit_price": "246.02"
+   },
+   {
+    "description": "On-site support (delivery 3)",
+    "quantity": "12",
+    "unit_price": "74.80"
+   },
+   {
+    "description": "Network switch, 24 ports",
+    "quantity": "20",
+    "unit_price": "354.30"
+   },
+   {
+    "description": "On-site support (delivery 4)",
+    "quantity": "6",
+    "unit_price": "97.40"
+   },
+   {
+    "description": "Network switch, 24 ports (delivery 2)",
+    "quantity": "1",
+    "unit_price": "328.63"
+   }
+  ],
+  "order_date": "2026-09-22",
+  "po_number": "PO-4500381",
+  "vendor_id": "V022"
+ },
+ {
+  "currency": "GBP",
+  "lines": [
+   {
+    "description": "Workshop facilitation, half day",
+    "quantity": "6",
+    "unit_price": "858.40"
+   },
+   {
+    "description": "Travel expenses (at cost)",
+    "quantity": "2",
+    "unit_price": "281.50"
+   },
+   {
+    "description": "Travel expenses (at cost) (delivery 2)",
+    "quantity": "1",
+    "unit_price": "218.40"
+   },
+   {
+    "description": "Workshop facilitation, half day (delivery 2)",
+    "quantity": "20",
+    "unit_price": "680.87"
+   },
+   {
+    "description": "Process review report",
+    "quantity": "1",
+    "unit_price": "2317.80"
+   }
+  ],
+  "order_date": "2026-05-24",
+  "po_number": "PO-4500397",
+  "vendor_id": "V006"
+ },
+ {
+  "currency": "GBP",
+  "lines": [
+   {
+    "description": "Ballpoint pens, blue, pack of 50",
+    "quantity": "1",
+    "unit_price": "11.37"
+   },
+   {
+    "description": "Sticky notes 76 x 76 mm, 12 pads",
+    "quantity": "2",
+    "unit_price": "9.61"
+   },
+   {
+    "description": "Desk organiser, mesh",
+    "quantity": "1",
+    "unit_price": "20.80"
+   },
+   {
+    "description": "Sticky notes 76 x 76 mm, 12 pads (delivery 2)",
+    "quantity": "10",
+    "unit_price": "9.50"
+   },
+   {
+    "description": "A4 copy paper 80 gsm, box of 5 reams",
+    "quantity": "5",
+    "unit_price": "20.50"
+   },
+   {
+    "description": "Ergonomic office chair",
+    "quantity": "20",
+    "unit_price": "231.50"
+   },
+   {
+    "description": "Toner cartridge, black, high yield",
+    "quantity": "4",
+    "unit_price": "82.10"
+   },
+   {
+    "description": "Printed books: office safety handbook",
+    "quantity": "6",
+    "unit_price": "16.70"
+   },
+   {
+    "description": "Ballpoint pens, blue, pack of 50 (delivery 2)",
+    "quantity": "20",
+    "unit_price": "13.20"
+   },
+   {
+    "description": "Desk organiser, mesh (delivery 2)",
+    "quantity": "3",
+    "unit_price": "14.40"
+   },
+   {
+    "description": "Toner cartridge, black, high yield (delivery 2)",
+    "quantity": "20",
+    "unit_price": "103.20"
+   },
+   {
+    "description": "Ergonomic office chair (delivery 2)",
+    "quantity": "2",
+    "unit_price": "341.97"
+   }
+  ],
+  "order_date": "2026-09-27",
+  "po_number": "PO-4500407",
+  "vendor_id": "V001"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Tonerkartusche schwarz, hohe Reichweite",
+    "quantity": "10",
+    "unit_price": "59.60"
+   },
+   {
+    "description": "Ordner A4, 10 Stück",
+    "quantity": "3",
+    "unit_price": "19.22"
+   }
+  ],
+  "order_date": "2026-06-28",
+  "po_number": "PO-4500423",
+  "vendor_id": "V013"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Expresszustellung",
+    "quantity": "5",
+    "unit_price": "28.20"
+   },
+   {
+    "description": "Dieselzuschlag",
+    "quantity": "1",
+    "unit_price": "9.27"
+   },
+   {
+    "description": "Palettentransport Europalette",
+    "quantity": "2",
+    "unit_price": "61.30"
+   },
+   {
+    "description": "Palettentransport Europalette (Lieferung 2)",
+    "quantity": "2",
+    "unit_price": "64.21"
+   },
+   {
+    "description": "Zollabwicklung",
+    "quantity": "12",
+    "unit_price": "56.98"
+   },
+   {
+    "description": "Dieselzuschlag (Lieferung 2)",
+    "quantity": "1",
+    "unit_price": "9.90"
+   },
+   {
+    "description": "Lagerung je Palette und Woche",
+    "quantity": "5",
+    "unit_price": "4.30"
+   },
+   {
+    "description": "Palettentransport Europalette (Lieferung 3)",
+    "quantity": "20",
+    "unit_price": "85.40"
+   },
+   {
+    "description": "Palettentransport Europalette (Lieferung 4)",
+    "quantity": "1",
+    "unit_price": "67.60"
+   },
+   {
+    "description": "Dieselzuschlag (Lieferung 3)",
+    "quantity": "1",
+    "unit_price": "33.00"
+   },
+   {
+    "description": "Expresszustellung (Lieferung 2)",
+    "quantity": "10",
+    "unit_price": "30.85"
+   },
+   {
+    "description": "Lagerung je Palette und Woche (Lieferung 2)",
+    "quantity": "12",
+    "unit_price": "5.90"
+   }
+  ],
+  "order_date": "2026-06-04",
+  "po_number": "PO-4500427",
+  "vendor_id": "V015"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Kaffee- und Teeservice je Person",
+    "quantity": "20",
+    "unit_price": "5.50"
+   },
+   {
+    "description": "Belegte Brötchen, Platte für 10 Personen",
+    "quantity": "2",
+    "unit_price": "40.60"
+   }
+  ],
+  "order_date": "2026-10-15",
+  "po_number": "PO-4500432",
+  "vendor_id": "V017"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Belegte Brötchen, Platte für 10 Personen",
+    "quantity": "3",
+    "unit_price": "50.20"
+   },
+   {
+    "description": "Kaffee- und Teeservice je Person",
+    "quantity": "1",
+    "unit_price": "6.50"
+   },
+   {
+    "description": "Warmes Buffet je Person",
+    "quantity": "10",
+    "unit_price": "18.80"
+   }
+  ],
+  "order_date": "2026-05-15",
+  "po_number": "PO-4500440",
+  "vendor_id": "V017"
+ },
+ {
+  "currency": "GBP",
+  "lines": [
+   {
+    "description": "Fresh fruit bowl",
+    "quantity": "10",
+    "unit_price": "25.10"
+   },
+   {
+    "description": "Hot buffet per person",
+    "quantity": "3",
+    "unit_price": "23.30"
+   },
+   {
+    "description": "Soft drinks, crate",
+    "quantity": "1",
+    "unit_price": "12.30"
+   },
+   {
+    "description": "Staff service",
+    "quantity": "8",
+    "unit_price": "25.19"
+   },
+   {
+    "description": "Coffee and tea service per person",
+    "quantity": "2",
+    "unit_price": "6.30"
+   },
+   {
+    "description": "Sandwich platter, 10 people",
+    "quantity": "1",
+    "unit_price": "40.50"
+   }
+  ],
+  "order_date": "2026-07-20",
+  "po_number": "PO-4500451",
+  "vendor_id": "V004"
+ },
+ {
+  "currency": "USD",
+  "lines": [
+   {
+    "description": "Fuel surcharge",
+    "quantity": "2",
+    "unit_price": "28.80"
+   },
+   {
+    "description": "Tail-lift delivery",
+    "quantity": "2",
+    "unit_price": "30.80"
+   }
+  ],
+  "order_date": "2026-11-06",
+  "po_number": "PO-4500455",
+  "vendor_id": "V021"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "A4 copy paper 80 gsm, box of 5 reams",
+    "quantity": "2",
+    "unit_price": "25.62"
+   },
+   {
+    "description": "Ergonomic office chair",
+    "quantity": "2",
+    "unit_price": "296.25"
+   },
+   {
+    "description": "Sticky notes 76 x 76 mm, 12 pads",
+    "quantity": "5",
+    "unit_price": "6.80"
+   }
+  ],
+  "order_date": "2026-07-12",
+  "po_number": "PO-4500462",
+  "vendor_id": "V008"
+ },
+ {
+  "currency": "USD",
+  "lines": [
+   {
+    "description": "Welding work",
+    "quantity": "2",
+    "unit_price": "59.57"
+   }
+  ],
+  "order_date": "2026-07-29",
+  "po_number": "PO-4500467",
+  "vendor_id": "V025"
+ },
+ {
+  "currency": "EUR",
+  "lines": [
+   {
+    "description": "Laserzuschnitt je Blech",
+    "quantity": "6",
+    "unit_price": "24.50"
+   },
+   {
+    "description": "Edelstahlrohr 40 x 2 mm, 6 m",
+    "quantity": "1",
+    "unit_price": "46.20"
+   },
+   {
+    "description": "Edelstahlrohr 40 x 2 mm, 6 m (Lieferung 2)",
+    "quantity": "4",
+    "unit_price": "50.75"
+   },
+   {
+    "description": "Pulverbeschichtung je Teil",
+    "quantity": "2",
+    "unit_price": "8.50"
+   },
+   {
+    "description": "Winkelhalter verzinkt",
+    "quantity": "4",
+    "unit_price": "6.20"
+   },
+   {
+    "description": "Laserzuschnitt je Blech (Lieferung 2)",
+    "quantity": "20",
+    "unit_price": "44.51"
+   },
+   {
+    "description": "Pulverbeschichtung je Teil (Lieferung 2)",
+    "quantity": "12",
+    "unit_price": "4.12"
+   },
+   {
+    "description": "Winkelhalter verzinkt (Lieferung 2)",
+    "quantity": "3",
+    "unit_price": "5.41"
+   },
+   {
+    "description": "Laserzuschnitt je Blech (Lieferung 3)",
+    "quantity": "5",
+    "unit_price": "22.70"
+   },
+   {
+    "description": "Winkelhalter verzinkt (Lieferung 3)",
+    "quantity": "2",
+    "unit_price": "5.50"
+   },
+   {
+    "description": "Winkelhalter verzinkt (Lieferung 4)",
+    "quantity": "10",
+    "unit_price": "5.24"
+   },
+   {
+    "description": "Winkelhalter verzinkt (Lieferung 5)",
+    "quantity": "1",
+    "unit_price": "2.30"
+   },
+   {
+    "description": "Pulverbeschichtung je Teil (Lieferung 3)",
+    "quantity": "3",
+    "unit_price": "8.10"
+   },
+   {
+    "description": "Pulverbeschichtung je Teil (Lieferung 4)",
+    "quantity": "12",
+    "unit_price": "8.80"
+   }
+  ],
+  "order_date": "2026-07-05",
+  "po_number": "PO-4500473",
+  "vendor_id": "V014"
+ }
+]

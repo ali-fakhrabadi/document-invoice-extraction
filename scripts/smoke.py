@@ -40,7 +40,9 @@ def make_pdf(text: str) -> bytes:
     xref = len(out)
     out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode()
     out += b"".join(f"{o:010d} 00000 n \n".encode() for o in offsets)
-    out += f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+    out += (
+        f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+    )
     return bytes(out)
 
 
@@ -71,9 +73,14 @@ class Client:
     def upload(self, filename: str, data: bytes) -> tuple[int, Any]:
         boundary = uuid.uuid4().hex
         body = (
-            f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{filename}"\r\n'
-            "Content-Type: application/pdf\r\n\r\n"
-        ).encode() + data + f"\r\n--{boundary}--\r\n".encode()
+            (
+                f"--{boundary}\r\n"
+                f'Content-Disposition: form-data; name="file"; filename="{filename}"\r\n'
+                "Content-Type: application/pdf\r\n\r\n"
+            ).encode()
+            + data
+            + f"\r\n--{boundary}--\r\n".encode()
+        )
         status, _, raw = self.request(
             "POST", "/api/v1/documents", body, f"multipart/form-data; boundary={boundary}"
         )
@@ -126,7 +133,9 @@ def main() -> None:
     status, headers, data = client.request("GET", f"/api/v1/documents/{doc_id}/file")
     headers = {k.lower(): v for k, v in headers.items()}
     check(status == 200 and data == pdf, "download returns the original bytes")
-    check(headers.get("content-disposition", "").startswith("attachment"), "download is an attachment")
+    check(
+        headers.get("content-disposition", "").startswith("attachment"), "download is an attachment"
+    )
 
     status, again = client.upload("renamed.pdf", pdf)
     check(status == 200 and again["document"]["id"] == doc_id, "same bytes again = same document")

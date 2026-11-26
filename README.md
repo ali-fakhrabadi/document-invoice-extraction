@@ -5,10 +5,10 @@ JSON with an LLM: upload, OCR for scans, schema-validated extraction, accounting
 VAT, dates, duplicates, PO match), human review for low-confidence fields, and export or ERP push.
 Independent reference project; synthetic data only.
 
-> **Status: phase 1 of 8 (foundation).** Intake, storage, the job queue, the sandboxed
-> preprocessing worker, authentication and the Compose stack are done and tested. Extraction,
-> validation, review and exports follow; see [the implementation plan](docs/implementation-plan.md)
-> and [the progress log](docs/progress-log.md).
+> **Status: phase 2 of 8.** The foundation (intake, storage, job queue, sandboxed worker,
+> authentication, Compose stack) and the synthetic labelled dataset are done and tested.
+> Extraction, validation, review and exports follow; see
+> [the implementation plan](docs/implementation-plan.md) and [the progress log](docs/progress-log.md).
 
 ## What works now
 
@@ -27,6 +27,15 @@ Independent reference project; synthetic data only.
   reprocesses and deletes. Argon2id passwords, 15-minute JWT access tokens, rotating refresh tokens
   with reuse detection, an audit trail of every change.
 - **Downloads** of originals are always attachments with a sandboxing CSP.
+
+## Evaluation dataset
+
+200 synthetic business documents with field-level ground truth: invoices in 10 layouts,
+receipts, purchase orders, credit notes, insurance claim forms and non-invoice documents, in
+four locales, as born-digital PDFs, scans, faxes, phone photos and images, with seeded
+accounting problems, duplicates and prompt injections. Details: [evals/README.md](evals/README.md).
+
+![Dataset contact sheet](assets/dataset/contact-sheet.png)
 
 ## Run it
 
@@ -58,8 +67,9 @@ web entry point passed.
 | `backend/app` | FastAPI app: `api/`, `core/` (config, auth, errors, logging), `db/`, `intake/` (type detection, storage), `services/` (documents, jobs, audit, auth), `worker/` (queue loop, sandbox, inspection) |
 | `backend/tests` | unit and integration tests |
 | `deploy/` | PostgreSQL role setup, the web entry point (nginx) |
+| `evals/` | dataset generator and renderer, the dataset (`evals/dataset/`), its tests |
 | `scripts/` | secrets, demo users, lock files, checks, smoke test |
-| `docs/` | plan, progress log, deployment |
+| `docs/` | plan, progress log, deployment, evaluation (dataset statistics) |
 
 ## License
 

@@ -1,0 +1,74 @@
+[
+ {
+  "address": [
+   "14 Carrow Street",
+   "Norwich NR1 3BQ",
+   "United Kingdom"
+  ],
+  "category": "",
+  "country": "GB",
+  "email": null,
+  "iban": null,
+  "id": "B-GB",
+  "in_master": true,
+  "locale": "en-GB",
+  "name": "Ledgerline Trading Ltd",
+  "payment_terms_days": 30,
+  "phone": null,
+  "tax_id": "GB870914510"
+ },
+ {
+  "address": [
+   "Unit 6, Fernhill Business Park",
+   "Cork T12 X2Y4",
+   "Ireland"
+  ],
+  "category": "",
+  "country": "IE",
+  "email": null,
+  "iban": null,
+  "id": "B-IE",
+  "in_master": true,
+  "locale": "en-IE",
+  "name": "Ledgerline Ireland Ltd",
+  "payment_terms_days": 30,
+  "phone": null,
+  "tax_id": "IE3416538R"
+ },
+ {
+  "address": [
+   "Hafenstraße 21",
+   "28217 Bremen",
+   "Deutschland"
+  ],
+  "category": "",
+  "country": "DE",
+  "email": null,
+  "iban": null,
+  "id": "B-DE",
+  "in_master": true,
+  "locale": "de-DE",
+  "name": "Ledgerline GmbH",
+  "payment_terms_days": 30,
+  "phone": null,
+  "tax_id": "DE389665530"
+ },
+ {
+  "address": [
+   "410 Larkin Avenue, Suite 200",
+   "Columbus, OH 43215",
+   "USA"
+  ],
+  "category": "",
+  "country": "US",
+  "email": null,
+  "iban": null,
+  "id": "B-US",
+  "in_master": true,
+  "locale": "en-US",
+  "name": "Ledgerline Inc.",
+  "payment_terms_days": 30,
+  "phone": null,
+  "tax_id": "73-2257758"
+ }
+]

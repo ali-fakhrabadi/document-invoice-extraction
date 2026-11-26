@@ -1,0 +1,6 @@
+# Dataset rendering and evaluation tools (run in the evals image). Locked into
+# requirements.txt with hashes by scripts/lock.sh conventions (see evals/README.md).
+playwright==1.64.1
+pypdfium2==5.15.2
+pillow==13.0.0
+pytest==9.2.0

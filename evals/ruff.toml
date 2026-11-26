@@ -1,0 +1,8 @@
+# The dataset tools follow the backend's lint rules, with two exceptions: the generator uses
+# seeded pseudo-random numbers on purpose (reproducible data, not security), and the HTML
+# templates keep markup on one line where wrapping would hurt readability.
+extend = "../backend/pyproject.toml"
+
+[lint.per-file-ignores]
+"**" = ["S311"]
+"datasetgen/templates.py" = ["E501", "RUF001"]
