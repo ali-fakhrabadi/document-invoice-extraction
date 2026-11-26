@@ -2,9 +2,12 @@
 
     python -m app.worker.main
 
-Several workers can run at once (``FOR UPDATE SKIP LOCKED``). The loop touches a heartbeat
-file that the container health check reads, also while a long job is running. SIGTERM lets
-the current job finish, then the worker exits.
+Each document goes through three jobs, each retried on its own:
+``inspect`` (page count, text layer) -> ``read_text`` (text layer or OCR, page images) ->
+``extract`` (classification, model, normalisation, evidence). Parsing runs in sandboxed child
+processes; the model call runs here. Several workers can run at once (``SKIP LOCKED``).
+A heartbeat thread keeps the container health check green during long model calls; SIGTERM
+lets the current job finish, then the worker exits.
 """
 
 from __future__ import annotations
@@ -13,23 +16,37 @@ import logging
 import os
 import signal
 import socket
+import threading
 import time
 import uuid
 from pathlib import Path
 from types import FrameType
+from typing import Any
 
 from sqlalchemy import delete
 
 from app.core.config import Settings, get_settings
 from app.core.logging import configure_logging
-from app.db.models import Document, DocumentPage, DocumentStatus, JobKind
+from app.db.models import Document, DocumentPage, DocumentStatus, JobKind, MediaType
 from app.db.session import session_scope
+from app.extraction import pipeline
+from app.extraction.providers import ProviderError, make_provider
 from app.intake import storage
 from app.services import audit, jobs
+from app.services import extraction as store
 from app.worker.inspect import InspectionError
-from app.worker.sandbox import run_inspection
+from app.worker.sandbox import run_inspection, run_task
 
 log = logging.getLogger("extract.worker")
+SWEEP_INTERVAL_S = 300
+
+
+class JobFailed(Exception):
+    def __init__(self, code: str, message: str, *, permanent: bool):
+        super().__init__(message)
+        self.code = code
+        self.message = message
+        self.permanent = permanent
 
 
 class Worker:
@@ -44,6 +61,7 @@ class Worker:
         except OSError:
             log.warning("heartbeat file not writable")
 
+    # --- one job --------------------------------------------------------------------------
     def run_once(self) -> bool:
         """Claim and run one job. Returns False when no job was due."""
         with session_scope() as db:
@@ -52,47 +70,66 @@ class Worker:
                 return False
             document = db.get(Document, claimed.document_id)
             if document is not None:
-                document.status = DocumentStatus.PREPROCESSING
+                document.status = (
+                    DocumentStatus.EXTRACTING
+                    if claimed.kind == JobKind.EXTRACT
+                    else DocumentStatus.PREPROCESSING
+                )
         started = time.perf_counter()
-        log.info(
-            "job started",
-            extra={
-                "job_id": str(claimed.id),
-                "kind": claimed.kind.value,
-                "document_id": str(claimed.document_id),
-                "attempt": claimed.attempt,
-                "correlation_id": claimed.correlation_id,
-            },
-        )
-        if claimed.kind == JobKind.INSPECT:
-            self._inspect(claimed, started)
+        context = {
+            "job_id": str(claimed.id),
+            "kind": claimed.kind.value,
+            "document_id": str(claimed.document_id),
+            "attempt": claimed.attempt,
+            "correlation_id": claimed.correlation_id,
+        }
+        log.info("job started", extra=context)
+        handler = {
+            JobKind.INSPECT: self._inspect,
+            JobKind.READ_TEXT: self._read_text,
+            JobKind.EXTRACT: self._extract,
+        }[claimed.kind]
+        try:
+            handler(claimed, started)
+        except JobFailed as exc:
+            self._failed(claimed, exc)
+        except InspectionError as exc:
+            self._failed(claimed, JobFailed(exc.code, exc.message, permanent=exc.permanent))
+        except ProviderError as exc:
+            self._failed(claimed, JobFailed(exc.code, exc.message, permanent=not exc.transient))
+        except Exception as exc:
+            log.exception("job crashed", extra=context)
+            self._failed(claimed, JobFailed("internal_error", type(exc).__name__, permanent=False))
         return True
 
-    def _inspect(self, claimed: jobs.Claimed, started: float) -> None:
+    def _document(self, claimed: jobs.Claimed) -> tuple[str, str, bool | None, int | None]:
         with session_scope() as db:
             document = db.get(Document, claimed.document_id)
             if document is None:
-                jobs.fail(
-                    db, self.settings, claimed.id, self.worker_id, "document gone", permanent=True
-                )
-                return
-            sha256, media_type = document.sha256, document.media_type.value
-        path = storage.path_for(self.settings.storage_dir, sha256)
-        try:
-            if not path.is_file():
-                raise InspectionError("file_missing", "The stored file is missing", permanent=True)
-            result = run_inspection(
-                str(path),
-                media_type,
-                max_pages=self.settings.max_pages,
-                max_pixels=self.settings.max_image_pixels,
-                timeout_s=self.settings.worker_task_timeout_s,
-                memory_mb=self.settings.worker_task_memory_mb,
-                on_wait=self.heartbeat,
+                raise JobFailed("document_gone", "The document was deleted", permanent=True)
+            return (
+                document.sha256,
+                document.media_type.value,
+                document.has_text_layer,
+                document.page_count,
             )
-        except InspectionError as exc:
-            self._failed(claimed, exc)
-            return
+
+    def _path(self, sha256: str) -> str:
+        path = storage.path_for(self.settings.storage_dir, sha256)
+        if not path.is_file():
+            raise JobFailed("file_missing", "The stored file is missing", permanent=True)
+        return str(path)
+
+    def _finish(
+        self,
+        claimed: jobs.Claimed,
+        started: float,
+        status: DocumentStatus,
+        action: str,
+        details: dict[str, Any],
+        apply: Any = None,
+        follow_up: JobKind | None = None,
+    ) -> None:
         duration_ms = int((time.perf_counter() - started) * 1000)
         with session_scope() as db:
             if not jobs.complete(db, claimed.id, self.worker_id, duration_ms):
@@ -101,6 +138,36 @@ class Worker:
             document = db.get(Document, claimed.document_id, with_for_update=True)
             if document is None:
                 return
+            if apply is not None:
+                apply(db, document)
+            document.status = status
+            document.error_code = None
+            document.error_message = None
+            audit.record(
+                db,
+                action,
+                actor_type="worker",
+                document_id=document.id,
+                correlation_id=claimed.correlation_id,
+                details=details | {"duration_ms": duration_ms},
+            )
+            if follow_up is not None:
+                jobs.enqueue(db, self.settings, follow_up, document.id, claimed.correlation_id)
+        log.info("job done", extra={"job_id": str(claimed.id), "duration_ms": duration_ms})
+
+    def _inspect(self, claimed: jobs.Claimed, started: float) -> None:
+        sha256, media_type, _, _ = self._document(claimed)
+        result = run_inspection(
+            self._path(sha256),
+            media_type,
+            max_pages=self.settings.max_pages,
+            max_pixels=self.settings.max_image_pixels,
+            timeout_s=self.settings.worker_task_timeout_s,
+            memory_mb=self.settings.worker_task_memory_mb,
+            on_wait=self.heartbeat,
+        )
+
+        def apply(db: Any, document: Document) -> None:
             db.execute(delete(DocumentPage).where(DocumentPage.document_id == document.id))
             for page in result.pages:
                 db.add(
@@ -115,31 +182,88 @@ class Worker:
                 )
             document.page_count = result.page_count
             document.has_text_layer = result.has_text_layer
-            document.status = DocumentStatus.PREPROCESSED
-            document.error_code = None
-            document.error_message = None
-            audit.record(
-                db,
-                "document.preprocessed",
-                actor_type="worker",
-                document_id=document.id,
-                correlation_id=claimed.correlation_id,
-                details={
-                    "pages": result.page_count,
-                    "text_layer": result.has_text_layer,
-                    "duration_ms": duration_ms,
-                },
-            )
-        log.info(
-            "job done",
-            extra={
-                "job_id": str(claimed.id),
-                "duration_ms": duration_ms,
-                "pages": result.page_count,
-            },
+
+        self._finish(
+            claimed,
+            started,
+            DocumentStatus.PREPROCESSING,
+            "document.inspected",
+            {"pages": result.page_count, "text_layer": result.has_text_layer},
+            apply,
+            JobKind.READ_TEXT,
         )
 
-    def _failed(self, claimed: jobs.Claimed, exc: InspectionError) -> None:
+    def _read_text(self, claimed: jobs.Claimed, started: float) -> None:
+        sha256, media_type, _, _ = self._document(claimed)
+        result = run_task(
+            "read_text",
+            {
+                "path": self._path(sha256),
+                "media_type": media_type,
+                "languages": self.settings.ocr_languages,
+            },
+            timeout_s=self.settings.ocr_timeout_s,
+            memory_mb=self.settings.ocr_memory_mb,
+            on_wait=self.heartbeat,
+        )
+        pages = result["pages"]
+        store.write_previews(self.settings, claimed.document_id, result["previews"])
+
+        def apply(db: Any, document: Document) -> None:
+            store.save_page_texts(db, document.id, pages)
+
+        self._finish(
+            claimed,
+            started,
+            DocumentStatus.PREPROCESSED,
+            "document.text_read",
+            {
+                "pages": len(pages),
+                "ocr_pages": sum(1 for p in pages if p["source"] == "ocr"),
+                "mean_ocr_conf": [p["mean_conf"] for p in pages],
+            },
+            apply,
+            JobKind.EXTRACT,
+        )
+
+    def _extract(self, claimed: jobs.Claimed, started: float) -> None:
+        sha256, media_type, has_text_layer, page_count = self._document(claimed)
+        with session_scope() as db:
+            pages = store.page_texts(db, claimed.document_id)
+        if not pages:
+            raise JobFailed("no_text", "The document has no text pages", permanent=True)
+        provider = make_provider(self.settings)
+        images: list[bytes] = []
+        pdf: bytes | None = None
+        if provider.name in ("anthropic", "openai"):
+            images = store.read_previews(self.settings, claimed.document_id, page_count or 0)
+            if provider.name == "anthropic" and media_type == MediaType.PDF and has_text_layer:
+                pdf = Path(self._path(sha256)).read_bytes()
+        outcome = pipeline.extract(pages, provider, self.settings, page_images=images, pdf=pdf)
+
+        def apply(db: Any, document: Document) -> None:
+            store.save_extraction(db, document.id, outcome)
+            document.doc_type = outcome.doc_type
+
+        self._finish(
+            claimed,
+            started,
+            DocumentStatus.EXTRACTED,
+            "document.extracted",
+            {
+                "doc_type": outcome.doc_type,
+                "status": outcome.status,
+                "provider": outcome.provider,
+                "model": outcome.model,
+                "calls": outcome.calls,
+                "input_tokens": outcome.input_tokens,
+                "output_tokens": outcome.output_tokens,
+                "model_ms": outcome.latency_ms,
+            },
+            apply,
+        )
+
+    def _failed(self, claimed: jobs.Claimed, exc: JobFailed) -> None:
         with session_scope() as db:
             dead = jobs.fail(
                 db,
@@ -154,34 +278,55 @@ class Worker:
             document = db.get(Document, claimed.document_id, with_for_update=True)
             if document is None:
                 return
-            document.error_code = exc.code
+            document.error_code = exc.code[:40]
             document.error_message = exc.message[:300]
-            document.status = DocumentStatus.FAILED if dead else DocumentStatus.RECEIVED
+            if dead:
+                document.status = DocumentStatus.FAILED
+            elif claimed.kind == JobKind.EXTRACT:
+                document.status = DocumentStatus.PREPROCESSED
+            else:
+                document.status = DocumentStatus.RECEIVED
             audit.record(
                 db,
-                "document.preprocess_failed" if dead else "document.preprocess_retry",
+                f"document.{claimed.kind.value}_failed"
+                if dead
+                else f"document.{claimed.kind.value}_retry",
                 outcome="failure",
                 actor_type="worker",
                 document_id=document.id,
                 correlation_id=claimed.correlation_id,
                 details={"code": exc.code, "attempt": claimed.attempt, "permanent": exc.permanent},
             )
-        log.warning(
-            "job failed",
-            extra={"job_id": str(claimed.id), "code": exc.code, "dead": dead},
-        )
+        log.warning("job failed", extra={"job_id": str(claimed.id), "code": exc.code, "dead": dead})
 
+    # --- loop -----------------------------------------------------------------------------
     def _stop(self, _signum: int, _frame: FrameType | None) -> None:
         self.stopping = True
+
+    def _beat(self) -> None:
+        while not self.stopping:
+            self.heartbeat()
+            time.sleep(10)
+
+    def sweep(self) -> None:
+        """Housekeeping when idle: page images of deleted documents."""
+        with session_scope() as db:
+            removed = store.sweep_previews(db, self.settings)
+        if removed:
+            log.info("page images of deleted documents removed", extra={"documents": removed})
 
     def run(self) -> None:
         signal.signal(signal.SIGTERM, self._stop)
         signal.signal(signal.SIGINT, self._stop)
+        threading.Thread(target=self._beat, name="heartbeat", daemon=True).start()
         log.info("worker started", extra={"worker_id": self.worker_id})
+        last_sweep = 0.0
         while not self.stopping:
-            self.heartbeat()
             try:
                 busy = self.run_once()
+                if not busy and time.monotonic() - last_sweep > SWEEP_INTERVAL_S:
+                    self.sweep()
+                    last_sweep = time.monotonic()
             except Exception:
                 log.exception("worker round failed")
                 busy = False

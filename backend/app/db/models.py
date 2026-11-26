@@ -48,13 +48,14 @@ class Role(enum.StrEnum):
 
 
 class DocumentStatus(enum.StrEnum):
-    """Lifecycle of a document. Phase 1 implements received -> preprocessing -> preprocessed
-    (or failed); the later states are filled in by the extraction and review phases."""
+    """Lifecycle: received -> preprocessing (inspection, text reading) -> preprocessed ->
+    extracting -> extracted; the review states follow in phase 4. Any step can end in failed."""
 
     RECEIVED = "received"
     PREPROCESSING = "preprocessing"
     PREPROCESSED = "preprocessed"
     EXTRACTING = "extracting"
+    EXTRACTED = "extracted"
     NEEDS_REVIEW = "needs_review"
     AUTO_ACCEPTED = "auto_accepted"
     APPROVED = "approved"
@@ -78,6 +79,8 @@ class Source(enum.StrEnum):
 
 class JobKind(enum.StrEnum):
     INSPECT = "inspect"
+    READ_TEXT = "read_text"
+    EXTRACT = "extract"
 
 
 class JobStatus(enum.StrEnum):
@@ -141,6 +144,7 @@ class Document(Base):
     )
     page_count: Mapped[int | None] = mapped_column(Integer)
     has_text_layer: Mapped[bool | None] = mapped_column(Boolean)
+    doc_type: Mapped[str | None] = mapped_column(String(30))
     error_code: Mapped[str | None] = mapped_column(String(40))
     error_message: Mapped[str | None] = mapped_column(String(300))
     uploaded_by: Mapped[uuid.UUID | None] = mapped_column(
@@ -179,6 +183,51 @@ class DocumentPage(Base):
     text_source: Mapped[str] = mapped_column(String(20))
 
     document: Mapped[Document] = relationship(back_populates="pages")
+
+
+class PageText(Base):
+    """The text of one page with line boxes: from the PDF text layer or from OCR."""
+
+    __tablename__ = "page_texts"
+    __table_args__ = (UniqueConstraint("document_id", "page_no"),)
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    document_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"))
+    page_no: Mapped[int] = mapped_column(Integer)
+    source: Mapped[str] = mapped_column(String(20))  # text_layer | ocr
+    lines: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
+    mean_conf: Mapped[float] = mapped_column()
+    skew_deg: Mapped[float] = mapped_column(default=0.0)
+    duration_ms: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Extraction(Base):
+    """One extraction run. A document can be extracted again (another provider, a fix); the
+    newest run is the current one, older runs stay for comparison."""
+
+    __tablename__ = "extractions"
+    __table_args__ = (UniqueConstraint("document_id", "version"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
+    version: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(20))  # extracted | unsupported
+    doc_type: Mapped[str] = mapped_column(String(30))
+    classification: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    data: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    evidence: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    raw: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
+    provider: Mapped[str] = mapped_column(String(20))
+    model: Mapped[str] = mapped_column(String(100))
+    calls: Mapped[int] = mapped_column(Integer)
+    input_tokens: Mapped[int] = mapped_column(Integer)
+    output_tokens: Mapped[int] = mapped_column(Integer)
+    latency_ms: Mapped[int] = mapped_column(Integer)
+    cost_usd: Mapped[float | None] = mapped_column()
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
 class Job(Base):

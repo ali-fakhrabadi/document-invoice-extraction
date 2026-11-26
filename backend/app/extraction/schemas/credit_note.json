@@ -1,0 +1,139 @@
+{
+  "name": "credit_note",
+  "title": "Credit note",
+  "description": "A supplier credit note (Gutschrift) that refers to an earlier invoice.",
+  "fields": [
+    {
+      "name": "invoice_number",
+      "type": "identifier",
+      "description": "Credit note number as printed",
+      "critical": true
+    },
+    {
+      "name": "invoice_date",
+      "type": "date",
+      "description": "Credit note date",
+      "critical": true
+    },
+    {
+      "name": "original_invoice_number",
+      "type": "identifier",
+      "description": "Number of the invoice it refers to",
+      "critical": true
+    },
+    {
+      "name": "vendor_name",
+      "type": "text",
+      "description": "Name of the company that issued the document",
+      "critical": true
+    },
+    {
+      "name": "vendor_address",
+      "type": "text",
+      "description": "Vendor address on one line",
+      "critical": false
+    },
+    {
+      "name": "vendor_tax_id",
+      "type": "tax_id",
+      "description": "Vendor VAT ID / tax number (VAT No., USt-IdNr., EIN)",
+      "critical": true
+    },
+    {
+      "name": "vendor_iban",
+      "type": "iban",
+      "description": "Vendor bank account IBAN",
+      "critical": true
+    },
+    {
+      "name": "customer_name",
+      "type": "text",
+      "description": "Name of the billed company",
+      "critical": false
+    },
+    {
+      "name": "customer_tax_id",
+      "type": "tax_id",
+      "description": "Customer VAT ID, if printed",
+      "critical": false
+    },
+    {
+      "name": "currency",
+      "type": "currency",
+      "description": "ISO 4217 currency code, e.g. GBP, EUR, USD",
+      "critical": true
+    },
+    {
+      "name": "subtotal",
+      "type": "money",
+      "description": "Net total before tax",
+      "critical": true
+    },
+    {
+      "name": "tax_total",
+      "type": "money",
+      "description": "Total tax amount",
+      "critical": true
+    },
+    {
+      "name": "total",
+      "type": "money",
+      "description": "Grand total / amount due",
+      "critical": true
+    }
+  ],
+  "tables": [
+    {
+      "name": "line_items",
+      "description": "Every billed line, in printed order.",
+      "columns": [
+        {
+          "name": "description",
+          "type": "text",
+          "description": "Item or service description as printed"
+        },
+        {
+          "name": "quantity",
+          "type": "decimal",
+          "description": "Quantity"
+        },
+        {
+          "name": "unit_price",
+          "type": "money",
+          "description": "Price per unit"
+        },
+        {
+          "name": "tax_rate",
+          "type": "percent",
+          "description": "VAT / tax rate of the line in percent, if printed"
+        },
+        {
+          "name": "amount",
+          "type": "money",
+          "description": "Line amount"
+        }
+      ]
+    },
+    {
+      "name": "tax_lines",
+      "description": "Tax breakdown: one entry per tax rate.",
+      "columns": [
+        {
+          "name": "rate",
+          "type": "percent",
+          "description": "Tax rate in percent"
+        },
+        {
+          "name": "base",
+          "type": "money",
+          "description": "Net amount the rate applies to"
+        },
+        {
+          "name": "amount",
+          "type": "money",
+          "description": "Tax amount"
+        }
+      ]
+    }
+  ]
+}

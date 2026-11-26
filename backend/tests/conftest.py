@@ -17,6 +17,7 @@ TEST_ENV = {
     "EXTRACT_RATE_LIMIT_LOGIN_PER_MINUTE": "1000",
     "EXTRACT_RATE_LIMIT_UPLOAD_PER_MINUTE": "1000",
     "EXTRACT_STORAGE_DIR": tempfile.mkdtemp(prefix="extract-test-storage-"),
+    "EXTRACT_DERIVED_DIR": tempfile.mkdtemp(prefix="extract-test-derived-"),
     "EXTRACT_WORKER_HEARTBEAT_FILE": os.path.join(tempfile.gettempdir(), "extract-test-heartbeat"),
     "EXTRACT_WORKER_BACKOFF_BASE_S": "0.1",
 }

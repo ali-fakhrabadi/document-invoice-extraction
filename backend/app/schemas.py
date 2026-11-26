@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
-from typing import Generic, TypeVar
+from typing import Any, Generic, TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.db.models import Document, Job
+from app.db.models import Document, Extraction, Job
 
 T = TypeVar("T")
 
@@ -96,6 +96,7 @@ class DocumentOut(BaseModel):
     status: str
     page_count: int | None
     has_text_layer: bool | None
+    doc_type: str | None
     error_code: str | None
     error_message: str | None
     created_at: datetime
@@ -114,6 +115,7 @@ class DocumentOut(BaseModel):
             status=document.status.value,
             page_count=document.page_count,
             has_text_layer=document.has_text_layer,
+            doc_type=document.doc_type,
             error_code=document.error_code,
             error_message=document.error_message,
             created_at=document.created_at,
@@ -129,3 +131,55 @@ class DocumentDetail(DocumentOut):
 class UploadResponse(BaseModel):
     duplicate: bool
     document: DocumentOut
+
+
+class TextLine(BaseModel):
+    text: str
+    bbox: list[float]
+    conf: float
+
+
+class PageTextOut(BaseModel):
+    page_no: int
+    source: str
+    mean_conf: float
+    skew_deg: float
+    lines: list[TextLine]
+
+
+class ExtractionOut(BaseModel):
+    id: uuid.UUID
+    version: int
+    status: str
+    doc_type: str
+    classification: dict[str, Any]
+    data: dict[str, Any]
+    evidence: dict[str, Any]
+    provider: str
+    model: str
+    calls: int
+    input_tokens: int
+    output_tokens: int
+    latency_ms: int
+    cost_usd: float | None
+    created_at: datetime
+
+    @classmethod
+    def of(cls, run: Extraction) -> ExtractionOut:
+        return cls(
+            id=run.id,
+            version=run.version,
+            status=run.status,
+            doc_type=run.doc_type,
+            classification=run.classification,
+            data=run.data,
+            evidence=run.evidence,
+            provider=run.provider,
+            model=run.model,
+            calls=run.calls,
+            input_tokens=run.input_tokens,
+            output_tokens=run.output_tokens,
+            latency_ms=run.latency_ms,
+            cost_usd=run.cost_usd,
+            created_at=run.created_at,
+        )

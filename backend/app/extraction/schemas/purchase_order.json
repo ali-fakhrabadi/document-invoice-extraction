@@ -1,0 +1,121 @@
+{
+  "name": "purchase_order",
+  "title": "Purchase order",
+  "description": "A purchase order received from a customer.",
+  "fields": [
+    {
+      "name": "po_number",
+      "type": "identifier",
+      "description": "Purchase order number",
+      "critical": true
+    },
+    {
+      "name": "order_date",
+      "type": "date",
+      "description": "Order date",
+      "critical": true
+    },
+    {
+      "name": "delivery_date",
+      "type": "date",
+      "description": "Requested delivery date",
+      "critical": false
+    },
+    {
+      "name": "buyer_name",
+      "type": "text",
+      "description": "Company that issued the order",
+      "critical": true
+    },
+    {
+      "name": "buyer_address",
+      "type": "text",
+      "description": "Buyer address on one line",
+      "critical": false
+    },
+    {
+      "name": "supplier_name",
+      "type": "text",
+      "description": "Company the order is addressed to",
+      "critical": false
+    },
+    {
+      "name": "currency",
+      "type": "currency",
+      "description": "ISO 4217 currency code",
+      "critical": true
+    },
+    {
+      "name": "subtotal",
+      "type": "money",
+      "description": "Net total",
+      "critical": true
+    },
+    {
+      "name": "tax_total",
+      "type": "money",
+      "description": "Total tax",
+      "critical": true
+    },
+    {
+      "name": "total",
+      "type": "money",
+      "description": "Order total",
+      "critical": true
+    }
+  ],
+  "tables": [
+    {
+      "name": "line_items",
+      "description": "Every billed line, in printed order.",
+      "columns": [
+        {
+          "name": "description",
+          "type": "text",
+          "description": "Item or service description as printed"
+        },
+        {
+          "name": "quantity",
+          "type": "decimal",
+          "description": "Quantity"
+        },
+        {
+          "name": "unit_price",
+          "type": "money",
+          "description": "Price per unit"
+        },
+        {
+          "name": "tax_rate",
+          "type": "percent",
+          "description": "VAT / tax rate of the line in percent, if printed"
+        },
+        {
+          "name": "amount",
+          "type": "money",
+          "description": "Line amount"
+        }
+      ]
+    },
+    {
+      "name": "tax_lines",
+      "description": "Tax breakdown: one entry per tax rate.",
+      "columns": [
+        {
+          "name": "rate",
+          "type": "percent",
+          "description": "Tax rate in percent"
+        },
+        {
+          "name": "base",
+          "type": "money",
+          "description": "Net amount the rate applies to"
+        },
+        {
+          "name": "amount",
+          "type": "money",
+          "description": "Tax amount"
+        }
+      ]
+    }
+  ]
+}

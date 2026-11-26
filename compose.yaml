@@ -6,7 +6,8 @@
 #   scripts/create-demo-users.sh     # demo accounts (admin, reviewer, viewer)
 #
 # Flow: upload (web / API) -> api (file stored by SHA-256, document + job in one transaction)
-#   -> worker (claims the job; parses the file in a sandboxed child process) -> PostgreSQL.
+#   -> worker: inspect, read text (text layer or OCR, page images), extract (model on the model
+#   host, normalisation, evidence) -> PostgreSQL. Parsing runs in sandboxed child processes.
 #
 # Networks:
 #   backend  internal only, no internet: PostgreSQL, API, worker.
@@ -42,6 +43,7 @@ x-app-env: &app-env
   EXTRACT_JWT_SECRET_FILE: /run/secrets/jwt_secret
   EXTRACT_TRUST_PROXY_HEADERS: "true"
   EXTRACT_STORAGE_DIR: /data/documents
+  EXTRACT_DERIVED_DIR: /data/derived
   EXTRACT_MAX_UPLOAD_BYTES: ${EXTRACT_MAX_UPLOAD_BYTES:-20971520}
   EXTRACT_MAX_PAGES: ${EXTRACT_MAX_PAGES:-50}
   EXTRACT_LLM_PROVIDER: ${EXTRACT_LLM_PROVIDER:-ollama}
@@ -49,6 +51,8 @@ x-app-env: &app-env
   EXTRACT_LLM_NUM_CTX: ${EXTRACT_LLM_NUM_CTX:-8192}
   EXTRACT_LLM_NUM_THREAD: ${EXTRACT_LLM_NUM_THREAD:-}
   EXTRACT_LLM_TIMEOUT_S: ${EXTRACT_LLM_TIMEOUT_S:-300}
+  EXTRACT_ANTHROPIC_MODEL: ${EXTRACT_ANTHROPIC_MODEL:-claude-sonnet-5-5}
+  EXTRACT_OPENAI_MODEL: ${EXTRACT_OPENAI_MODEL:-gpt-4.1-mini}
   EXTRACT_OLLAMA_BASE_URL: ${EXTRACT_OLLAMA_BASE_URL:-http://ollama:11434}
   EXTRACT_OPENAI_API_KEY_FILE: /run/secrets/openai_api_key
   EXTRACT_ANTHROPIC_API_KEY_FILE: /run/secrets/anthropic_api_key
@@ -117,6 +121,7 @@ services:
     secrets: *app-secrets
     volumes:
       - documents:/data/documents
+      - derived:/data/derived:ro
     # Uploads are spooled to disk by the multipart parser before they are hashed.
     tmpfs: ["/tmp:size=96m"]
     networks: [backend]
@@ -137,6 +142,7 @@ services:
     secrets: *app-secrets
     volumes:
       - documents:/data/documents:ro
+      - derived:/data/derived
     tmpfs: [/tmp]
     networks: [backend, edge]
     # A model server on the host (Ollama) is reachable as host.docker.internal.
@@ -152,7 +158,8 @@ services:
       migrate: {condition: service_completed_successfully}
     deploy:
       resources:
-        limits: {cpus: "2.0", memory: 1536M}
+        # OCR runs in a child process limited to EXTRACT_OCR_MEMORY_MB (1280 MB by default).
+        limits: {cpus: "2.0", memory: 2G}
 
   # Public entry point: the web app and /api/.
   web:
@@ -219,6 +226,7 @@ services:
 volumes:
   postgres-data:
   documents:
+  derived:
   ollama-data:
 
 networks:

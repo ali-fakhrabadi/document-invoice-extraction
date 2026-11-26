@@ -5,9 +5,10 @@ JSON with an LLM: upload, OCR for scans, schema-validated extraction, accounting
 VAT, dates, duplicates, PO match), human review for low-confidence fields, and export or ERP push.
 Independent reference project; synthetic data only.
 
-> **Status: phase 2 of 8.** The foundation (intake, storage, job queue, sandboxed worker,
-> authentication, Compose stack) and the synthetic labelled dataset are done and tested.
-> Extraction, validation, review and exports follow; see
+> **Status: phase 3 of 8.** Intake, the sandboxed worker, the synthetic labelled dataset and
+> the extraction pipeline (text layer and OCR, classification, schema-validated extraction with
+> a local model or Claude / OpenAI, evidence per field) are done and tested. Validation rules,
+> review and exports follow; see
 > [the implementation plan](docs/implementation-plan.md) and [the progress log](docs/progress-log.md).
 
 ## What works now
@@ -27,6 +28,15 @@ Independent reference project; synthetic data only.
   reprocesses and deletes. Argon2id passwords, 15-minute JWT access tokens, rotating refresh tokens
   with reuse detection, an audit trail of every change.
 - **Downloads** of originals are always attachments with a sandboxing CSP.
+- **Text and OCR:** the PDF text layer where there is one; Tesseract elsewhere, after cropping
+  photos to the paper, removing skew and erasing table rules. Lines keep their boxes and OCR
+  confidence.
+- **Extraction:** the document type is classified, then a model fills the type's schema (JSON
+  files: invoice, credit note, receipt, purchase order, insurance claim form). Providers behind
+  one interface: Ollama (local, default), Claude (Anthropic API), OpenAI, and a regex baseline.
+  Answers are normalised (dates, amounts in any printed form, VAT IDs, IBANs) and every value is
+  looked up on the page: evidence and a provisional confidence per field.
+  Details: [docs/extraction-pipeline.md](docs/extraction-pipeline.md).
 
 ## Evaluation dataset
 

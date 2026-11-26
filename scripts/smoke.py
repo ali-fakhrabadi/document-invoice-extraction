@@ -98,7 +98,8 @@ def main() -> None:
     parser.add_argument("--base-url", default="http://127.0.0.1:8080")
     parser.add_argument("--email", required=True)
     parser.add_argument("--password-file", required=True)
-    parser.add_argument("--timeout", type=float, default=120)
+    # Extraction on a CPU-only model host takes one to three minutes per document.
+    parser.add_argument("--timeout", type=float, default=600)
     args = parser.parse_args()
 
     client = Client(args.base_url)
@@ -122,13 +123,20 @@ def main() -> None:
     detail: dict[str, Any] = {}
     while time.monotonic() - started < args.timeout:
         _, detail = client.json("GET", f"/api/v1/documents/{doc_id}")
-        if detail["status"] in ("preprocessed", "failed"):
+        if detail["status"] in ("extracted", "failed"):
             break
-        time.sleep(0.5)
+        time.sleep(1.0)
     elapsed = time.monotonic() - started
-    check(detail.get("status") == "preprocessed", f"worker preprocessed it in {elapsed:.1f} s")
+    check(detail.get("status") == "extracted", f"inspected, read and extracted in {elapsed:.1f} s")
     check(detail["page_count"] == 1, "page count 1")
     check(detail["pages"][0]["text_source"] == "text_layer", "text layer detected")
+    check(detail["doc_type"] == "invoice", "classified as an invoice")
+    _, run = client.json("GET", f"/api/v1/documents/{doc_id}/extraction")
+    print(f"     provider {run['provider']} / {run['model']}, model time {run['latency_ms']} ms")
+    check(run["data"]["total"] == "123.45", f"total extracted ({run['data']['total']})")
+    check(run["evidence"]["fields"]["total"]["grounded"] is True, "total found on the page")
+    status, headers, data = client.request("GET", f"/api/v1/documents/{doc_id}/pages/1/image")
+    check(status == 200 and data.startswith(bytes([0x89]) + b"PNG"), "page image")
 
     status, headers, data = client.request("GET", f"/api/v1/documents/{doc_id}/file")
     headers = {k.lower(): v for k, v in headers.items()}

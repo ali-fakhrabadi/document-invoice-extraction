@@ -14,7 +14,7 @@ import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import or_, select
+from sqlalchemy import or_, select, text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -55,7 +55,10 @@ def enqueue(
         )
         .on_conflict_do_nothing(
             index_elements=["document_id", "kind"],
-            index_where=Job.status.in_([JobStatus.QUEUED, JobStatus.RUNNING]),
+            # Literal SQL, not bound parameters: once psycopg switches to a server-side prepared
+            # statement (after five runs on a connection), PostgreSQL cannot match a
+            # parameterised predicate to the partial unique index and the insert fails.
+            index_where=text("status IN ('queued', 'running')"),
         )
         .returning(Job.id)
     )

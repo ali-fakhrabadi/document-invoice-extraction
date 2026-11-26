@@ -37,6 +37,12 @@ class Principal:
 
 
 def get_db() -> Iterator[Session]:
+    """One session per request, committed when the endpoint returns.
+
+    Always depend on it with ``scope="function"``: then the commit runs before the response is
+    sent. With FastAPI's default for yield dependencies it would run after the response, and a
+    client that asks for a document right after uploading it could get a 404.
+    """
     session = get_sessionmaker()()
     try:
         yield session
@@ -63,7 +69,7 @@ def correlation_id(request: Request) -> str:
 def get_principal(
     request: Request,
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db, scope="function"),
     settings: Settings = Depends(get_settings),
 ) -> Principal:
     if credentials is None or credentials.scheme.lower() != "bearer":
@@ -83,7 +89,7 @@ def require_role(role: Role) -> Callable[..., Principal]:
     def _check(
         request: Request,
         principal: Principal = Depends(get_principal),
-        db: Session = Depends(get_db),
+        db: Session = Depends(get_db, scope="function"),
         ip: str = Depends(client_ip),
     ) -> Principal:
         if not principal.at_least(role):

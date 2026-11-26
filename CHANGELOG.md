@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0 - phase 3 (unreleased)
+
+- Text reading: PDF text layer, or Tesseract OCR after photo cropping, deskew and table-rule
+  removal; line boxes and OCR confidence; page previews.
+- Classification, schemas as JSON configuration (invoice, credit note, receipt, purchase order,
+  insurance claim form), prompt with fenced document text, page chunking for long documents.
+- Providers behind one interface: Ollama, Claude (Anthropic Messages API, tool use), OpenAI
+  (strict structured outputs), regex baseline; retries and JSON repair.
+- Normalisation of dates, amounts, VAT IDs and IBANs; evidence and provisional confidence for
+  every field and line-item cell; versioned extraction runs; API endpoints for text, page
+  images and extractions.
+- Evaluation runner and scorer (field accuracy, line-item F1, classification, timing).
+
 ## 0.2.0 - phase 2 (unreleased)
 
 - Synthetic labelled dataset: 200 documents (invoices, receipts, POs, credit notes, claim

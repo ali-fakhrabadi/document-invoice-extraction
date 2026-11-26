@@ -1,0 +1,132 @@
+{
+  "name": "receipt",
+  "title": "Receipt",
+  "description": "A till receipt from a shop or café.",
+  "fields": [
+    {
+      "name": "merchant_name",
+      "type": "text",
+      "description": "Shop name",
+      "critical": true
+    },
+    {
+      "name": "merchant_address",
+      "type": "text",
+      "description": "Shop address on one line",
+      "critical": false
+    },
+    {
+      "name": "merchant_tax_id",
+      "type": "tax_id",
+      "description": "Shop VAT ID, if printed",
+      "critical": false
+    },
+    {
+      "name": "receipt_number",
+      "type": "identifier",
+      "description": "Receipt / Bon number",
+      "critical": true
+    },
+    {
+      "name": "receipt_date",
+      "type": "date",
+      "description": "Date of purchase",
+      "critical": true
+    },
+    {
+      "name": "receipt_time",
+      "type": "time",
+      "description": "Time of purchase, HH:MM",
+      "critical": false
+    },
+    {
+      "name": "currency",
+      "type": "currency",
+      "description": "ISO 4217 currency code",
+      "critical": true
+    },
+    {
+      "name": "subtotal",
+      "type": "money",
+      "description": "Subtotal before tax, only if printed",
+      "critical": false
+    },
+    {
+      "name": "tax_total",
+      "type": "money",
+      "description": "Total tax (sum of the VAT / sales tax amounts)",
+      "critical": true
+    },
+    {
+      "name": "total",
+      "type": "money",
+      "description": "Total paid",
+      "critical": true
+    },
+    {
+      "name": "payment_method",
+      "type": "enum",
+      "description": "How it was paid",
+      "critical": false,
+      "values": [
+        "card",
+        "cash"
+      ]
+    },
+    {
+      "name": "card_last4",
+      "type": "last4",
+      "description": "Last four digits of the card, if printed",
+      "critical": false
+    }
+  ],
+  "tables": [
+    {
+      "name": "line_items",
+      "description": "Every item bought, in printed order.",
+      "columns": [
+        {
+          "name": "description",
+          "type": "text",
+          "description": "Item name"
+        },
+        {
+          "name": "quantity",
+          "type": "decimal",
+          "description": "Quantity (1 if not printed)"
+        },
+        {
+          "name": "unit_price",
+          "type": "money",
+          "description": "Price per unit"
+        },
+        {
+          "name": "amount",
+          "type": "money",
+          "description": "Line amount"
+        }
+      ]
+    },
+    {
+      "name": "tax_lines",
+      "description": "VAT / sales tax breakdown: one entry per rate.",
+      "columns": [
+        {
+          "name": "rate",
+          "type": "percent",
+          "description": "Tax rate in percent"
+        },
+        {
+          "name": "base",
+          "type": "money",
+          "description": "Net amount for the rate"
+        },
+        {
+          "name": "amount",
+          "type": "money",
+          "description": "Tax amount"
+        }
+      ]
+    }
+  ]
+}

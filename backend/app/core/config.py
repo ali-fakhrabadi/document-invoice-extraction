@@ -66,13 +66,21 @@ class Settings(BaseSettings):
     # Worker: a PostgreSQL job queue (FOR UPDATE SKIP LOCKED). Each document is parsed in a
     # child process with a memory and CPU-time limit and a wall-clock timeout.
     worker_poll_s: float = Field(1.0, ge=0.1, le=60)
-    worker_lease_s: int = Field(600, ge=30, le=7200)
+    worker_lease_s: int = Field(1200, ge=30, le=7200)
     worker_max_attempts: int = Field(3, ge=1, le=20)
     worker_backoff_base_s: float = Field(5.0, ge=0.1, le=600)
     worker_backoff_cap_s: float = Field(300.0, ge=1, le=3600)
     worker_task_timeout_s: float = Field(120.0, ge=1, le=3600)
     worker_task_memory_mb: int = Field(1024, ge=128, le=16384)
     worker_heartbeat_file: str = "/tmp/worker-heartbeat"  # noqa: S108 - tmpfs in the container
+    # Text reading (text layer, OCR) runs in the same kind of child process, with more time
+    # and memory: Tesseract at 300 dpi.
+    ocr_timeout_s: float = Field(300.0, ge=10, le=3600)
+    ocr_memory_mb: int = Field(1280, ge=256, le=16384)
+    ocr_languages: str = "eng+deu"
+    # Page images (previews for review, input for image-reading models) live here; the worker
+    # writes them, the API only reads them.
+    derived_dir: str = "/data/derived"
 
     # Rate limits
     rate_limit_login_per_minute: int = 10
@@ -88,10 +96,20 @@ class Settings(BaseSettings):
     llm_temperature: float = 0.0
     llm_seed: int = 7
     llm_keep_alive: str = "30m"
+    llm_max_output_tokens: int = Field(2800, ge=256, le=32768)
+    # Document text the model may read in one request (estimated tokens). Longer documents are
+    # read in page chunks: header and totals first, then the line items of each chunk.
+    llm_max_input_tokens: int = Field(4200, ge=500, le=200_000)
+    llm_attempts: int = Field(2, ge=1, le=5)
+    # Optional prices (USD per million tokens) to report the cost of cloud models.
+    llm_price_input_per_mtok: float | None = None
+    llm_price_output_per_mtok: float | None = None
     ollama_base_url: str = "http://ollama:11434"
     openai_base_url: str = "https://api.openai.com/v1"
     openai_api_key: SecretStr | None = None
     anthropic_base_url: str = "https://api.anthropic.com"
+    anthropic_model: str = "claude-sonnet-5-5"
+    openai_model: str = "gpt-4.1-mini"
     anthropic_api_key: SecretStr | None = None
 
     # Data retention (CLI purge): documents older than this many days.
@@ -102,7 +120,14 @@ class Settings(BaseSettings):
     def _load_secret_files(cls, data: Any) -> Any:
         return _read_secret_files(dict(data)) if isinstance(data, dict) else data
 
-    @field_validator("llm_num_thread", "openai_api_key", "anthropic_api_key", mode="before")
+    @field_validator(
+        "llm_num_thread",
+        "openai_api_key",
+        "anthropic_api_key",
+        "llm_price_input_per_mtok",
+        "llm_price_output_per_mtok",
+        mode="before",
+    )
     @classmethod
     def _empty_means_unset(cls, value: Any) -> Any:
         # Compose passes "${VAR:-}" through as an empty string when unset; an empty secret

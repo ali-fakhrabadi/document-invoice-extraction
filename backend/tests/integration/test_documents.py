@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import uuid
 from pathlib import Path
 
 import pytest
@@ -160,3 +161,23 @@ def test_health_and_readiness(api: TestClient) -> None:
     ready = api.get("/api/ready")
     assert ready.status_code == 200
     assert ready.headers["x-frame-options"] == "DENY"
+
+
+def test_page_images_of_deleted_documents_are_swept(
+    api: TestClient, reviewer: dict[str, str], admin: dict[str, str]
+) -> None:
+    from app.core.config import get_settings
+    from app.services import extraction as store
+    from app.worker.main import Worker
+
+    _, body = upload(api, reviewer, make_pdf([INVOICE_TEXT]))
+    doc_id = body["document"]["id"]
+    worker = Worker(get_settings(), worker_id="w")
+    while worker.run_once():
+        pass
+    folder = store.preview_dir(get_settings(), uuid.UUID(doc_id))
+    assert (folder / "page-1.png").is_file()
+    assert api.delete(f"/api/v1/documents/{doc_id}", headers=admin).status_code == 204
+    assert folder.is_dir()  # the API cannot write the page-image volume
+    worker.sweep()
+    assert not folder.exists()

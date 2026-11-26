@@ -27,32 +27,75 @@ def _row(engine: Engine, sql: str, **params: object) -> tuple[object, ...]:
         return tuple(conn.execute(text(sql), params).one())
 
 
-def test_worker_preprocesses_a_pdf(
+def drain(worker: Worker) -> int:
+    """Run jobs until none is due; return how many ran."""
+    count = 0
+    while worker.run_once():
+        count += 1
+    return count
+
+
+def test_worker_runs_the_whole_pipeline_on_a_pdf(
     api: TestClient, reviewer: dict[str, str], clean_db: Engine
 ) -> None:
     doc_id = _doc(api, reviewer, make_pdf([INVOICE_TEXT, ""]))
     worker = Worker(get_settings(), worker_id="test-worker")
-    assert worker.run_once() is True
-    assert worker.run_once() is False  # nothing else due
+    assert drain(worker) == 3  # inspect, read_text, extract
 
     detail = api.get(f"/api/v1/documents/{doc_id}", headers=reviewer).json()
-    assert detail["status"] == "preprocessed"
+    assert detail["status"] == "extracted"
+    assert detail["doc_type"] == "invoice"
     assert detail["page_count"] == 2
     assert detail["has_text_layer"] is False
     assert [p["text_source"] for p in detail["pages"]] == ["text_layer", "needs_ocr"]
-    job = detail["jobs"][0]
-    assert job["status"] == "done"
-    assert job["attempts"] == 1
-    assert job["duration_ms"] is not None
+    assert [(j["kind"], j["status"]) for j in detail["jobs"]] == [
+        ("inspect", "done"), ("read_text", "done"), ("extract", "done"),
+    ]  # fmt: skip
+
+    text = api.get(f"/api/v1/documents/{doc_id}/text", headers=reviewer).json()
+    assert [p["source"] for p in text] == ["text_layer", "ocr"]
+    assert "Invoice INV-2026-0042" in [line["text"] for line in text[0]["lines"]]
+
+    image = api.get(f"/api/v1/documents/{doc_id}/pages/1/image", headers=reviewer)
+    assert image.status_code == 200
+    assert image.headers["content-type"] == "image/png"
+    assert image.content.startswith(b"\x89PNG")
+    assert api.get(f"/api/v1/documents/{doc_id}/pages/3/image", headers=reviewer).status_code == 404
+
+    run = api.get(f"/api/v1/documents/{doc_id}/extraction", headers=reviewer).json()
+    assert run["provider"] == "fixture"  # the test environment has no model
+    assert run["version"] == 1
+    assert run["data"]["invoice_number"] == "INV-2026-0042"
+    assert run["data"]["total"] == "294.00"
+    assert run["evidence"]["fields"]["total"]["grounded"] is True
+
+
+def test_extract_again_keeps_earlier_runs(
+    api: TestClient, reviewer: dict[str, str], admin: dict[str, str]
+) -> None:
+    doc_id = _doc(api, reviewer, make_pdf([INVOICE_TEXT]))
+    worker = Worker(get_settings(), worker_id="w")
+    early = api.post(f"/api/v1/documents/{doc_id}/extract", headers=admin)
+    assert early.status_code == 409  # no text yet
+    drain(worker)
+    assert api.post(f"/api/v1/documents/{doc_id}/extract", headers=reviewer).status_code == 403
+    assert api.post(f"/api/v1/documents/{doc_id}/extract", headers=admin).json() == {"queued": True}
+    assert drain(worker) == 1
+    assert api.get(f"/api/v1/documents/{doc_id}/extraction", headers=admin).json()["version"] == 2
 
 
 def test_worker_handles_images(api: TestClient, reviewer: dict[str, str]) -> None:
     doc_id = _doc(api, reviewer, make_image("TIFF", frames=2), "scan.tif")
-    Worker(get_settings(), worker_id="w").run_once()
+    drain(Worker(get_settings(), worker_id="w"))
     detail = api.get(f"/api/v1/documents/{doc_id}", headers=reviewer).json()
-    assert detail["status"] == "preprocessed"
     assert detail["media_type"] == "image/tiff"
     assert [p["text_source"] for p in detail["pages"]] == ["needs_ocr", "needs_ocr"]
+    # Blank pages: no text, so the type is unknown and nothing is sent to a model.
+    assert detail["status"] == "extracted"
+    assert detail["doc_type"] == "other"
+    run = api.get(f"/api/v1/documents/{doc_id}/extraction", headers=reviewer).json()
+    assert run["status"] == "unsupported"
+    assert run["calls"] == 0
 
 
 def test_a_broken_file_fails_permanently(
@@ -141,6 +184,27 @@ def test_one_active_job_per_document_and_kind(
         assert jobs.enqueue(db, get_settings(), JobKind.INSPECT, doc_id, "cid") is False
     with clean_db.connect() as conn:
         assert conn.execute(text("SELECT count(*) FROM jobs")).scalar() == 1
+
+
+def test_enqueue_keeps_working_with_prepared_statements(clean_db: Engine) -> None:
+    """Regression: after five runs psycopg prepares the statement server-side; a bound
+    parameter in the ON CONFLICT predicate then no longer matched the partial index."""
+    from app.db.models import Document, DocumentStatus, MediaType, Source
+
+    settings = get_settings()
+    with session_scope() as db:
+        ids = []
+        for i in range(12):
+            doc = Document(
+                id=uuid.uuid4(), sha256=f"{i:064x}", original_filename=f"d{i}.pdf",
+                media_type=MediaType.PDF, size_bytes=1, source=Source.API,
+                status=DocumentStatus.RECEIVED,
+            )  # fmt: skip
+            db.add(doc)
+            ids.append(doc.id)
+        db.flush()
+        assert all(jobs.enqueue(db, settings, JobKind.INSPECT, d, "cid") for d in ids)
+        assert not any(jobs.enqueue(db, settings, JobKind.INSPECT, d, "cid") for d in ids)
 
 
 def test_an_expired_lease_is_claimed_again_and_the_late_result_ignored(

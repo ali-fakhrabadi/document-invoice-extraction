@@ -6,3 +6,4 @@ extend = "../backend/pyproject.toml"
 [lint.per-file-ignores]
 "**" = ["S311"]
 "datasetgen/templates.py" = ["E501", "RUF001"]
+"tests/**" = ["S311", "PT018"]

@@ -23,27 +23,31 @@ from app.core.deps import (
     get_principal,
     require_role,
 )
-from app.db.models import DocumentStatus, Role, Source, User
+from app.core.errors import Conflict, NotFound
+from app.db.models import DocumentStatus, JobKind, Role, Source, User
 from app.intake import storage
 from app.schemas import (
     DocumentDetail,
     DocumentOut,
+    ExtractionOut,
     JobOut,
     LoginRequest,
     MeOut,
     Page,
     PageOut,
+    PageTextOut,
     RefreshRequest,
     TokenResponse,
     UploadResponse,
 )
-from app.services import auth, documents
+from app.services import audit, auth, documents, jobs
+from app.services import extraction as extraction_store
 
 router = APIRouter()
 Viewer = Annotated[Principal, Depends(require_role(Role.VIEWER))]
 Reviewer = Annotated[Principal, Depends(require_role(Role.REVIEWER))]
 Admin = Annotated[Principal, Depends(require_role(Role.ADMIN))]
-Db = Annotated[Session, Depends(get_db)]
+Db = Annotated[Session, Depends(get_db, scope="function")]
 Cid = Annotated[str, Depends(correlation_id)]
 Ip = Annotated[str, Depends(client_ip)]
 Config = Annotated[Settings, Depends(get_settings)]
@@ -182,4 +186,60 @@ def delete_document(
     sha256 = documents.delete(db, document_id, principal.user_id, ip)
     db.commit()
     storage.remove(settings.storage_dir, sha256)
+    # Page images are removed by the worker's sweep: the API's view of them is read-only.
     return Response(status_code=204)
+
+
+@router.get("/documents/{document_id}/text", response_model=list[PageTextOut], tags=["extraction"])
+def page_text(document_id: uuid.UUID, _: Viewer, db: Db) -> list[PageTextOut]:
+    """The text of every page with line boxes (fractions of the page) and OCR confidence."""
+    documents.get(db, document_id)
+    return [PageTextOut.model_validate(p) for p in extraction_store.page_texts(db, document_id)]
+
+
+@router.get(
+    "/documents/{document_id}/pages/{page_no}/image",
+    tags=["extraction"],
+    response_class=FileResponse,
+    responses={200: {"content": {"image/png": {}}}},
+)
+def page_image(
+    document_id: uuid.UUID, page_no: int, _: Viewer, db: Db, settings: Config
+) -> FileResponse:
+    """A PNG preview of one page, rendered by the worker (never from the original in the API)."""
+    documents.get(db, document_id)
+    path = extraction_store.preview_path(settings, document_id, page_no)
+    if page_no < 1 or not path.is_file():
+        raise NotFound("No image for this page")
+    return FileResponse(
+        path, media_type="image/png", headers={"Cache-Control": "private, max-age=300"}
+    )
+
+
+@router.get(
+    "/documents/{document_id}/extraction", response_model=ExtractionOut, tags=["extraction"]
+)
+def current_extraction(document_id: uuid.UUID, _: Viewer, db: Db) -> ExtractionOut:
+    """The newest extraction: canonical values, evidence per field, model and token counts."""
+    documents.get(db, document_id)
+    return ExtractionOut.of(extraction_store.current(db, document_id))
+
+
+@router.post("/documents/{document_id}/extract", status_code=202, tags=["extraction"])
+def extract_again(
+    document_id: uuid.UUID, principal: Admin, db: Db, settings: Config, cid: Cid
+) -> dict[str, bool]:
+    """Run the extraction again (after a model or prompt change); earlier runs are kept."""
+    document = documents.get(db, document_id)
+    if not extraction_store.page_texts(db, document_id):
+        raise Conflict("The document's text has not been read yet")
+    queued = jobs.enqueue(db, settings, JobKind.EXTRACT, document.id, cid)
+    audit.record(
+        db,
+        "document.extract_requested",
+        outcome="success" if queued else "already_queued",
+        actor_user_id=principal.user_id,
+        document_id=document.id,
+        correlation_id=cid,
+    )
+    return {"queued": queued}

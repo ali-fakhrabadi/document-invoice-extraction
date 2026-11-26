@@ -31,7 +31,9 @@ WORKDIR /app
 # API and worker. One image; the worker runs `python -m app.worker.main`.
 FROM base AS runtime
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin app \
-    && mkdir -p /data/documents && chown 10001:10001 /data/documents && chmod 750 /data/documents
+    && mkdir -p /data/documents /data/derived \
+    && chown 10001:10001 /data/documents /data/derived \
+    && chmod 750 /data/documents /data/derived
 COPY --from=deps /opt/venv /opt/venv
 WORKDIR /app
 COPY alembic.ini ./

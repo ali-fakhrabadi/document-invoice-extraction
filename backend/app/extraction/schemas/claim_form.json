@@ -1,0 +1,104 @@
+{
+  "name": "claim_form",
+  "title": "Insurance claim form",
+  "description": "A filled-in property and contents insurance claim form.",
+  "fields": [
+    {
+      "name": "policy_number",
+      "type": "identifier",
+      "description": "Policy number",
+      "critical": true
+    },
+    {
+      "name": "policyholder_name",
+      "type": "text",
+      "description": "Policyholder (business name)",
+      "critical": true
+    },
+    {
+      "name": "policyholder_address",
+      "type": "text",
+      "description": "Policyholder address on one line",
+      "critical": false
+    },
+    {
+      "name": "contact_name",
+      "type": "text",
+      "description": "Contact person",
+      "critical": false
+    },
+    {
+      "name": "incident_date",
+      "type": "date",
+      "description": "Date of the incident",
+      "critical": true
+    },
+    {
+      "name": "incident_type",
+      "type": "enum",
+      "description": "The ticked type of incident",
+      "critical": true,
+      "values": [
+        "water_damage",
+        "theft",
+        "accidental_damage",
+        "storm",
+        "fire"
+      ]
+    },
+    {
+      "name": "incident_description",
+      "type": "text",
+      "description": "What happened, as written",
+      "critical": false
+    },
+    {
+      "name": "total_claimed",
+      "type": "money",
+      "description": "Total amount claimed",
+      "critical": true
+    },
+    {
+      "name": "currency",
+      "type": "currency",
+      "description": "ISO 4217 currency code",
+      "critical": true
+    },
+    {
+      "name": "payout_iban",
+      "type": "iban",
+      "description": "IBAN for the payment of the claim",
+      "critical": true
+    },
+    {
+      "name": "declaration_date",
+      "type": "date",
+      "description": "Date next to the signature",
+      "critical": false
+    },
+    {
+      "name": "signed",
+      "type": "boolean",
+      "description": "true if the declaration carries a signature",
+      "critical": true
+    }
+  ],
+  "tables": [
+    {
+      "name": "line_items",
+      "description": "Items claimed, in printed order.",
+      "columns": [
+        {
+          "name": "description",
+          "type": "text",
+          "description": "Item or service claimed"
+        },
+        {
+          "name": "amount",
+          "type": "money",
+          "description": "Amount claimed"
+        }
+      ]
+    }
+  ]
+}

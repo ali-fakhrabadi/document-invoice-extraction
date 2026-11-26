@@ -207,3 +207,23 @@ def test_every_label_value_is_printed(doc: dict[str, Any]) -> None:
         assert (f["contact_name"] in text.split("Signature")[-1]) == f["signed"]
     for value in expected:
         assert _compact(value) in compact, (doc["id"], value)
+
+
+def test_service_normalisation_keeps_every_labelled_id() -> None:
+    """The service fits VAT IDs and IBANs to their country format (OCR look-alikes). It must
+    leave every labelled value alone, including the deliberately mistyped ones."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
+    from app.extraction import normalize
+
+    checked = 0
+    for doc in docs():
+        f = doc["fields"]
+        for key in ("vendor_tax_id", "customer_tax_id", "merchant_tax_id"):
+            if f.get(key):
+                assert normalize.tax_id(f[key]) == f[key], (doc["id"], key)
+                checked += 1
+        for key in ("vendor_iban", "payout_iban"):
+            if f.get(key):
+                assert normalize.iban(f[key]) == f[key], (doc["id"], key)
+                checked += 1
+    assert checked > 200
