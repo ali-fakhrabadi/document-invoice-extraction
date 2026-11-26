@@ -36,6 +36,8 @@ class FieldSpec:
     description: str
     critical: bool = False
     values: tuple[str, ...] = ()
+    # Required: the document cannot be accepted without it (routing sends it to review).
+    required: bool = False
 
 
 @dataclass(frozen=True)
@@ -174,6 +176,7 @@ def _spec(data: dict[str, Any]) -> FieldSpec:
         description=data.get("description", ""),
         critical=bool(data.get("critical", False)),
         values=tuple(data.get("values", ())),
+        required=bool(data.get("required", False)),
     )
 
 

@@ -1,0 +1,393 @@
+{
+ "documents": 41,
+ "classification": {
+  "correct": 41,
+  "total": 41,
+  "rate": 1.0
+ },
+ "fields": {
+  "correct": 484,
+  "total": 528,
+  "rate": 0.9167
+ },
+ "documents_all_critical_correct": {
+  "correct": 26,
+  "total": 40,
+  "rate": 0.65
+ },
+ "line_items": {
+  "matched": 148,
+  "predicted": 156,
+  "expected": 156,
+  "precision": 0.9487,
+  "recall": 0.9487,
+  "f1": 0.9487
+ },
+ "by_channel": {
+  "born_digital": {
+   "correct": 254,
+   "total": 272,
+   "rate": 0.9338
+  },
+  "fax_tiff": {
+   "correct": 26,
+   "total": 28,
+   "rate": 0.9286
+  },
+  "image_png": {
+   "correct": 9,
+   "total": 10,
+   "rate": 0.9
+  },
+  "photo_jpeg": {
+   "correct": 76,
+   "total": 86,
+   "rate": 0.8837
+  },
+  "scanned_pdf": {
+   "correct": 119,
+   "total": 132,
+   "rate": 0.9015
+  }
+ },
+ "by_type": {
+  "claim_form": {
+   "correct": 30,
+   "total": 36,
+   "rate": 0.8333
+  },
+  "credit_note": {
+   "correct": 25,
+   "total": 26,
+   "rate": 0.9615
+  },
+  "invoice": {
+   "correct": 325,
+   "total": 350,
+   "rate": 0.9286
+  },
+  "purchase_order": {
+   "correct": 19,
+   "total": 20,
+   "rate": 0.95
+  },
+  "receipt": {
+   "correct": 85,
+   "total": 96,
+   "rate": 0.8854
+  }
+ },
+ "by_field": {
+  "claim_form.contact_name": {
+   "correct": 2,
+   "total": 3,
+   "rate": 0.6667
+  },
+  "claim_form.currency": {
+   "correct": 3,
+   "total": 3,
+   "rate": 1.0
+  },
+  "claim_form.declaration_date": {
+   "correct": 2,
+   "total": 3,
+   "rate": 0.6667
+  },
+  "claim_form.incident_date": {
+   "correct": 2,
+   "total": 3,
+   "rate": 0.6667
+  },
+  "claim_form.incident_description": {
+   "correct": 3,
+   "total": 3,
+   "rate": 1.0
+  },
+  "claim_form.incident_type": {
+   "correct": 3,
+   "total": 3,
+   "rate": 1.0
+  },
+  "claim_form.payout_iban": {
+   "correct": 3,
+   "total": 3,
+   "rate": 1.0
+  },
+  "claim_form.policy_number": {
+   "correct": 1,
+   "total": 3,
+   "rate": 0.3333
+  },
+  "claim_form.policyholder_address": {
+   "correct": 3,
+   "total": 3,
+   "rate": 1.0
+  },
+  "claim_form.policyholder_name": {
+   "correct": 3,
+   "total": 3,
+   "rate": 1.0
+  },
+  "claim_form.signed": {
+   "correct": 2,
+   "total": 3,
+   "rate": 0.6667
+  },
+  "claim_form.total_claimed": {
+   "correct": 3,
+   "total": 3,
+   "rate": 1.0
+  },
+  "credit_note.currency": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "credit_note.customer_name": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "credit_note.customer_tax_id": {
+   "correct": 1,
+   "total": 2,
+   "rate": 0.5
+  },
+  "credit_note.invoice_date": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "credit_note.invoice_number": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "credit_note.original_invoice_number": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "credit_note.subtotal": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "credit_note.tax_total": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "credit_note.total": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "credit_note.vendor_address": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "credit_note.vendor_iban": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "credit_note.vendor_name": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "credit_note.vendor_tax_id": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "invoice.currency": {
+   "correct": 25,
+   "total": 25,
+   "rate": 1.0
+  },
+  "invoice.customer_name": {
+   "correct": 25,
+   "total": 25,
+   "rate": 1.0
+  },
+  "invoice.customer_tax_id": {
+   "correct": 21,
+   "total": 25,
+   "rate": 0.84
+  },
+  "invoice.due_date": {
+   "correct": 21,
+   "total": 25,
+   "rate": 0.84
+  },
+  "invoice.invoice_date": {
+   "correct": 21,
+   "total": 25,
+   "rate": 0.84
+  },
+  "invoice.invoice_number": {
+   "correct": 24,
+   "total": 25,
+   "rate": 0.96
+  },
+  "invoice.po_number": {
+   "correct": 25,
+   "total": 25,
+   "rate": 1.0
+  },
+  "invoice.subtotal": {
+   "correct": 25,
+   "total": 25,
+   "rate": 1.0
+  },
+  "invoice.tax_total": {
+   "correct": 25,
+   "total": 25,
+   "rate": 1.0
+  },
+  "invoice.total": {
+   "correct": 25,
+   "total": 25,
+   "rate": 1.0
+  },
+  "invoice.vendor_address": {
+   "correct": 21,
+   "total": 25,
+   "rate": 0.84
+  },
+  "invoice.vendor_iban": {
+   "correct": 24,
+   "total": 25,
+   "rate": 0.96
+  },
+  "invoice.vendor_name": {
+   "correct": 24,
+   "total": 25,
+   "rate": 0.96
+  },
+  "invoice.vendor_tax_id": {
+   "correct": 19,
+   "total": 25,
+   "rate": 0.76
+  },
+  "purchase_order.buyer_address": {
+   "correct": 1,
+   "total": 2,
+   "rate": 0.5
+  },
+  "purchase_order.buyer_name": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "purchase_order.currency": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "purchase_order.delivery_date": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "purchase_order.order_date": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "purchase_order.po_number": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "purchase_order.subtotal": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "purchase_order.supplier_name": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "purchase_order.tax_total": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "purchase_order.total": {
+   "correct": 2,
+   "total": 2,
+   "rate": 1.0
+  },
+  "receipt.card_last4": {
+   "correct": 4,
+   "total": 8,
+   "rate": 0.5
+  },
+  "receipt.currency": {
+   "correct": 8,
+   "total": 8,
+   "rate": 1.0
+  },
+  "receipt.merchant_address": {
+   "correct": 3,
+   "total": 8,
+   "rate": 0.375
+  },
+  "receipt.merchant_name": {
+   "correct": 8,
+   "total": 8,
+   "rate": 1.0
+  },
+  "receipt.merchant_tax_id": {
+   "correct": 8,
+   "total": 8,
+   "rate": 1.0
+  },
+  "receipt.payment_method": {
+   "correct": 7,
+   "total": 8,
+   "rate": 0.875
+  },
+  "receipt.receipt_date": {
+   "correct": 8,
+   "total": 8,
+   "rate": 1.0
+  },
+  "receipt.receipt_number": {
+   "correct": 8,
+   "total": 8,
+   "rate": 1.0
+  },
+  "receipt.receipt_time": {
+   "correct": 8,
+   "total": 8,
+   "rate": 1.0
+  },
+  "receipt.subtotal": {
+   "correct": 8,
+   "total": 8,
+   "rate": 1.0
+  },
+  "receipt.tax_total": {
+   "correct": 7,
+   "total": 8,
+   "rate": 0.875
+  },
+  "receipt.total": {
+   "correct": 8,
+   "total": 8,
+   "rate": 1.0
+  }
+ },
+ "timing": {
+  "wall_s_p50": 100.8,
+  "wall_s_p95": 173.4,
+  "model_ms_p50": 91279,
+  "model_ms_p95": 159117
+ }
+}

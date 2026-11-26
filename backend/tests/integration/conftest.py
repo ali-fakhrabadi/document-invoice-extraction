@@ -18,8 +18,8 @@ from sqlalchemy.engine import URL
 
 BACKEND = Path(__file__).resolve().parents[2]
 APP_TABLES = (
-    "audit_events, jobs, extractions, page_texts, document_pages, documents, refresh_tokens, "
-    "users, rate_limit_buckets"
+    "audit_events, corrections, master_records, jobs, extractions, page_texts, document_pages, "
+    "documents, refresh_tokens, users, rate_limit_buckets"
 )
 PASSWORD = "integration-password-1"
 

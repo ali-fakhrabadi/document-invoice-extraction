@@ -85,7 +85,10 @@ posts). The project is built so each of those can be shown from the repository:
 7. **Confidence and human review.** Per-field confidence combines signals that can be measured:
    the value is grounded verbatim (after normalization) in the source text, OCR word confidence of
    the evidence span, the field passed its validation rules, and agreement between two
-   extraction passes for critical fields (total, tax, invoice number, vendor). The auto-accept
+   extraction passes for critical fields (total, tax, invoice number, vendor). *(Built in phase
+   4 without the second pass: on the CPU model host it would double the 1-3 minutes per
+   document. Grounding, OCR confidence and the rules decide; see validation-and-review.md.)*
+   The auto-accept
    threshold is chosen on a dev split only. Documents with any critical field below threshold,
    any failed rule or an unknown type go to a **review queue**: reviewer sees the page image with
    the evidence highlighted next to the fields, corrects, approves or rejects. Corrections are

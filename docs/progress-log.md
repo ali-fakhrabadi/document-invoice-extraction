@@ -122,3 +122,57 @@ processing time.
   letter where a digit belongs or the reverse); a test checks that none of the 346 labelled IDs,
   including the deliberately mistyped ones, is changed. Card numbers keep their last four
   digits; spaces around dashes in document numbers are removed.
+
+### Dev split, run 2 (after the changes)
+
+Same 41 documents, deleted and uploaded again so the whole pipeline ran
+(`run_extraction.py --fresh`). Results: [dev-run2-summary.json](evaluation/dev/dev-run2-summary.json).
+
+| | Run 1 | Run 2 |
+|---|---|---|
+| Classification | 41 / 41 | 41 / 41 |
+| Fields correct | 484 / 528 (91.7 %) | 492 / 528 (93.2 %) |
+| Documents with every critical field correct | 26 / 40 | 28 / 40 |
+| Line items F1 | 0.949 | 0.942 (one row fewer matched) |
+| Upload to stored extraction, p50 / p95 | 100.8 s / 173.4 s | 98.8 s / 165.3 s |
+
+Wrong years are gone. Vendor and customer are still swapped on 5 invoices with an address
+window or the vendor only in the footer; the prompt rule did not fix that, so phase 4 checks it
+(`vendor_is_own_company`). The OCR check (`evals/ocr_amounts.py --split dev`) finds 77 of the
+78 labelled amounts in the OCR text of the 17 dev documents that need OCR.
+
+## 2026-11-26: phase 4, validation and review
+
+- Rules (`backend/app/validation`): the 15 codes of the dataset's rule contract, written
+  independently of the generator, plus `vendor_is_own_company` and `buyer_is_own_company` for
+  swapped parties. Checksums for UK, German and Irish VAT IDs and IBANs. Two-way and three-way
+  PO matching, duplicate invoices across uploads, IBAN changes against the vendor master.
+- `evals/tests/test_rules_contract.py`: on the printed values of all 200 labelled documents, the
+  service's rules return exactly the labelled findings.
+- Master data (vendors, purchase orders, goods receipts, own companies) through an admin API;
+  the evaluation runner loads the dataset's master data (`--master`).
+- Routing: automatic acceptance only with a supported type, all required fields, no finding and
+  every critical value found on the page at or above the review threshold; the reasons are
+  stored. Review queue, approve with corrections (stored per field; the rules run again on the
+  corrected values) or reject with a note. Migration `0003`.
+- Calibration on dev run 2 (`evals/calibrate.py`, [result](evaluation/dev/dev-run2-calibration.json)):
+
+  | Threshold | To review | Accepted automatically | Accepted wrongly |
+  |---|---|---|---|
+  | 0.6 | 20 / 41 | 21 | 2 |
+  | 0.8 | 22 / 41 | 19 | 2 |
+  | **0.9** | **25 / 41** | **16** | **0** |
+  | 0.95 | 30 / 41 | 11 | 0 |
+
+  0.9 is the default (`EXTRACT_REVIEW_THRESHOLD`). Below it, the two wrong accepts were a
+  purchase order with buyer and supplier swapped (now caught by `buyer_is_own_company`) and an
+  invoice whose page has no VAT breakdown, where the model returned no tax lines and the
+  seeded wrong VAT amount went unchecked (the tax total is now also checked against the
+  country's rates when there is no breakdown). With these two checks, 0.6 to 0.85 still
+  produce two wrong accepts on dev and 0.9 none.
+- Live check after deployment, three dev documents with master data loaded: the seeded VAT
+  error was found, the swapped purchase order was flagged, nothing was accepted wrongly.
+- Tests: 185 backend tests (90 % coverage), 221 dataset and evaluation tests.
+- Found while testing: the integration fixture did not empty the new tables, so master data
+  of one test leaked into the next; deleting a processed document returned 500 (fixed in
+  phase 3's last commit, see above).

@@ -24,9 +24,12 @@ How extraction quality is measured. The dataset is described in
 | Line items | a predicted row matches when amount and description match; precision, recall, F1 |
 | Timing | wall time from upload until the extraction is stored (as a client sees it) and model time per document; p50 and p95, nearest rank |
 | Tokens | input and output tokens per document as reported by the model server |
+| Rule detection | labelled rule failures the service also reported / all labelled failures; findings the labels do not have are false alarms (the swapped-party checks are counted separately: they flag extraction errors, not document problems) |
+| Review rate | documents sent to a person / all documents |
+| False accepts | documents accepted automatically although they must be reviewed (a labelled rule failure, or not a supported type) or although a critical field is wrong; rate over automatically accepted documents |
 
-Validation-rule detection, review routing, the false-accept rate and the character error rate
-of OCR are added in phases 4 and 6.
+The review threshold is chosen on the dev split (`evals/calibrate.py`: fewest wrong accepts,
+then fewest reviews). The character error rate of OCR is added in phase 6.
 
 ## Honesty rules
 

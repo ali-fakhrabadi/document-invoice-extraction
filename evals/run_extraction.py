@@ -28,7 +28,12 @@ from typing import Any
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from metrics import score_document, summarise  # noqa: E402
+from metrics import (  # noqa: E402
+    score_document,
+    score_routing,
+    summarise,
+    summarise_routing,
+)
 
 TYPES = {".pdf": "application/pdf", ".tif": "image/tiff", ".jpg": "image/jpeg", ".png": "image/png"}
 
@@ -98,12 +103,12 @@ def run_one(
     detail: dict[str, Any] = {}
     while time.monotonic() - started < timeout:
         detail = api.call("GET", f"/api/v1/documents/{doc_id}")
-        if detail["status"] in ("extracted", "failed"):
+        if detail["status"] in ("extracted", "auto_accepted", "needs_review", "failed"):
             break
         time.sleep(2)
     wall_s = round(time.monotonic() - started, 1)
     extraction = None
-    if detail.get("status") == "extracted":
+    if detail.get("status") in ("extracted", "auto_accepted", "needs_review"):
         extraction = api.call("GET", f"/api/v1/documents/{doc_id}/extraction")
     jobs = {j["kind"]: j["duration_ms"] for j in detail.get("jobs", []) if j["status"] == "done"}
     return {
@@ -129,6 +134,11 @@ def main() -> int:
     parser.add_argument("--only", nargs="*")
     parser.add_argument("--timeout", type=float, default=1800)
     parser.add_argument(
+        "--master",
+        action="store_true",
+        help="load the dataset's master data first (vendors, POs, goods receipts; admin)",
+    )
+    parser.add_argument(
         "--fresh",
         action="store_true",
         help="delete and re-upload documents an earlier run processed (needs an admin account)",
@@ -152,6 +162,22 @@ def main() -> int:
             done[row["id"]] = row
     api = Api(args.base_url, args.email, Path(args.password_file).read_text("utf-8").strip())
     api.login()
+    if args.master:
+        folder = dataset / "master"
+
+        def load(name: str) -> list[dict[str, Any]]:
+            return json.loads((folder / f"{name}.json").read_text("utf-8"))
+
+        bundle = {
+            "vendors": load("vendors"),
+            "purchase_orders": load("purchase_orders"),
+            "goods_receipts": load("goods_receipts"),
+            "companies": [b for b in load("buyers") if b.get("tax_id")],
+        }
+        counts = api.call(
+            "PUT", "/api/v1/master-data", json.dumps(bundle).encode(), "application/json"
+        )
+        print("master data loaded:", counts, flush=True)
     for index, label in enumerate(labels, start=1):
         if label["id"] in done:
             continue
@@ -169,6 +195,9 @@ def main() -> int:
         )
     scored_all = [score_document(label, done.get(label["id"])) for label in labels]
     summary = summarise(scored_all)
+    routing = [score_routing(label, done.get(label["id"])) for label in labels]
+    if any(r["route"] for r in routing):
+        summary["routing"] = summarise_routing(routing, scored_all)
     timings = sorted(r["wall_s"] for r in done.values() if r["id"] in {d["id"] for d in labels})
     model_ms = sorted(
         r["extraction"]["latency_ms"]
@@ -200,7 +229,9 @@ def main() -> int:
                     "documents_all_critical_correct",
                     "line_items",
                     "timing",
+                    "routing",
                 )
+                if k in summary
             },
             indent=1,
         )

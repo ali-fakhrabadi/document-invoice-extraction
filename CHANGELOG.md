@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 - phase 4 (unreleased)
+
+- Validation rules (the dataset's 15-code contract plus swapped-party checks), VAT ID and IBAN
+  checksums, PO two- and three-way matching, duplicate invoices, master data API.
+- Review decision with a threshold calibrated on the dev split; review queue, approve with
+  corrections, reject; corrections stored per field.
+- Rule contract test on all 200 labelled documents; calibration script; routing metrics.
+
 ## 0.3.0 - phase 3 (unreleased)
 
 - Text reading: PDF text layer, or Tesseract OCR after photo cropping, deskew and table-rule

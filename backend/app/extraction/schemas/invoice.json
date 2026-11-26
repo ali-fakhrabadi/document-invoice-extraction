@@ -7,13 +7,15 @@
       "name": "invoice_number",
       "type": "identifier",
       "description": "Invoice number as printed",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "invoice_date",
       "type": "date",
       "description": "Invoice (issue) date",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "due_date",
@@ -31,7 +33,8 @@
       "name": "vendor_name",
       "type": "text",
       "description": "Name of the company that issued the document",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "vendor_address",
@@ -67,7 +70,8 @@
       "name": "currency",
       "type": "currency",
       "description": "ISO 4217 currency code, e.g. GBP, EUR, USD",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "subtotal",
@@ -85,7 +89,8 @@
       "name": "total",
       "type": "money",
       "description": "Grand total / amount due",
-      "critical": true
+      "critical": true,
+      "required": true
     }
   ],
   "tables": [

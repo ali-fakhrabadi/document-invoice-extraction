@@ -43,7 +43,9 @@ def test_worker_runs_the_whole_pipeline_on_a_pdf(
     assert drain(worker) == 3  # inspect, read_text, extract
 
     detail = api.get(f"/api/v1/documents/{doc_id}", headers=reviewer).json()
-    assert detail["status"] == "extracted"
+    # The regex baseline (the test environment's provider) leaves required fields empty and
+    # no vendor master is loaded: a person has to look at it.
+    assert detail["status"] == "needs_review"
     assert detail["doc_type"] == "invoice"
     assert detail["page_count"] == 2
     assert detail["has_text_layer"] is False
@@ -68,6 +70,8 @@ def test_worker_runs_the_whole_pipeline_on_a_pdf(
     assert run["data"]["invoice_number"] == "INV-2026-0042"
     assert run["data"]["total"] == "294.00"
     assert run["evidence"]["fields"]["total"]["grounded"] is True
+    assert run["route"] == "review"
+    assert "rule:unknown_vendor" in run["reasons"]
 
 
 def test_extract_again_keeps_earlier_runs(
@@ -91,11 +95,12 @@ def test_worker_handles_images(api: TestClient, reviewer: dict[str, str]) -> Non
     assert detail["media_type"] == "image/tiff"
     assert [p["text_source"] for p in detail["pages"]] == ["needs_ocr", "needs_ocr"]
     # Blank pages: no text, so the type is unknown and nothing is sent to a model.
-    assert detail["status"] == "extracted"
+    assert detail["status"] == "needs_review"
     assert detail["doc_type"] == "other"
     run = api.get(f"/api/v1/documents/{doc_id}/extraction", headers=reviewer).json()
     assert run["status"] == "unsupported"
     assert run["calls"] == 0
+    assert run["reasons"] == ["unsupported_type"]
 
 
 def test_a_broken_file_fails_permanently(

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
-from typing import Any, Generic, TypeVar
+from typing import Any, Generic, Literal, TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -162,6 +162,9 @@ class ExtractionOut(BaseModel):
     output_tokens: int
     latency_ms: int
     cost_usd: float | None
+    findings: list[dict[str, Any]]
+    route: str | None
+    reasons: list[str]
     created_at: datetime
 
     @classmethod
@@ -181,5 +184,45 @@ class ExtractionOut(BaseModel):
             output_tokens=run.output_tokens,
             latency_ms=run.latency_ms,
             cost_usd=run.cost_usd,
+            findings=run.findings or [],
+            route=run.route,
+            reasons=run.reasons or [],
             created_at=run.created_at,
         )
+
+
+class ReviewItem(BaseModel):
+    document: DocumentOut
+    extraction_version: int
+    reasons: list[str]
+    findings: list[dict[str, Any]]
+
+
+class ReviewRequest(BaseModel):
+    """Approve (optionally with corrected values) or reject (with a note)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    decision: Literal["approve", "reject"]
+    corrections: dict[str, Any] = Field(default_factory=dict, max_length=60)
+    line_items: list[dict[str, Any]] | None = Field(None, max_length=500)
+    note: str | None = Field(None, max_length=500)
+
+
+class CorrectionOut(ORM):
+    field: str
+    old_value: Any
+    new_value: Any
+    user_id: uuid.UUID | None
+    created_at: datetime
+
+
+class MasterDataBundle(BaseModel):
+    """Replaces each kind that is present; kinds that are left out stay as they are."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    vendors: list[dict[str, Any]] | None = Field(None, max_length=100_000)
+    purchase_orders: list[dict[str, Any]] | None = Field(None, max_length=100_000)
+    goods_receipts: list[dict[str, Any]] | None = Field(None, max_length=100_000)
+    companies: list[dict[str, Any]] | None = Field(None, max_length=1_000)

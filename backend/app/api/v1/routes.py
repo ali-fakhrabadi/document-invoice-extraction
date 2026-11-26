@@ -23,24 +23,28 @@ from app.core.deps import (
     get_principal,
     require_role,
 )
-from app.core.errors import Conflict, NotFound
+from app.core.errors import Conflict, NotFound, Unprocessable
 from app.db.models import DocumentStatus, JobKind, Role, Source, User
 from app.intake import storage
 from app.schemas import (
+    CorrectionOut,
     DocumentDetail,
     DocumentOut,
     ExtractionOut,
     JobOut,
     LoginRequest,
+    MasterDataBundle,
     MeOut,
     Page,
     PageOut,
     PageTextOut,
     RefreshRequest,
+    ReviewItem,
+    ReviewRequest,
     TokenResponse,
     UploadResponse,
 )
-from app.services import audit, auth, documents, jobs
+from app.services import audit, auth, documents, jobs, master, review
 from app.services import extraction as extraction_store
 
 router = APIRouter()
@@ -243,3 +247,68 @@ def extract_again(
         correlation_id=cid,
     )
     return {"queued": queued}
+
+
+# --- review ----------------------------------------------------------------------------------
+@router.get("/review/queue", response_model=Page[ReviewItem], tags=["review"])
+def review_queue(_: Viewer, db: Db, limit: Limit = 50, offset: Offset = 0) -> Page[ReviewItem]:
+    """Documents waiting for a person, oldest first, with the reasons and rule findings."""
+    rows, total = review.queue(db, limit, offset)
+    items = [
+        ReviewItem(
+            document=DocumentOut.of(document),
+            extraction_version=run.version,
+            reasons=run.reasons or [],
+            findings=run.findings or [],
+        )
+        for document, run in rows
+    ]
+    return Page(items=items, total=total, limit=limit, offset=offset)
+
+
+@router.post("/documents/{document_id}/review", response_model=DocumentOut, tags=["review"])
+def review_document(
+    document_id: uuid.UUID,
+    body: ReviewRequest,
+    principal: Reviewer,
+    db: Db,
+    settings: Config,
+    cid: Cid,
+) -> DocumentOut:
+    """Approve (with corrected values: each change is stored as a correction, and the rules run
+    again) or reject (a note is required)."""
+    if body.decision == "approve":
+        review.approve(
+            db, settings, document_id, principal.user_id, body.corrections, body.line_items,
+            body.note, cid,
+        )  # fmt: skip
+    else:
+        review.reject(db, document_id, principal.user_id, body.note, cid)
+    return DocumentOut.of(documents.get(db, document_id))
+
+
+@router.get(
+    "/documents/{document_id}/corrections", response_model=list[CorrectionOut], tags=["review"]
+)
+def document_corrections(document_id: uuid.UUID, _: Viewer, db: Db) -> list[CorrectionOut]:
+    documents.get(db, document_id)
+    return [CorrectionOut.model_validate(c) for c in review.corrections_for(db, document_id)]
+
+
+# --- master data -----------------------------------------------------------------------------
+@router.get("/master-data", tags=["master data"])
+def master_data_summary(_: Viewer, db: Db) -> dict[str, int]:
+    return master.summary(db)
+
+
+@router.put("/master-data", tags=["master data"])
+def replace_master_data(body: MasterDataBundle, principal: Admin, db: Db, ip: Ip) -> dict[str, int]:
+    """Replace vendors, purchase orders, goods receipts or the own companies (each kind that is
+    present). Validation of later documents uses the new data; earlier results stay."""
+    bundle = {k: v for k, v in body.model_dump().items() if v is not None}
+    try:
+        counts = master.replace(db, bundle)
+    except ValueError as exc:
+        raise Unprocessable(str(exc)) from exc
+    audit.record(db, "master_data.replaced", actor_user_id=principal.user_id, ip=ip, details=counts)
+    return counts

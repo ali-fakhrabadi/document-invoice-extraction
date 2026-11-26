@@ -227,7 +227,52 @@ class Extraction(Base):
     output_tokens: Mapped[int] = mapped_column(Integer)
     latency_ms: Mapped[int] = mapped_column(Integer)
     cost_usd: Mapped[float | None] = mapped_column()
+    # Validation and the review decision (phase 4).
+    findings: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list)
+    route: Mapped[str | None] = mapped_column(String(20))  # auto_accept | review | reviewed
+    reasons: Mapped[list[str]] = mapped_column(JSONB, default=list)
+    reviewed_by: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL")
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Correction(Base):
+    """One value a reviewer changed: what the model said, what the person decided."""
+
+    __tablename__ = "corrections"
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
+    extraction_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("extractions.id", ondelete="CASCADE")
+    )
+    field: Mapped[str] = mapped_column(String(80))
+    old_value: Mapped[Any] = mapped_column(JSONB, nullable=True)
+    new_value: Mapped[Any] = mapped_column(JSONB, nullable=True)
+    user_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class MasterRecord(Base):
+    """Master data the rules check against, as delivered by the ERP or an import: vendors,
+    purchase orders, goods receipts and the buyer's own companies. ``key`` is the natural key
+    (vendor id, PO number, VAT ID)."""
+
+    __tablename__ = "master_records"
+    __table_args__ = (UniqueConstraint("kind", "key"),)
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    kind: Mapped[str] = mapped_column(
+        String(30)
+    )  # vendor | purchase_order | goods_receipt | company
+    key: Mapped[str] = mapped_column(String(120))
+    data: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, onupdate=utcnow
+    )
 
 
 class Job(Base):

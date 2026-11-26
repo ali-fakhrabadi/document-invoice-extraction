@@ -22,6 +22,8 @@ from app.db.session import get_engine
 log = logging.getLogger("extract.http")
 _DOC_PATHS = ("/api/docs", "/api/openapi.json")
 _UPLOAD_PATH = "/api/v1/documents"
+_MASTER_PATH = "/api/v1/master-data"
+_MASTER_LIMIT = 8 * 1024 * 1024
 _MULTIPART_OVERHEAD = 64 * 1024
 _REQUEST_ID_OK = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.")
 
@@ -45,9 +47,12 @@ def _body_limit_error(request: Request, settings: Settings, request_id: str) -> 
     if request.method not in ("POST", "PUT", "PATCH"):
         return None
     is_upload = request.method == "POST" and request.url.path == _UPLOAD_PATH
-    limit = (
-        settings.max_upload_bytes + _MULTIPART_OVERHEAD if is_upload else settings.max_body_bytes
-    )
+    if is_upload:
+        limit = settings.max_upload_bytes + _MULTIPART_OVERHEAD
+    elif request.url.path == _MASTER_PATH:
+        limit = _MASTER_LIMIT  # an admin import of vendors and purchase orders
+    else:
+        limit = settings.max_body_bytes
     length = request.headers.get("content-length")
     if length is None or not length.isdigit():
         if is_upload:

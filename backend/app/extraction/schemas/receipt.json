@@ -7,7 +7,8 @@
       "name": "merchant_name",
       "type": "text",
       "description": "Shop name",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "merchant_address",
@@ -31,7 +32,8 @@
       "name": "receipt_date",
       "type": "date",
       "description": "Date of purchase",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "receipt_time",
@@ -43,7 +45,8 @@
       "name": "currency",
       "type": "currency",
       "description": "ISO 4217 currency code",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "subtotal",
@@ -61,7 +64,8 @@
       "name": "total",
       "type": "money",
       "description": "Total paid",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "payment_method",

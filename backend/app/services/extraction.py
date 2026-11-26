@@ -110,7 +110,14 @@ def sweep_previews(db: Session, settings: Settings) -> int:
     return removed
 
 
-def save_extraction(db: Session, document_id: uuid.UUID, outcome: Outcome) -> Extraction:
+def save_extraction(
+    db: Session,
+    document_id: uuid.UUID,
+    outcome: Outcome,
+    findings: list[dict[str, Any]] | None = None,
+    route: str | None = None,
+    reasons: list[str] | None = None,
+) -> Extraction:
     version = (
         db.scalar(select(func.max(Extraction.version)).where(Extraction.document_id == document_id))
         or 0
@@ -131,6 +138,9 @@ def save_extraction(db: Session, document_id: uuid.UUID, outcome: Outcome) -> Ex
         output_tokens=outcome.output_tokens,
         latency_ms=outcome.latency_ms,
         cost_usd=outcome.cost_usd,
+        findings=findings or [],
+        route=route,
+        reasons=reasons or [],
     )
     db.add(run)
     db.flush()

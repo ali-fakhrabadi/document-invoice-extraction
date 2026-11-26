@@ -11,13 +11,19 @@ Definitions (also in docs/evaluation-methodology.md):
 - Line items: a predicted row matches a labelled row when the amounts are equal and the
   descriptions match (as text fields above); precision, recall and F1 over all rows.
 - Document all-critical-correct: every critical field of the type is correct.
+- Rule detection: the labelled rule failures the service also reported (recall over all
+  labelled failures); findings the labels do not have are false alarms.
+- Review routing: review rate = documents sent to a person / all documents. A false accept is
+  a document accepted automatically although it must be reviewed (a labelled rule failure, or
+  not a supported type) or although a critical field is wrong. False-accept rate = false
+  accepts / automatically accepted documents.
 """
 
 from __future__ import annotations
 
 import re
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from typing import Any
 
 CRITICAL = {
@@ -112,6 +118,62 @@ def score_document(label: dict[str, Any], result: dict[str, Any] | None) -> dict
     out["rows"] = {"predicted": len(got), "expected": len(want), "matched": match_rows(got, want)}
     out["critical_ok"] = all(out["fields"][f] for f in CRITICAL[kind])
     return out
+
+
+# Checks of the extraction itself (parties swapped), not of the document: the dataset does not
+# label them, so they are counted on their own, not as false alarms.
+EXTRACTION_CHECKS = {"vendor_is_own_company", "buyer_is_own_company"}
+
+
+def score_routing(label: dict[str, Any], result: dict[str, Any] | None) -> dict[str, Any]:
+    run = (result or {}).get("extraction") or {}
+    found = sorted({f["code"] for f in run.get("findings") or []})
+    expected = label["expected"]["rule_failures"]
+    route = run.get("route")
+    return {
+        "id": label["id"],
+        "expected_codes": expected,
+        "found_codes": found,
+        "detected": [c for c in expected if c in found],
+        "false_alarms": [c for c in found if c not in expected and c not in EXTRACTION_CHECKS],
+        "extraction_checks": [c for c in found if c in EXTRACTION_CHECKS],
+        "must_review": label["expected"]["must_review"],
+        "route": route,
+    }
+
+
+def summarise_routing(
+    routing: list[dict[str, Any]], scored: list[dict[str, Any]]
+) -> dict[str, Any]:
+    critical = {s["id"]: s.get("critical_ok", True) for s in scored}
+    expected = sum(len(r["expected_codes"]) for r in routing)
+    detected = sum(len(r["detected"]) for r in routing)
+    alarms = [c for r in routing for c in r["false_alarms"]]
+    accepted = [r for r in routing if r["route"] == "auto_accept"]
+    false_accepts = [r["id"] for r in accepted if r["must_review"] or not critical[r["id"]]]
+    reviewed = [r for r in routing if r["route"] != "auto_accept"]
+    return {
+        "rule_detection": _rate(detected, expected),
+        "false_alarms": {
+            "count": len(alarms),
+            "documents": sum(1 for r in routing if r["false_alarms"]),
+            "codes": dict(sorted(Counter(alarms).items())),
+        },
+        "extraction_checks": dict(
+            sorted(Counter(c for r in routing for c in r["extraction_checks"]).items())
+        ),
+        "review_rate": _rate(len(reviewed), len(routing)),
+        "must_review_sent_to_review": _rate(
+            sum(1 for r in reviewed if r["must_review"]),
+            sum(1 for r in routing if r["must_review"]),
+        ),
+        "auto_accepted": len(accepted),
+        "false_accepts": {
+            "count": len(false_accepts),
+            "ids": false_accepts,
+            "rate": round(len(false_accepts) / len(accepted), 4) if accepted else None,
+        },
+    }
 
 
 def _rate(hits: int, total: int) -> dict[str, Any]:

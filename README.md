@@ -5,11 +5,10 @@ JSON with an LLM: upload, OCR for scans, schema-validated extraction, accounting
 VAT, dates, duplicates, PO match), human review for low-confidence fields, and export or ERP push.
 Independent reference project; synthetic data only.
 
-> **Status: phase 3 of 8.** Intake, the sandboxed worker, the synthetic labelled dataset and
-> the extraction pipeline (text layer and OCR, classification, schema-validated extraction with
-> a local model or Claude / OpenAI, evidence per field) are done and tested. Validation rules,
-> review and exports follow; see
-> [the implementation plan](docs/implementation-plan.md) and [the progress log](docs/progress-log.md).
+> **Status: phase 4 of 8.** Intake, the sandboxed worker, the synthetic labelled dataset, the
+> extraction pipeline and validation with human review are done and tested. Exports, the ERP
+> adapters and the review screen follow; see [the implementation plan](docs/implementation-plan.md)
+> and [the progress log](docs/progress-log.md).
 
 ## What works now
 
@@ -37,6 +36,12 @@ Independent reference project; synthetic data only.
   Answers are normalised (dates, amounts in any printed form, VAT IDs, IBANs) and every value is
   looked up on the page: evidence and a provisional confidence per field.
   Details: [docs/extraction-pipeline.md](docs/extraction-pipeline.md).
+- **Validation and review:** accounting rules (line sums, totals, VAT per rate), VAT ID and IBAN
+  checksums, unknown vendors, changed bank details, duplicate invoices, two- and three-way PO
+  matching, swapped parties. A document is accepted automatically only when no rule fires and
+  every critical value was found on the page with enough confidence; everything else goes to a
+  review queue, where a person approves with corrections (stored per field) or rejects.
+  Details: [docs/validation-and-review.md](docs/validation-and-review.md).
 
 ## Evaluation dataset
 

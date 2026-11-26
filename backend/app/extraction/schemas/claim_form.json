@@ -7,13 +7,15 @@
       "name": "policy_number",
       "type": "identifier",
       "description": "Policy number",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "policyholder_name",
       "type": "text",
       "description": "Policyholder (business name)",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "policyholder_address",
@@ -31,7 +33,8 @@
       "name": "incident_date",
       "type": "date",
       "description": "Date of the incident",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "incident_type",
@@ -56,7 +59,8 @@
       "name": "total_claimed",
       "type": "money",
       "description": "Total amount claimed",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "currency",
@@ -68,7 +72,8 @@
       "name": "payout_iban",
       "type": "iban",
       "description": "IBAN for the payment of the claim",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "declaration_date",

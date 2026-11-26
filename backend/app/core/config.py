@@ -112,6 +112,10 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-4.1-mini"
     anthropic_api_key: SecretStr | None = None
 
+    # Review decision: critical values found on the page with a lower confidence than this go
+    # to a person (chosen on the dev split with evals/calibrate.py).
+    review_threshold: float = Field(0.9, ge=0.0, le=1.0)
+
     # Data retention (CLI purge): documents older than this many days.
     retention_days: int = Field(365, ge=1, le=3650)
 

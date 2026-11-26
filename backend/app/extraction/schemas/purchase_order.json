@@ -7,13 +7,15 @@
       "name": "po_number",
       "type": "identifier",
       "description": "Purchase order number",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "order_date",
       "type": "date",
       "description": "Order date",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "delivery_date",
@@ -25,7 +27,8 @@
       "name": "buyer_name",
       "type": "text",
       "description": "Company that issued the order",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "buyer_address",
@@ -43,7 +46,8 @@
       "name": "currency",
       "type": "currency",
       "description": "ISO 4217 currency code",
-      "critical": true
+      "critical": true,
+      "required": true
     },
     {
       "name": "subtotal",
@@ -61,7 +65,8 @@
       "name": "total",
       "type": "money",
       "description": "Order total",
-      "critical": true
+      "critical": true,
+      "required": true
     }
   ],
   "tables": [

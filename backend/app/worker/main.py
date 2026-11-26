@@ -32,7 +32,7 @@ from app.db.session import session_scope
 from app.extraction import pipeline
 from app.extraction.providers import ProviderError, make_provider
 from app.intake import storage
-from app.services import audit, jobs
+from app.services import audit, jobs, validation
 from app.services import extraction as store
 from app.worker.inspect import InspectionError
 from app.worker.sandbox import run_inspection, run_task
@@ -124,7 +124,7 @@ class Worker:
         self,
         claimed: jobs.Claimed,
         started: float,
-        status: DocumentStatus,
+        status: DocumentStatus | None,
         action: str,
         details: dict[str, Any],
         apply: Any = None,
@@ -140,7 +140,8 @@ class Worker:
                 return
             if apply is not None:
                 apply(db, document)
-            document.status = status
+            if status is not None:
+                document.status = status
             document.error_code = None
             document.error_message = None
             audit.record(
@@ -241,14 +242,29 @@ class Worker:
                 pdf = Path(self._path(sha256)).read_bytes()
         outcome = pipeline.extract(pages, provider, self.settings, page_images=images, pdf=pdf)
 
+        routed: dict[str, Any] = {}
+
         def apply(db: Any, document: Document) -> None:
-            store.save_extraction(db, document.id, outcome)
+            findings, decision = validation.evaluate(
+                db, self.settings, document, outcome.doc_type, outcome.status,
+                outcome.data, outcome.evidence,
+            )  # fmt: skip
+            store.save_extraction(
+                db, document.id, outcome, [f.to_dict() for f in findings], decision.route,
+                decision.reasons,
+            )  # fmt: skip
             document.doc_type = outcome.doc_type
+            document.status = (
+                DocumentStatus.AUTO_ACCEPTED
+                if decision.route == "auto_accept"
+                else DocumentStatus.NEEDS_REVIEW
+            )
+            routed.update(route=decision.route, reasons=decision.reasons)
 
         self._finish(
             claimed,
             started,
-            DocumentStatus.EXTRACTED,
+            None,
             "document.extracted",
             {
                 "doc_type": outcome.doc_type,
@@ -262,6 +278,8 @@ class Worker:
             },
             apply,
         )
+        if routed:
+            log.info("document routed", extra={"job_id": str(claimed.id)} | routed)
 
     def _failed(self, claimed: jobs.Claimed, exc: JobFailed) -> None:
         with session_scope() as db:
