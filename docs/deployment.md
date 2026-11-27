@@ -21,10 +21,16 @@ runner instead of reloading the model on every switch.
    `WEB_PORT`), `docker compose up -d --build --wait`, `scripts/create-demo-users.sh`.
 3. Verify with `scripts/smoke.py` against the published address.
 
+Sizing: the API container gets one CPU by default; under the load test (20 reviewers browsing
+and 45 uploads a minute) it is the bottleneck, and two CPUs (`API_CPUS=2`) met every latency
+threshold ([testing.md](testing.md)). Extraction time is set by the model host.
+
 ## Deployment record
 
 | Date | Commit | What | Result |
 |---|---|---|---|
 | 2026-11-26 | phase 1 | first deployment on `24.179`, web on port 8091 | all services healthy; smoke test passed |
+| 2026-11-26 | phases 3 to 5 | redeployed after each phase, demo ERP seeded | smoke test passed each time |
+| 2026-11-27 | phase 6 | the fixes found by the benchmark, the security review and the load test | 213 backend tests passed (90.2 % coverage); smoke test passed; test-split run 2 ran 02:45 to 09:13 UTC |
 
 No domain exists, so there is no public HTTPS; this is a LAN-only lab deployment.

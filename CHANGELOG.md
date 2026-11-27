@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.6.0 - phase 6 (unreleased)
+
+- Benchmark on the test split with the real model (run 1, then run 2 after the fixes below),
+  failure analysis and raw results; metrics for schema fit, stage timings, rule detection per
+  code, state after review, injection canaries and OCR quality (`evals/ocr_quality.py`).
+- Fixed after test run 1: tax IDs keep no printed label (`EIN: 12-3456789`); our own company's
+  name as the vendor is flagged; a single tax line without its base is checked against the
+  subtotal.
+- Extractions report the requests sent and whether an answer had to be repaired.
+- Security review and threat model. Fixed: ERP external IDs of document numbers that differ only
+  in punctuation no longer collide (hashed suffix).
+- Review queue reads the newest runs in one query (found by the load test); `API_CPUS` sets the
+  API container's CPU limit.
+- Browser end-to-end tests (Playwright) locally and in CI; k6 load test.
+- Benchmark runner: `--fresh` removes every earlier copy of the run's files before the first
+  upload, so an earlier run's copies cannot be taken for duplicates.
+
 ## 0.5.0 - phase 5 (unreleased)
 
 - Exports: document JSON envelope, documents and line-items CSV with formula neutralisation.

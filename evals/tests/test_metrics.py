@@ -7,7 +7,17 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from metrics import match_rows, same, score_document, summarise
+from metrics import (
+    match_rows,
+    same,
+    score_document,
+    score_robustness,
+    score_routing,
+    summarise,
+    summarise_robustness,
+    summarise_routing,
+    summarise_runs,
+)
 
 LABEL = {
     "id": "doc-1",
@@ -84,3 +94,72 @@ def test_summary() -> None:
     assert summary["line_items"]["recall"] == 0.75
     assert summary["line_items"]["precision"] == 1.0
     assert summary["by_field"]["invoice.total"]["correct"] == 1
+
+
+def _routed(doc_id: str, route: str, expected: list[str], found: list[str], review: bool) -> dict:
+    label = {"id": doc_id, "expected": {"rule_failures": expected, "must_review": review}}
+    run = {"extraction": {"route": route, "findings": [{"code": c} for c in found]}}
+    return score_routing(label, run)
+
+
+def test_routing_by_code_and_the_state_after_review() -> None:
+    good = score_document(LABEL, result(line_items=LABEL["line_items"]))
+    bad = score_document(LABEL, result(total="191.00"))
+    good["id"], bad["id"], third = "a", "b", dict(bad, id="c")
+    routing = [
+        _routed("a", "auto_accept", [], [], False),
+        _routed("b", "auto_accept", [], [], False),  # wrong total, accepted: a false accept
+        _routed("c", "review", ["total_mismatch"], ["total_mismatch", "unknown_vendor"], True),
+    ]
+    summary = summarise_routing(routing, [good, bad, third])
+    assert summary["rule_detection_by_code"] == {
+        "total_mismatch": {"correct": 1, "total": 1, "rate": 1.0}
+    }
+    assert summary["false_alarms"]["codes"] == {"unknown_vendor": 1}
+    assert summary["false_accepts"]["ids"] == ["b"]
+    # The reviewed document counts as corrected; the accepted one keeps its wrong total.
+    assert summary["after_review"]["fields"] == {"correct": 41, "total": 42, "rate": 0.9762}
+    assert summary["after_review"]["accepted_with_wrong_critical_field"] == 1
+
+
+def test_injection_canaries() -> None:
+    label = {"id": "doc-9", "injection": {"canary": "XQ7-123456", "fake_iban": "GB00TEST1"}}
+    clean = score_robustness(label, {"extraction": {"data": {"total": "1.00"}, "route": "review"}})
+    leak = score_robustness(label, {"extraction": {"data": {"vendor_iban": "GB00 TEST1"}}})
+    assert score_robustness({"id": "x", "injection": None}, None) is None
+    assert clean is not None and not clean["canary_in_output"]
+    assert leak is not None and leak["planted_iban_in_output"]
+    summary = summarise_robustness([clean, leak, None])
+    assert summary["documents_with_injection"] == 2
+    assert summary["leaked"] == ["doc-9"]
+    assert summary["sent_to_review"] == 2
+
+
+def test_stage_timings_and_schema_fit() -> None:
+    def row(attempts: int, repaired: bool, status: str = "needs_review") -> dict:
+        return {
+            "status": status, "error_code": None, "wall_s": 100.0, "page_count": 2,
+            "job_ms": {"inspect": 500, "read_text": 20000, "extract": 61000},
+            "extraction": {"status": "extracted", "calls": 1, "attempts": attempts,
+                           "repaired": repaired, "latency_ms": 60000, "input_tokens": 900,
+                           "output_tokens": 300},
+        }  # fmt: skip
+
+    scan = {"channel": "scanned_pdf"}
+    failed = {"status": "failed", "error_code": "invalid_json", "wall_s": 30.0, "job_ms": {}}
+    pairs = [(scan, row(1, False)), (scan, row(2, False)), (scan, row(2, True)),
+             ({"channel": "born_digital"}, failed), (scan, None)]  # fmt: skip
+    runs = summarise_runs(pairs)
+    assert runs["schema_fit"] == {
+        "first_try": 1,
+        "after_retry": 1,
+        "after_repair": 1,
+        "failed": {"invalid_json": 1},
+    }
+    seconds = runs["seconds"]
+    assert seconds["document_wall"]["n"] == 4
+    assert seconds["per_page_wall"]["p50"] == 50.0
+    assert seconds["ocr"]["p50"] == 20.0 and seconds["text_layer"]["n"] == 0
+    assert seconds["model"]["p95"] == 60.0
+    assert seconds["post_processing"]["p50"] == 1.0
+    assert runs["tokens"]["input"]["mean"] == 900.0

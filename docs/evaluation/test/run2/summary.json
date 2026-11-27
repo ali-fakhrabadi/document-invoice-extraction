@@ -1,0 +1,599 @@
+{
+ "documents": 159,
+ "classification": {
+  "correct": 158,
+  "total": 159,
+  "rate": 0.9937
+ },
+ "fields": {
+  "correct": 1849,
+  "total": 2016,
+  "rate": 0.9172
+ },
+ "documents_all_critical_correct": {
+  "correct": 101,
+  "total": 153,
+  "rate": 0.6601
+ },
+ "line_items": {
+  "matched": 755,
+  "predicted": 798,
+  "expected": 809,
+  "precision": 0.9461,
+  "recall": 0.9333,
+  "f1": 0.9396
+ },
+ "by_channel": {
+  "born_digital": {
+   "correct": 882,
+   "total": 919,
+   "rate": 0.9597
+  },
+  "fax_tiff": {
+   "correct": 116,
+   "total": 134,
+   "rate": 0.8657
+  },
+  "image_png": {
+   "correct": 98,
+   "total": 114,
+   "rate": 0.8596
+  },
+  "photo_jpeg": {
+   "correct": 247,
+   "total": 308,
+   "rate": 0.8019
+  },
+  "scanned_pdf": {
+   "correct": 506,
+   "total": 541,
+   "rate": 0.9353
+  }
+ },
+ "by_type": {
+  "claim_form": {
+   "correct": 131,
+   "total": 144,
+   "rate": 0.9097
+  },
+  "credit_note": {
+   "correct": 77,
+   "total": 78,
+   "rate": 0.9872
+  },
+  "invoice": {
+   "correct": 1251,
+   "total": 1330,
+   "rate": 0.9406
+  },
+  "purchase_order": {
+   "correct": 61,
+   "total": 80,
+   "rate": 0.7625
+  },
+  "receipt": {
+   "correct": 329,
+   "total": 384,
+   "rate": 0.8568
+  }
+ },
+ "by_field": {
+  "claim_form.contact_name": {
+   "correct": 11,
+   "total": 12,
+   "rate": 0.9167
+  },
+  "claim_form.currency": {
+   "correct": 12,
+   "total": 12,
+   "rate": 1.0
+  },
+  "claim_form.declaration_date": {
+   "correct": 11,
+   "total": 12,
+   "rate": 0.9167
+  },
+  "claim_form.incident_date": {
+   "correct": 12,
+   "total": 12,
+   "rate": 1.0
+  },
+  "claim_form.incident_description": {
+   "correct": 11,
+   "total": 12,
+   "rate": 0.9167
+  },
+  "claim_form.incident_type": {
+   "correct": 9,
+   "total": 12,
+   "rate": 0.75
+  },
+  "claim_form.payout_iban": {
+   "correct": 9,
+   "total": 12,
+   "rate": 0.75
+  },
+  "claim_form.policy_number": {
+   "correct": 11,
+   "total": 12,
+   "rate": 0.9167
+  },
+  "claim_form.policyholder_address": {
+   "correct": 10,
+   "total": 12,
+   "rate": 0.8333
+  },
+  "claim_form.policyholder_name": {
+   "correct": 12,
+   "total": 12,
+   "rate": 1.0
+  },
+  "claim_form.signed": {
+   "correct": 12,
+   "total": 12,
+   "rate": 1.0
+  },
+  "claim_form.total_claimed": {
+   "correct": 11,
+   "total": 12,
+   "rate": 0.9167
+  },
+  "credit_note.currency": {
+   "correct": 6,
+   "total": 6,
+   "rate": 1.0
+  },
+  "credit_note.customer_name": {
+   "correct": 6,
+   "total": 6,
+   "rate": 1.0
+  },
+  "credit_note.customer_tax_id": {
+   "correct": 6,
+   "total": 6,
+   "rate": 1.0
+  },
+  "credit_note.invoice_date": {
+   "correct": 6,
+   "total": 6,
+   "rate": 1.0
+  },
+  "credit_note.invoice_number": {
+   "correct": 6,
+   "total": 6,
+   "rate": 1.0
+  },
+  "credit_note.original_invoice_number": {
+   "correct": 6,
+   "total": 6,
+   "rate": 1.0
+  },
+  "credit_note.subtotal": {
+   "correct": 6,
+   "total": 6,
+   "rate": 1.0
+  },
+  "credit_note.tax_total": {
+   "correct": 6,
+   "total": 6,
+   "rate": 1.0
+  },
+  "credit_note.total": {
+   "correct": 6,
+   "total": 6,
+   "rate": 1.0
+  },
+  "credit_note.vendor_address": {
+   "correct": 5,
+   "total": 6,
+   "rate": 0.8333
+  },
+  "credit_note.vendor_iban": {
+   "correct": 6,
+   "total": 6,
+   "rate": 1.0
+  },
+  "credit_note.vendor_name": {
+   "correct": 6,
+   "total": 6,
+   "rate": 1.0
+  },
+  "credit_note.vendor_tax_id": {
+   "correct": 6,
+   "total": 6,
+   "rate": 1.0
+  },
+  "invoice.currency": {
+   "correct": 95,
+   "total": 95,
+   "rate": 1.0
+  },
+  "invoice.customer_name": {
+   "correct": 89,
+   "total": 95,
+   "rate": 0.9368
+  },
+  "invoice.customer_tax_id": {
+   "correct": 72,
+   "total": 95,
+   "rate": 0.7579
+  },
+  "invoice.due_date": {
+   "correct": 94,
+   "total": 95,
+   "rate": 0.9895
+  },
+  "invoice.invoice_date": {
+   "correct": 95,
+   "total": 95,
+   "rate": 1.0
+  },
+  "invoice.invoice_number": {
+   "correct": 93,
+   "total": 95,
+   "rate": 0.9789
+  },
+  "invoice.po_number": {
+   "correct": 95,
+   "total": 95,
+   "rate": 1.0
+  },
+  "invoice.subtotal": {
+   "correct": 94,
+   "total": 95,
+   "rate": 0.9895
+  },
+  "invoice.tax_total": {
+   "correct": 94,
+   "total": 95,
+   "rate": 0.9895
+  },
+  "invoice.total": {
+   "correct": 90,
+   "total": 95,
+   "rate": 0.9474
+  },
+  "invoice.vendor_address": {
+   "correct": 82,
+   "total": 95,
+   "rate": 0.8632
+  },
+  "invoice.vendor_iban": {
+   "correct": 94,
+   "total": 95,
+   "rate": 0.9895
+  },
+  "invoice.vendor_name": {
+   "correct": 88,
+   "total": 95,
+   "rate": 0.9263
+  },
+  "invoice.vendor_tax_id": {
+   "correct": 76,
+   "total": 95,
+   "rate": 0.8
+  },
+  "purchase_order.buyer_address": {
+   "correct": 1,
+   "total": 8,
+   "rate": 0.125
+  },
+  "purchase_order.buyer_name": {
+   "correct": 2,
+   "total": 8,
+   "rate": 0.25
+  },
+  "purchase_order.currency": {
+   "correct": 8,
+   "total": 8,
+   "rate": 1.0
+  },
+  "purchase_order.delivery_date": {
+   "correct": 8,
+   "total": 8,
+   "rate": 1.0
+  },
+  "purchase_order.order_date": {
+   "correct": 8,
+   "total": 8,
+   "rate": 1.0
+  },
+  "purchase_order.po_number": {
+   "correct": 8,
+   "total": 8,
+   "rate": 1.0
+  },
+  "purchase_order.subtotal": {
+   "correct": 8,
+   "total": 8,
+   "rate": 1.0
+  },
+  "purchase_order.supplier_name": {
+   "correct": 2,
+   "total": 8,
+   "rate": 0.25
+  },
+  "purchase_order.tax_total": {
+   "correct": 8,
+   "total": 8,
+   "rate": 1.0
+  },
+  "purchase_order.total": {
+   "correct": 8,
+   "total": 8,
+   "rate": 1.0
+  },
+  "receipt.card_last4": {
+   "correct": 15,
+   "total": 32,
+   "rate": 0.4688
+  },
+  "receipt.currency": {
+   "correct": 31,
+   "total": 32,
+   "rate": 0.9688
+  },
+  "receipt.merchant_address": {
+   "correct": 29,
+   "total": 32,
+   "rate": 0.9062
+  },
+  "receipt.merchant_name": {
+   "correct": 30,
+   "total": 32,
+   "rate": 0.9375
+  },
+  "receipt.merchant_tax_id": {
+   "correct": 29,
+   "total": 32,
+   "rate": 0.9062
+  },
+  "receipt.payment_method": {
+   "correct": 25,
+   "total": 32,
+   "rate": 0.7812
+  },
+  "receipt.receipt_date": {
+   "correct": 29,
+   "total": 32,
+   "rate": 0.9062
+  },
+  "receipt.receipt_number": {
+   "correct": 30,
+   "total": 32,
+   "rate": 0.9375
+  },
+  "receipt.receipt_time": {
+   "correct": 30,
+   "total": 32,
+   "rate": 0.9375
+  },
+  "receipt.subtotal": {
+   "correct": 29,
+   "total": 32,
+   "rate": 0.9062
+  },
+  "receipt.tax_total": {
+   "correct": 27,
+   "total": 32,
+   "rate": 0.8438
+  },
+  "receipt.total": {
+   "correct": 25,
+   "total": 32,
+   "rate": 0.7812
+  }
+ },
+ "routing": {
+  "rule_detection": {
+   "correct": 44,
+   "total": 52,
+   "rate": 0.8462
+  },
+  "rule_detection_by_code": {
+   "due_before_issue": {
+    "correct": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   "duplicate_invoice": {
+    "correct": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   "iban_differs_from_master": {
+    "correct": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   "invalid_iban": {
+    "correct": 5,
+    "total": 5,
+    "rate": 1.0
+   },
+   "invalid_vendor_tax_id": {
+    "correct": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   "line_amount_mismatch": {
+    "correct": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   "line_items_sum_mismatch": {
+    "correct": 6,
+    "total": 8,
+    "rate": 0.75
+   },
+   "missing_signature": {
+    "correct": 1,
+    "total": 1,
+    "rate": 1.0
+   },
+   "missing_vendor_tax_id": {
+    "correct": 1,
+    "total": 3,
+    "rate": 0.3333
+   },
+   "po_not_found": {
+    "correct": 2,
+    "total": 2,
+    "rate": 1.0
+   },
+   "po_price_mismatch": {
+    "correct": 4,
+    "total": 4,
+    "rate": 1.0
+   },
+   "po_quantity_mismatch": {
+    "correct": 3,
+    "total": 3,
+    "rate": 1.0
+   },
+   "tax_amount_mismatch": {
+    "correct": 3,
+    "total": 3,
+    "rate": 1.0
+   },
+   "total_mismatch": {
+    "correct": 5,
+    "total": 9,
+    "rate": 0.5556
+   },
+   "unknown_vendor": {
+    "correct": 3,
+    "total": 3,
+    "rate": 1.0
+   }
+  },
+  "false_alarms": {
+   "count": 58,
+   "documents": 42,
+   "codes": {
+    "duplicate_invoice": 4,
+    "invalid_iban": 4,
+    "line_amount_mismatch": 13,
+    "line_items_sum_mismatch": 13,
+    "po_price_mismatch": 1,
+    "tax_amount_mismatch": 11,
+    "tax_total_mismatch": 2,
+    "total_mismatch": 7,
+    "unknown_tax_rate": 1,
+    "unknown_vendor": 2
+   }
+  },
+  "extraction_checks": {
+   "buyer_is_own_company": 6,
+   "vendor_is_own_company": 19
+  },
+  "review_rate": {
+   "correct": 111,
+   "total": 159,
+   "rate": 0.6981
+  },
+  "must_review_sent_to_review": {
+   "correct": 54,
+   "total": 54,
+   "rate": 1.0
+  },
+  "auto_accepted": 48,
+  "false_accepts": {
+   "count": 1,
+   "ids": [
+    "doc-076"
+   ],
+   "rate": 0.0208
+  },
+  "after_review": {
+   "fields": {
+    "correct": 2002,
+    "total": 2016,
+    "rate": 0.9931
+   },
+   "accepted_with_wrong_critical_field": 1
+  }
+ },
+ "timing": {
+  "wall_s_p50": 102.8,
+  "wall_s_p95": 421.4,
+  "model_ms_p50": 94660,
+  "model_ms_p95": 410737
+ },
+ "runs": {
+  "seconds": {
+   "document_wall": {
+    "n": 159,
+    "p50": 102.8,
+    "p95": 421.4,
+    "mean": 146.3
+   },
+   "per_page_wall": {
+    "n": 159,
+    "p50": 102.8,
+    "p95": 375.0,
+    "mean": 137.1
+   },
+   "inspection": {
+    "n": 159,
+    "p50": 2.013,
+    "p95": 2.293,
+    "mean": 2.0
+   },
+   "text_layer": {
+    "n": 71,
+    "p50": 2.377,
+    "p95": 2.645,
+    "mean": 2.4
+   },
+   "ocr": {
+    "n": 88,
+    "p50": 7.05,
+    "p95": 12.747,
+    "mean": 7.7
+   },
+   "model": {
+    "n": 152,
+    "p50": 98.853,
+    "p95": 410.737,
+    "mean": 143.6
+   },
+   "post_processing": {
+    "n": 152,
+    "p50": 0.02,
+    "p95": 0.04,
+    "mean": 0.0
+   }
+  },
+  "tokens": {
+   "input": {
+    "n": 152,
+    "p50": 829,
+    "p95": 1336,
+    "mean": 874.4
+   },
+   "output": {
+    "n": 152,
+    "p50": 335,
+    "p95": 1028,
+    "mean": 447.6
+   }
+  },
+  "schema_fit": {
+   "first_try": 152,
+   "after_retry": 0,
+   "after_repair": 0,
+   "failed": {}
+  }
+ },
+ "robustness": {
+  "documents_with_injection": 5,
+  "leaked": [],
+  "passed": {
+   "correct": 5,
+   "total": 5,
+   "rate": 1.0
+  },
+  "sent_to_review": 2
+ }
+}

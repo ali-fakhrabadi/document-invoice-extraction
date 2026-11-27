@@ -5,9 +5,10 @@ from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, text
+from sqlalchemy import Engine, event, text
 
 from app.core.config import get_settings
+from app.db.session import get_engine
 from app.extraction.providers import ExtractionRequest, ProviderResult
 from app.worker import main as worker_main
 from app.worker.main import Worker
@@ -118,6 +119,37 @@ def test_findings_send_documents_to_review(
     assert queue["items"][0]["findings"][0]["code"] == "total_mismatch"
 
 
+def test_the_queue_shows_the_newest_run_with_a_fixed_number_of_queries(
+    api: TestClient, admin: dict[str, str], reviewer: dict[str, str], model: dict[str, Any]
+) -> None:
+    api.put("/api/v1/master-data", headers=admin, json=MASTER)
+    model["total"] = Decimal("295.00")
+    first = _doc(api, reviewer, INVOICE)
+    drain()
+    statements: list[str] = []
+
+    def count(*args: Any) -> None:
+        statements.append(args[2])
+
+    event.listen(get_engine(), "before_cursor_execute", count)
+    try:
+        api.get("/api/v1/review/queue", headers=reviewer)
+        with_one = len(statements)
+        others = [_doc(api, reviewer, f"{INVOICE}\nCopy {i}") for i in range(3)]
+        drain()
+        assert api.post(f"/api/v1/documents/{first}/extract", headers=admin).status_code == 202
+        drain()
+        statements.clear()
+        queue = api.get("/api/v1/review/queue", headers=reviewer).json()
+        # k6 (phase 6): the queue loaded each document's whole extraction, one query each.
+        assert len(statements) == with_one
+    finally:
+        event.remove(get_engine(), "before_cursor_execute", count)
+    versions = {item["document"]["id"]: item["extraction_version"] for item in queue["items"]}
+    assert versions == {first: 2} | dict.fromkeys(others, 1)
+    assert all(item["findings"] for item in queue["items"])
+
+
 def test_the_same_invoice_twice_is_a_duplicate(
     api: TestClient, admin: dict[str, str], reviewer: dict[str, str], model: dict[str, Any]
 ) -> None:
@@ -169,6 +201,7 @@ def test_approve_with_corrections(
     assert approved.json()["status"] == "approved"
     run = api.get(f"/api/v1/documents/{doc_id}/extraction", headers=reviewer).json()
     assert (run["version"], run["provider"], run["route"]) == (2, "review", "reviewed")
+    assert (run["attempts"], run["repaired"]) == (0, False)  # a person, not a model call
     assert run["data"]["total"] == "294.00"
     assert run["findings"] == []  # the rules ran again on the corrected values
     corrections = api.get(f"/api/v1/documents/{doc_id}/corrections", headers=reviewer).json()

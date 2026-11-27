@@ -40,7 +40,10 @@ The adapter (`backend/app/integrations/netsuite.py`) speaks the NetSuite REST re
 - **Documents out:** invoices as `vendorBill`, credit notes as `vendorCredit`, with
   `PUT /services/rest/record/v1/vendorBill/eid:{externalId}`, NetSuite's create-or-update by
   external ID. The external ID is built from the vendor and the invoice number, so a retry or a
-  later correction updates the same bill instead of creating a second one. Lines go in the
+  later correction updates the same bill instead of creating a second one. A number with
+  characters other than letters, digits and dashes is cleaned up for the URL and gets a short
+  hash of its exact value, so two different numbers (`INV/1`, `INV-1`) never share a bill and
+  one document cannot overwrite another one's bill. Lines go in the
   `item` sublist; totals and the PO number in custom body fields (`custbody_*`).
 - **Errors:** 429 and 5xx are retried; a 4xx (for example a vendor the ERP does not know) fails
   the delivery visibly on the document page; the document stays accepted.

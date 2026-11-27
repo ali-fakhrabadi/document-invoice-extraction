@@ -52,12 +52,19 @@ def guess_order(text: str) -> n.DayOrder:
     return "mdy" if has_dollar and not has_other else "dmy"
 
 
-def _call(provider: Provider, request: ExtractionRequest, attempts: int) -> ProviderResult:
+@dataclass
+class _Answer:
+    result: ProviderResult
+    attempts: int  # requests sent for this call, retries included
+    repaired: bool  # an earlier answer did not fit the schema and the model was asked again
+
+
+def _call(provider: Provider, request: ExtractionRequest, attempts: int) -> _Answer:
     last: ProviderError | None = None
     repaired = False
     for attempt in range(1, attempts + 1):
         try:
-            return provider.extract(request)
+            return _Answer(provider.extract(request), attempt, repaired)
         except ProviderError as exc:
             last = exc
             log.warning("model call failed", extra={"code": exc.code, "attempt": attempt})
@@ -129,14 +136,22 @@ def extract(
             ],
             pdf=pdf if len(chunks) == 1 else None,
         )
-        answer = _call(provider, request, settings.llm_attempts)
+        called = _call(provider, request, settings.llm_attempts)
+        answer = called.result
         parts.append(answer.data)
         outcome.calls += 1
         outcome.model = answer.model
         outcome.latency_ms += answer.latency_ms
         outcome.input_tokens += answer.input_tokens or 0
         outcome.output_tokens += answer.output_tokens or 0
-        outcome.raw.append({"pages": chunk.pages, "answer": _jsonable(answer.data)})
+        outcome.raw.append(
+            {
+                "pages": chunk.pages,
+                "attempts": called.attempts,
+                "repaired": called.repaired,
+                "answer": _jsonable(answer.data),
+            }
+        )
     merged = p.merge(parts, schema)
     outcome.data = schema.normalise(merged, order)
     outcome.evidence = ground(outcome.data, schema, pages, order)

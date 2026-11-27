@@ -5,11 +5,11 @@ JSON with an LLM: upload, OCR for scans, schema-validated extraction, accounting
 VAT, dates, duplicates, PO match), human review for low-confidence fields, and export or ERP push.
 Independent reference project; synthetic data only.
 
-> **Status: phase 5 of 8.** Intake, the sandboxed worker, the synthetic labelled dataset, the
-> extraction pipeline, validation with human review, exports, the ERP and webhook deliveries
-> and the review screen are done and tested. The benchmark on the test split, documentation and
-> presentation follow; see [the implementation plan](docs/implementation-plan.md) and
-> [the progress log](docs/progress-log.md).
+> **Status: phase 6 of 8.** Everything below is built and tested, and the benchmark on the test
+> split has run twice (before and after the fixes its first run led to): see
+> [docs/benchmark.md](docs/benchmark.md).
+> Documentation and presentation follow; see [the implementation plan](docs/implementation-plan.md)
+> and [the progress log](docs/progress-log.md).
 
 ## What works now
 
@@ -61,6 +61,24 @@ accounting problems, duplicates and prompt injections. Details: [evals/README.md
 
 ![Dataset contact sheet](assets/dataset/contact-sheet.png)
 
+## Results
+
+Test split, 159 synthetic documents (five capture channels), `llama3.1:8b` on CPU through
+Ollama, after the fixes from the first run ([docs/benchmark.md](docs/benchmark.md), raw
+results in [docs/evaluation/test/](docs/evaluation/test/)):
+
+| | Run 1 | Run 2 (after fixes) |
+|---|---|---|
+| Fields correct | 1835 / 2016 (91.0 %) | 1849 / 2016 (91.7 %) |
+| Documents with every critical field correct | 93 / 153 | 101 / 153 |
+| Documents that needed review and got it | 53 / 54 | 54 / 54 |
+| False accepts (accepted with a wrong critical field or a missed problem) | 8 of 54 | 1 of 48 |
+| Seeded accounting problems detected | 43 / 52 | 44 / 52 |
+| Planted prompt injections ignored | 5 / 5 | 5 / 5 |
+| Upload to stored extraction, p50 | 98.8 s | 98.7 s (without 14 documents slowed by the shared model server) |
+
+Claude and OpenAI providers are implemented and contract-tested but NOT RUN on the benchmark.
+
 ## Run it
 
 ```bash
@@ -79,11 +97,16 @@ API documentation: `http://127.0.0.1:8080/api/docs`.
 
 ```bash
 scripts/check.sh             # ruff, ruff format, mypy --strict, pytest with coverage
+scripts/e2e.sh               # browser end-to-end tests on a throwaway stack (Playwright)
+scripts/loadtest.sh          # k6: 20 reviewers browsing while 45 documents a minute arrive
 ```
 
-Measured on lab host `24.179` (2026-11-26): 81 tests passed (unit + integration against real
-PostgreSQL as the least-privilege role), 90 % line and branch coverage; smoke test through the
-web entry point passed.
+Measured on lab host `24.179` (2026-11-27): 213 backend tests passed (unit + integration against
+real PostgreSQL as the least-privilege role), 89.9 % line and branch coverage; 231 dataset and
+evaluation tests; 5 browser end-to-end tests passed; the load test with no failed request
+([docs/testing.md](docs/testing.md)). Security review and threat model:
+[docs/security.md](docs/security.md). Extraction quality on the test split:
+[docs/benchmark.md](docs/benchmark.md).
 
 ## Layout
 
@@ -94,9 +117,11 @@ web entry point passed.
 | `backend/erp_demo` | the demo ERP (NetSuite-shaped API subset, webhook inbox) |
 | `frontend/` | the review screen (React, TypeScript, Vite) behind unprivileged nginx |
 | `deploy/` | PostgreSQL role setup |
-| `evals/` | dataset generator and renderer, the dataset (`evals/dataset/`), its tests |
+| `evals/` | dataset generator and renderer, the dataset (`evals/dataset/`), the benchmark runner, scoring and OCR quality, their tests |
+| `e2e/` | browser end-to-end tests (Playwright) |
+| `loadtest/` | the k6 load test |
 | `scripts/` | secrets, demo users, lock files, checks, smoke test |
-| `docs/` | plan, progress log, deployment, evaluation (dataset statistics) |
+| `docs/` | plan, progress log, deployment, benchmark and raw results, tests, security review |
 
 ## License
 

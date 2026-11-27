@@ -1,0 +1,961 @@
+{
+ "all": {
+  "pages": 92,
+  "cer": 0.2175,
+  "cer_median_page": 0.1509,
+  "word_recall": 0.9053,
+  "word_precision": 0.8718
+ },
+ "by_channel": {
+  "fax_tiff": {
+   "pages": 13,
+   "cer": 0.2888,
+   "cer_median_page": 0.3166,
+   "word_recall": 0.9167,
+   "word_precision": 0.7166
+  },
+  "image_png": {
+   "pages": 10,
+   "cer": 0.217,
+   "cer_median_page": 0.1354,
+   "word_recall": 0.9316,
+   "word_precision": 0.9197
+  },
+  "photo_jpeg": {
+   "pages": 25,
+   "cer": 0.2568,
+   "cer_median_page": 0.1143,
+   "word_recall": 0.7959,
+   "word_precision": 0.8125
+  },
+  "scanned_pdf": {
+   "pages": 44,
+   "cer": 0.1833,
+   "cer_median_page": 0.1336,
+   "word_recall": 0.9294,
+   "word_precision": 0.9442
+  }
+ },
+ "page_scores": [
+  {
+   "id": "doc-002",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 32,
+   "reference_chars": 311,
+   "reference_words": 55,
+   "ocr_words": 53,
+   "common_words": 47
+  },
+  {
+   "id": "doc-003",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 26,
+   "reference_chars": 254,
+   "reference_words": 38,
+   "ocr_words": 35,
+   "common_words": 32
+  },
+  {
+   "id": "doc-004",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 405,
+   "reference_chars": 1235,
+   "reference_words": 134,
+   "ocr_words": 133,
+   "common_words": 120
+  },
+  {
+   "id": "doc-005",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 8,
+   "reference_chars": 293,
+   "reference_words": 57,
+   "ocr_words": 57,
+   "common_words": 53
+  },
+  {
+   "id": "doc-007",
+   "page": 1,
+   "channel": "image_png",
+   "distance": 1,
+   "reference_chars": 444,
+   "reference_words": 65,
+   "ocr_words": 65,
+   "common_words": 64
+  },
+  {
+   "id": "doc-008",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 149,
+   "reference_chars": 1036,
+   "reference_words": 164,
+   "ocr_words": 164,
+   "common_words": 153
+  },
+  {
+   "id": "doc-010",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 23,
+   "reference_chars": 267,
+   "reference_words": 45,
+   "ocr_words": 42,
+   "common_words": 41
+  },
+  {
+   "id": "doc-011",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 85,
+   "reference_chars": 927,
+   "reference_words": 149,
+   "ocr_words": 139,
+   "common_words": 131
+  },
+  {
+   "id": "doc-012",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 1,
+   "reference_chars": 292,
+   "reference_words": 54,
+   "ocr_words": 53,
+   "common_words": 52
+  },
+  {
+   "id": "doc-013",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 164,
+   "reference_chars": 877,
+   "reference_words": 152,
+   "ocr_words": 146,
+   "common_words": 146
+  },
+  {
+   "id": "doc-014",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 19,
+   "reference_chars": 276,
+   "reference_words": 41,
+   "ocr_words": 42,
+   "common_words": 38
+  },
+  {
+   "id": "doc-016",
+   "page": 1,
+   "channel": "fax_tiff",
+   "distance": 146,
+   "reference_chars": 854,
+   "reference_words": 139,
+   "ocr_words": 150,
+   "common_words": 122
+  },
+  {
+   "id": "doc-018",
+   "page": 1,
+   "channel": "fax_tiff",
+   "distance": 180,
+   "reference_chars": 550,
+   "reference_words": 84,
+   "ocr_words": 98,
+   "common_words": 78
+  },
+  {
+   "id": "doc-020",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 110,
+   "reference_chars": 855,
+   "reference_words": 140,
+   "ocr_words": 135,
+   "common_words": 119
+  },
+  {
+   "id": "doc-021",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 22,
+   "reference_chars": 267,
+   "reference_words": 43,
+   "ocr_words": 45,
+   "common_words": 38
+  },
+  {
+   "id": "doc-022",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 103,
+   "reference_chars": 901,
+   "reference_words": 146,
+   "ocr_words": 151,
+   "common_words": 126
+  },
+  {
+   "id": "doc-023",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 98,
+   "reference_chars": 217,
+   "reference_words": 35,
+   "ocr_words": 22,
+   "common_words": 19
+  },
+  {
+   "id": "doc-025",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 84,
+   "reference_chars": 942,
+   "reference_words": 149,
+   "ocr_words": 143,
+   "common_words": 130
+  },
+  {
+   "id": "doc-027",
+   "page": 1,
+   "channel": "image_png",
+   "distance": 17,
+   "reference_chars": 273,
+   "reference_words": 46,
+   "ocr_words": 47,
+   "common_words": 45
+  },
+  {
+   "id": "doc-032",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 19,
+   "reference_chars": 227,
+   "reference_words": 35,
+   "ocr_words": 34,
+   "common_words": 30
+  },
+  {
+   "id": "doc-033",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 122,
+   "reference_chars": 864,
+   "reference_words": 139,
+   "ocr_words": 139,
+   "common_words": 119
+  },
+  {
+   "id": "doc-034",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 139,
+   "reference_chars": 311,
+   "reference_words": 49,
+   "ocr_words": 25,
+   "common_words": 17
+  },
+  {
+   "id": "doc-035",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 79,
+   "reference_chars": 258,
+   "reference_words": 38,
+   "ocr_words": 32,
+   "common_words": 19
+  },
+  {
+   "id": "doc-036",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 400,
+   "reference_chars": 856,
+   "reference_words": 140,
+   "ocr_words": 156,
+   "common_words": 114
+  },
+  {
+   "id": "doc-042",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 18,
+   "reference_chars": 315,
+   "reference_words": 48,
+   "ocr_words": 47,
+   "common_words": 40
+  },
+  {
+   "id": "doc-046",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 27,
+   "reference_chars": 267,
+   "reference_words": 39,
+   "ocr_words": 40,
+   "common_words": 34
+  },
+  {
+   "id": "doc-049",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 126,
+   "reference_chars": 761,
+   "reference_words": 142,
+   "ocr_words": 138,
+   "common_words": 132
+  },
+  {
+   "id": "doc-054",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 474,
+   "reference_chars": 1127,
+   "reference_words": 190,
+   "ocr_words": 178,
+   "common_words": 165
+  },
+  {
+   "id": "doc-055",
+   "page": 1,
+   "channel": "image_png",
+   "distance": 1,
+   "reference_chars": 214,
+   "reference_words": 36,
+   "ocr_words": 35,
+   "common_words": 34
+  },
+  {
+   "id": "doc-059",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 19,
+   "reference_chars": 248,
+   "reference_words": 35,
+   "ocr_words": 34,
+   "common_words": 28
+  },
+  {
+   "id": "doc-062",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 168,
+   "reference_chars": 686,
+   "reference_words": 109,
+   "ocr_words": 109,
+   "common_words": 109
+  },
+  {
+   "id": "doc-065",
+   "page": 1,
+   "channel": "image_png",
+   "distance": 0,
+   "reference_chars": 238,
+   "reference_words": 43,
+   "ocr_words": 43,
+   "common_words": 43
+  },
+  {
+   "id": "doc-067",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 149,
+   "reference_chars": 310,
+   "reference_words": 44,
+   "ocr_words": 38,
+   "common_words": 22
+  },
+  {
+   "id": "doc-068",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 429,
+   "reference_chars": 562,
+   "reference_words": 82,
+   "ocr_words": 79,
+   "common_words": 75
+  },
+  {
+   "id": "doc-070",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 18,
+   "reference_chars": 255,
+   "reference_words": 45,
+   "ocr_words": 49,
+   "common_words": 44
+  },
+  {
+   "id": "doc-071",
+   "page": 1,
+   "channel": "image_png",
+   "distance": 135,
+   "reference_chars": 709,
+   "reference_words": 120,
+   "ocr_words": 120,
+   "common_words": 118
+  },
+  {
+   "id": "doc-073",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 131,
+   "reference_chars": 300,
+   "reference_words": 57,
+   "ocr_words": 39,
+   "common_words": 25
+  },
+  {
+   "id": "doc-076",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 37,
+   "reference_chars": 238,
+   "reference_words": 36,
+   "ocr_words": 35,
+   "common_words": 27
+  },
+  {
+   "id": "doc-080",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 110,
+   "reference_chars": 927,
+   "reference_words": 148,
+   "ocr_words": 149,
+   "common_words": 128
+  },
+  {
+   "id": "doc-082",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 4,
+   "reference_chars": 238,
+   "reference_words": 37,
+   "ocr_words": 36,
+   "common_words": 33
+  },
+  {
+   "id": "doc-084",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 14,
+   "reference_chars": 319,
+   "reference_words": 58,
+   "ocr_words": 60,
+   "common_words": 57
+  },
+  {
+   "id": "doc-085",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 87,
+   "reference_chars": 430,
+   "reference_words": 63,
+   "ocr_words": 55,
+   "common_words": 52
+  },
+  {
+   "id": "doc-086",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 1,
+   "reference_chars": 315,
+   "reference_words": 59,
+   "ocr_words": 59,
+   "common_words": 58
+  },
+  {
+   "id": "doc-088",
+   "page": 1,
+   "channel": "image_png",
+   "distance": 21,
+   "reference_chars": 230,
+   "reference_words": 33,
+   "ocr_words": 32,
+   "common_words": 27
+  },
+  {
+   "id": "doc-089",
+   "page": 1,
+   "channel": "fax_tiff",
+   "distance": 257,
+   "reference_chars": 669,
+   "reference_words": 103,
+   "ocr_words": 117,
+   "common_words": 100
+  },
+  {
+   "id": "doc-090",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 10,
+   "reference_chars": 303,
+   "reference_words": 48,
+   "ocr_words": 47,
+   "common_words": 40
+  },
+  {
+   "id": "doc-091",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 55,
+   "reference_chars": 984,
+   "reference_words": 171,
+   "ocr_words": 175,
+   "common_words": 170
+  },
+  {
+   "id": "doc-092",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 4,
+   "reference_chars": 257,
+   "reference_words": 39,
+   "ocr_words": 39,
+   "common_words": 36
+  },
+  {
+   "id": "doc-093",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 207,
+   "reference_chars": 1495,
+   "reference_words": 256,
+   "ocr_words": 257,
+   "common_words": 249
+  },
+  {
+   "id": "doc-093",
+   "page": 2,
+   "channel": "scanned_pdf",
+   "distance": 0,
+   "reference_chars": 735,
+   "reference_words": 114,
+   "ocr_words": 114,
+   "common_words": 114
+  },
+  {
+   "id": "doc-094",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 113,
+   "reference_chars": 949,
+   "reference_words": 149,
+   "ocr_words": 150,
+   "common_words": 130
+  },
+  {
+   "id": "doc-098",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 44,
+   "reference_chars": 271,
+   "reference_words": 47,
+   "ocr_words": 45,
+   "common_words": 39
+  },
+  {
+   "id": "doc-103",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 99,
+   "reference_chars": 920,
+   "reference_words": 146,
+   "ocr_words": 142,
+   "common_words": 130
+  },
+  {
+   "id": "doc-107",
+   "page": 1,
+   "channel": "fax_tiff",
+   "distance": 449,
+   "reference_chars": 704,
+   "reference_words": 102,
+   "ocr_words": 97,
+   "common_words": 85
+  },
+  {
+   "id": "doc-108",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 137,
+   "reference_chars": 613,
+   "reference_words": 104,
+   "ocr_words": 106,
+   "common_words": 103
+  },
+  {
+   "id": "doc-110",
+   "page": 1,
+   "channel": "fax_tiff",
+   "distance": 139,
+   "reference_chars": 439,
+   "reference_words": 61,
+   "ocr_words": 118,
+   "common_words": 52
+  },
+  {
+   "id": "doc-111",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 153,
+   "reference_chars": 683,
+   "reference_words": 101,
+   "ocr_words": 98,
+   "common_words": 92
+  },
+  {
+   "id": "doc-118",
+   "page": 1,
+   "channel": "image_png",
+   "distance": 130,
+   "reference_chars": 583,
+   "reference_words": 99,
+   "ocr_words": 118,
+   "common_words": 95
+  },
+  {
+   "id": "doc-119",
+   "page": 1,
+   "channel": "fax_tiff",
+   "distance": 471,
+   "reference_chars": 1244,
+   "reference_words": 188,
+   "ocr_words": 351,
+   "common_words": 168
+  },
+  {
+   "id": "doc-126",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 414,
+   "reference_chars": 606,
+   "reference_words": 89,
+   "ocr_words": 87,
+   "common_words": 84
+  },
+  {
+   "id": "doc-127",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 489,
+   "reference_chars": 1032,
+   "reference_words": 161,
+   "ocr_words": 153,
+   "common_words": 141
+  },
+  {
+   "id": "doc-129",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 495,
+   "reference_chars": 919,
+   "reference_words": 145,
+   "ocr_words": 144,
+   "common_words": 142
+  },
+  {
+   "id": "doc-133",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 52,
+   "reference_chars": 772,
+   "reference_words": 120,
+   "ocr_words": 117,
+   "common_words": 114
+  },
+  {
+   "id": "doc-135",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 269,
+   "reference_chars": 803,
+   "reference_words": 133,
+   "ocr_words": 164,
+   "common_words": 96
+  },
+  {
+   "id": "doc-136",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 174,
+   "reference_chars": 838,
+   "reference_words": 140,
+   "ocr_words": 140,
+   "common_words": 140
+  },
+  {
+   "id": "doc-140",
+   "page": 1,
+   "channel": "fax_tiff",
+   "distance": 244,
+   "reference_chars": 628,
+   "reference_words": 88,
+   "ocr_words": 122,
+   "common_words": 82
+  },
+  {
+   "id": "doc-141",
+   "page": 1,
+   "channel": "image_png",
+   "distance": 136,
+   "reference_chars": 758,
+   "reference_words": 126,
+   "ocr_words": 124,
+   "common_words": 120
+  },
+  {
+   "id": "doc-145",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 8,
+   "reference_chars": 879,
+   "reference_words": 165,
+   "ocr_words": 165,
+   "common_words": 157
+  },
+  {
+   "id": "doc-150",
+   "page": 1,
+   "channel": "fax_tiff",
+   "distance": 416,
+   "reference_chars": 1547,
+   "reference_words": 227,
+   "ocr_words": 320,
+   "common_words": 221
+  },
+  {
+   "id": "doc-150",
+   "page": 2,
+   "channel": "fax_tiff",
+   "distance": 168,
+   "reference_chars": 997,
+   "reference_words": 146,
+   "ocr_words": 200,
+   "common_words": 113
+  },
+  {
+   "id": "doc-153",
+   "page": 1,
+   "channel": "fax_tiff",
+   "distance": 487,
+   "reference_chars": 758,
+   "reference_words": 114,
+   "ocr_words": 110,
+   "common_words": 102
+  },
+  {
+   "id": "doc-154",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 6,
+   "reference_chars": 511,
+   "reference_words": 83,
+   "ocr_words": 81,
+   "common_words": 78
+  },
+  {
+   "id": "doc-156",
+   "page": 1,
+   "channel": "fax_tiff",
+   "distance": 229,
+   "reference_chars": 819,
+   "reference_words": 129,
+   "ocr_words": 205,
+   "common_words": 124
+  },
+  {
+   "id": "doc-157",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 110,
+   "reference_chars": 752,
+   "reference_words": 128,
+   "ocr_words": 123,
+   "common_words": 120
+  },
+  {
+   "id": "doc-162",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 152,
+   "reference_chars": 918,
+   "reference_words": 143,
+   "ocr_words": 141,
+   "common_words": 136
+  },
+  {
+   "id": "doc-163",
+   "page": 1,
+   "channel": "image_png",
+   "distance": 453,
+   "reference_chars": 1103,
+   "reference_words": 183,
+   "ocr_words": 167,
+   "common_words": 149
+  },
+  {
+   "id": "doc-164",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 135,
+   "reference_chars": 1677,
+   "reference_words": 252,
+   "ocr_words": 248,
+   "common_words": 244
+  },
+  {
+   "id": "doc-164",
+   "page": 2,
+   "channel": "scanned_pdf",
+   "distance": 6,
+   "reference_chars": 761,
+   "reference_words": 116,
+   "ocr_words": 116,
+   "common_words": 113
+  },
+  {
+   "id": "doc-167",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 121,
+   "reference_chars": 677,
+   "reference_words": 114,
+   "ocr_words": 114,
+   "common_words": 104
+  },
+  {
+   "id": "doc-169",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 148,
+   "reference_chars": 619,
+   "reference_words": 89,
+   "ocr_words": 88,
+   "common_words": 81
+  },
+  {
+   "id": "doc-170",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 178,
+   "reference_chars": 622,
+   "reference_words": 97,
+   "ocr_words": 108,
+   "common_words": 97
+  },
+  {
+   "id": "doc-172",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 167,
+   "reference_chars": 1504,
+   "reference_words": 278,
+   "ocr_words": 264,
+   "common_words": 246
+  },
+  {
+   "id": "doc-173",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 44,
+   "reference_chars": 891,
+   "reference_words": 148,
+   "ocr_words": 148,
+   "common_words": 148
+  },
+  {
+   "id": "doc-174",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 574,
+   "reference_chars": 894,
+   "reference_words": 138,
+   "ocr_words": 143,
+   "common_words": 129
+  },
+  {
+   "id": "doc-175",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 16,
+   "reference_chars": 1334,
+   "reference_words": 248,
+   "ocr_words": 249,
+   "common_words": 232
+  },
+  {
+   "id": "doc-180",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 500,
+   "reference_chars": 1285,
+   "reference_words": 207,
+   "ocr_words": 200,
+   "common_words": 184
+  },
+  {
+   "id": "doc-182",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 6,
+   "reference_chars": 515,
+   "reference_words": 87,
+   "ocr_words": 85,
+   "common_words": 82
+  },
+  {
+   "id": "doc-183",
+   "page": 1,
+   "channel": "image_png",
+   "distance": 222,
+   "reference_chars": 592,
+   "reference_words": 97,
+   "ocr_words": 108,
+   "common_words": 95
+  },
+  {
+   "id": "doc-184",
+   "page": 1,
+   "channel": "photo_jpeg",
+   "distance": 280,
+   "reference_chars": 778,
+   "reference_words": 121,
+   "ocr_words": 105,
+   "common_words": 79
+  },
+  {
+   "id": "doc-191",
+   "page": 1,
+   "channel": "fax_tiff",
+   "distance": 163,
+   "reference_chars": 1793,
+   "reference_words": 320,
+   "ocr_words": 316,
+   "common_words": 304
+  },
+  {
+   "id": "doc-191",
+   "page": 2,
+   "channel": "fax_tiff",
+   "distance": 0,
+   "reference_chars": 594,
+   "reference_words": 100,
+   "ocr_words": 100,
+   "common_words": 100
+  },
+  {
+   "id": "doc-197",
+   "page": 1,
+   "channel": "scanned_pdf",
+   "distance": 140,
+   "reference_chars": 566,
+   "reference_words": 89,
+   "ocr_words": 89,
+   "common_words": 89
+  }
+ ]
+}

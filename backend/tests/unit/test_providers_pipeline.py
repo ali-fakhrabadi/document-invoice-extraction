@@ -255,6 +255,7 @@ def test_pipeline_extracts_normalises_and_grounds(monkeypatch: pytest.MonkeyPatc
     assert outcome.evidence["fields"]["total"]["grounded"] is True
     assert outcome.evidence["tables"]["line_items"][0]["amount"]["grounded"] is True
     assert outcome.raw[0]["answer"]["total"] == "294.00"
+    assert outcome.raw[0]["attempts"] == 2 and outcome.raw[0]["repaired"] is False
     assert "<<<DOCUMENT" in provider.requests[0].prompt
 
 
@@ -263,6 +264,12 @@ def test_pipeline_repairs_invalid_json_once() -> None:
     outcome = pipeline.extract(PAGES, provider, get_settings())
     assert outcome.data["invoice_number"] == "INV-2026-0042"
     assert "could not be used" in provider.requests[1].prompt
+    assert outcome.raw[0]["attempts"] == 2 and outcome.raw[0]["repaired"] is True
+
+
+def test_first_answers_are_recorded_as_first_try() -> None:
+    outcome = pipeline.extract(PAGES, FakeProvider([ANSWER]), get_settings())
+    assert outcome.raw[0]["attempts"] == 1 and outcome.raw[0]["repaired"] is False
 
 
 def test_permanent_errors_are_not_retried() -> None:

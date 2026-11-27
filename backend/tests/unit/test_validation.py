@@ -69,6 +69,12 @@ def test_a_clean_invoice_has_no_findings() -> None:
         ({"vendor_name": "Unknown Traders Ltd", "vendor_tax_id": "GB123456790"},
          ["invalid_vendor_tax_id", "unknown_vendor"]),
         ({"vendor_tax_id": "GB123456782"}, ["vendor_is_own_company"]),
+        # Test split, run 1: our own name as the vendor, with the real vendor's VAT ID.
+        ({"vendor_name": "Ledgerline Trading Ltd"}, ["vendor_is_own_company"]),
+        # Test split, run 1: a single tax line read without its base is checked on the subtotal.
+        ({"tax_lines": [{"rate": "20", "base": None, "amount": "54.00"}], "tax_total": "54.00",
+          "total": "299.00"}, ["tax_amount_mismatch"]),
+        ({"tax_lines": [{"rate": "20", "base": None, "amount": "49.00"}]}, []),
         ({"po_number": "PO-9"}, ["po_not_found"]),
     ],
 )  # fmt: skip

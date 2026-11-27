@@ -209,3 +209,39 @@ window or the vendor only in the footer; the prompt rule did not fix that, so ph
 - Found while testing: the evaluation runner did not treat `exported` as finished and waited
   for its timeout (fixed); the remote SSH session drops long quiet commands (runs now go to the
   background on the host).
+
+## 2026-11-27: phase 6, evaluation and hardening
+
+- Added before the test split was run (so the definitions were fixed first): the number of
+  requests and schema repairs per extraction, stage timings, rule detection per code, the state
+  after review, injection canaries, and OCR quality against the clean text
+  (`evals/ocr_quality.py`); see [evaluation-methodology.md](evaluation-methodology.md).
+- **Test split, run 1** (159 documents, llama3.1 8B on CPU, 5 h 28 min): 1835 / 2016 fields
+  correct (91.0 %), 158 / 159 classified, line-item F1 0.940, 105 documents to review, 8 of
+  the 54 automatic accepts wrong, 5 / 5 injection canaries kept out, upload to stored
+  extraction p50 98.8 s. Report and failure analysis: [benchmark.md](benchmark.md).
+- **Fixed after run 1** (regression tests cite the run): tax IDs that kept their printed label
+  (`EIN:`), our own company's name as the vendor, a single tax line read without its base.
+  Because these changes follow test results, the test split was run again in full (run 2).
+- **Test split, run 2** (same model answers as run 1, token counts equal on all 159 documents):
+  1849 / 2016 fields correct (91.7 %), every critical field correct on 101 / 153 documents
+  (93 in run 1), 54 / 54 documents that needed review sent to review, **1 false accept** of 48
+  automatic accepts (8 of 54 in run 1). The fix for tax lines without a base caught `doc-063`
+  but raised three new false alarms. Found: four originals were flagged as duplicates of run 1's
+  copies of their later duplicates, because `--fresh` replaced documents one at a time; the
+  runner now removes every earlier copy before the first upload (with a test). The first 14
+  documents waited 2.5 to 6 times longer for the shared model server; from the 15th on, timings
+  match run 1 (p50 98.7 s against 98.8 s).
+- Browser end-to-end tests (Playwright, `e2e/`, `scripts/e2e.sh`): five user journeys on a
+  throwaway stack with the fixture extractor; also in CI. 5 passed.
+- Load test (k6, `loadtest/api.js`, [testing.md](testing.md)): 20 reviewers browsing while 45
+  invoices a minute arrive, for 3 minutes. Run 1: no failed request, but list p95 1501 ms and
+  read p95 605 ms against a 500 ms threshold. The review queue loaded each document's whole
+  extraction in a query of its own; fixed (one query, only the shown columns, with a test).
+  Run 2: list p95 607 ms, read 482 ms; the API container was at its one-CPU limit. Run 3 with
+  two CPUs for the API (`API_CPUS=2`, now a setting): list p95 303 ms, read 212 ms, upload
+  288 ms, 42 requests/s, every threshold met.
+- Security review and threat model: [security.md](security.md). Found: ERP external IDs could
+  merge two invoice numbers that differ only in punctuation (`INV/1` and `INV-1`), so one bill
+  could overwrite another (fixed, hashed suffix); the demo ERP seed script was not executable
+  in git, which would have failed CI's stack job (fixed).

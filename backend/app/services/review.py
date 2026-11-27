@@ -8,6 +8,7 @@ person decided), so corrections can be measured and fed back. Rejecting needs a 
 from __future__ import annotations
 
 import uuid
+from dataclasses import dataclass
 from typing import Any
 
 from sqlalchemy import func, select
@@ -29,7 +30,16 @@ REVIEWABLE = {
 }
 
 
-def queue(db: Session, limit: int, offset: int) -> tuple[list[tuple[Document, Extraction]], int]:
+@dataclass(frozen=True)
+class QueueEntry:
+    """What the queue shows of a document's current extraction."""
+
+    version: int
+    reasons: list[str]
+    findings: list[dict[str, Any]]
+
+
+def queue(db: Session, limit: int, offset: int) -> tuple[list[tuple[Document, QueueEntry]], int]:
     total = db.scalar(
         select(func.count())
         .select_from(Document)
@@ -44,7 +54,18 @@ def queue(db: Session, limit: int, offset: int) -> tuple[list[tuple[Document, Ex
             .offset(offset)
         )
     )
-    return [(d, store.current(db, d.id)) for d in docs], int(total or 0)
+    # One query for the page, and only the columns shown (not the stored model answers).
+    newest = (
+        select(Extraction.document_id, Extraction.version, Extraction.reasons, Extraction.findings)
+        .where(Extraction.document_id.in_([d.id for d in docs]))
+        .order_by(Extraction.document_id, Extraction.version.desc())
+        .distinct(Extraction.document_id)
+    )
+    runs = {
+        row.document_id: QueueEntry(row.version, row.reasons or [], row.findings or [])
+        for row in (db.execute(newest).all() if docs else [])
+    }
+    return [(d, runs[d.id]) for d in docs if d.id in runs], int(total or 0)
 
 
 def _changes(old: Any, new: Any, prefix: str) -> list[tuple[str, Any, Any]]:

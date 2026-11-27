@@ -13,6 +13,7 @@ a live account.
 
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass
 from typing import Any
@@ -135,10 +136,23 @@ class NetSuiteClient:
         return PushResult(record_type, external_id, remote_id)
 
 
+_PLAIN_ID = re.compile(r"[A-Za-z0-9-]{1,80}")
+
+
 def external_id(vendor_id: str, number: str, credit: bool) -> str:
-    """Stable per vendor and document number: pushing again updates the same record."""
-    safe = re.sub(r"[^A-Za-z0-9_-]", "-", f"{vendor_id}-{number}")[:80]
-    return f"{'crd' if credit else 'inv'}-{safe}"
+    """Stable per vendor and document number, and never shared by two different numbers:
+    pushing again updates the same record, and another document cannot overwrite it.
+
+    A number of letters, digits and dashes is used as it is. Any other number (a slash, a
+    space, too long) is cleaned up for the URL and gets a short hash of the exact value after
+    an underscore, which a plain number cannot contain: ``INV/1`` and ``INV-1`` are two bills.
+    """
+    prefix = "crd" if credit else "inv"
+    raw = f"{vendor_id}-{number}"
+    if _PLAIN_ID.fullmatch(raw):
+        return f"{prefix}-{raw}"
+    digest = hashlib.sha256(f"{vendor_id}\n{number}".encode()).hexdigest()[:12]
+    return f"{prefix}-{re.sub(r'[^A-Za-z0-9-]', '-', raw)[:64]}_{digest}"
 
 
 def bill_body(

@@ -1,0 +1,51 @@
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{kind:list}
+    ✗ 'p(95)<500' p(95)=1.5s
+
+    http_req_duration{kind:read}
+    ✗ 'p(95)<500' p(95)=604.68ms
+
+    http_req_duration{kind:upload}
+    ✓ 'p(95)<1500' p(95)=1.23s
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 7654    20.574875/s
+    checks_succeeded...: 100.00% 7654 out of 7654
+    checks_failed......: 0.00%   0 out of 7654
+
+    ✓ upload accepted
+    ✓ list 200
+    ✓ queue 200
+    ✓ read 200
+
+    HTTP
+    http_req_duration..............: min=8.04ms  med=220.56ms avg=338.13ms p(90)=882.58ms p(95)=1.18s    p(99)=1.58s max=2.17s count=8855
+      { expected_response:true }...: min=8.04ms  med=220.56ms avg=338.13ms p(90)=882.58ms p(95)=1.18s    p(99)=1.58s max=2.17s count=8855
+      { kind:list }................: min=11.78ms med=591.7ms  avg=653.11ms p(90)=1.36s    p(95)=1.5s     p(99)=1.79s max=2.17s count=2496
+      { kind:read }................: min=9.06ms  med=218.05ms avg=256.17ms p(90)=485.78ms p(95)=604.68ms p(99)=1.02s max=1.59s count=4992
+      { kind:upload }..............: min=18.52ms med=329.23ms avg=409.28ms p(90)=976.84ms p(95)=1.23s    p(99)=1.43s max=1.97s count=166 
+    http_req_failed................: 0.00%  0 out of 8855
+    http_reqs......................: 8855   23.803308/s
+
+    EXECUTION
+    iteration_duration.............: min=28.02ms med=3.08s    avg=2.65s    p(90)=3.59s    p(95)=3.8s     p(99)=4.07s max=4.18s count=1384
+    iterations.....................: 1384   3.720359/s
+    vus............................: 2      min=0         max=22
+    vus_max........................: 24     min=24        max=24
+
+    NETWORK
+    data_received..................: 42 MB  114 kB/s
+    data_sent......................: 4.4 MB 12 kB/s
+
+
+
+time="2026-11-27T02:13:52Z" level=error msg="thresholds on metrics 'http_req_duration{kind:list}, http_req_duration{kind:read}' have been crossed"

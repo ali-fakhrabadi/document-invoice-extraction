@@ -8,7 +8,8 @@
 Documents are uploaded one at a time, in dataset order, through the public API (like a
 browser); each is followed until it is extracted or failed, then the next one is uploaded, so
 the timings are per document and not queue waits. Results are appended to ``results.jsonl``
-as they arrive; a rerun with the same ``--out`` skips documents already done. The summary is
+as they arrive; a rerun with the same ``--out`` skips documents already done. The text the
+service read (text layer or OCR) goes to ``texts.jsonl`` for ``ocr_quality.py``. The summary is
 written to ``summary.json``.
 """
 
@@ -30,9 +31,12 @@ sys.path.insert(0, str(HERE))
 
 from metrics import (  # noqa: E402
     score_document,
+    score_robustness,
     score_routing,
     summarise,
+    summarise_robustness,
     summarise_routing,
+    summarise_runs,
 )
 
 # Statuses after which nothing more happens without a person (an accepted document may
@@ -92,6 +96,23 @@ class Api:
         )
 
 
+def remove_earlier_copies(api: Api, hashes: set[str]) -> int:
+    """Deletes every stored document with one of these file hashes (admin), before the run
+    starts: a copy left by an earlier run would otherwise be "received before" this run's
+    upload of the original and raise a false duplicate_invoice finding."""
+    found: list[str] = []
+    offset = 0
+    while True:
+        page = api.call("GET", f"/api/v1/documents?limit=100&offset={offset}")
+        found += [d["id"] for d in page["items"] if d["sha256"] in hashes]
+        offset += len(page["items"])
+        if not page["items"] or offset >= page["total"]:
+            break
+    for document_id in found:
+        api.call("DELETE", f"/api/v1/documents/{document_id}")
+    return len(found)
+
+
 def run_one(
     api: Api, label: dict[str, Any], dataset: Path, timeout: float, fresh: bool = False
 ) -> dict[str, Any]:
@@ -111,8 +132,19 @@ def run_one(
         time.sleep(2)
     wall_s = round(time.monotonic() - started, 1)
     extraction = None
+    texts = []
     if detail.get("status") in DONE and detail.get("status") != "failed":
         extraction = api.call("GET", f"/api/v1/documents/{doc_id}/extraction")
+        texts = [
+            {
+                "page_no": page["page_no"],
+                "source": page["source"],
+                "mean_conf": page["mean_conf"],
+                "skew_deg": page["skew_deg"],
+                "text": "\n".join(line["text"] for line in page["lines"]),
+            }
+            for page in api.call("GET", f"/api/v1/documents/{doc_id}/text")
+        ]
     jobs = {j["kind"]: j["duration_ms"] for j in detail.get("jobs", []) if j["status"] == "done"}
     return {
         "id": label["id"],
@@ -121,9 +153,11 @@ def run_one(
         "status": detail.get("status"),
         "error_code": detail.get("error_code"),
         "doc_type": detail.get("doc_type"),
+        "page_count": detail.get("page_count"),
         "wall_s": wall_s,
         "job_ms": jobs,
         "extraction": extraction,
+        "texts": texts,
     }
 
 
@@ -181,13 +215,21 @@ def main() -> int:
             "PUT", "/api/v1/master-data", json.dumps(bundle).encode(), "application/json"
         )
         print("master data loaded:", counts, flush=True)
+    if args.fresh:
+        manifest = json.loads((dataset / "manifest.json").read_text("utf-8"))["files"]
+        pending = {manifest[d["id"]]["sha256"] for d in labels if d["id"] not in done}
+        removed = remove_earlier_copies(api, pending)
+        print(f"earlier copies removed: {removed}", flush=True)
     for index, label in enumerate(labels, start=1):
         if label["id"] in done:
             continue
         row = run_one(api, label, dataset, args.timeout, args.fresh)
+        texts = row.pop("texts")
         done[label["id"]] = row
         with results_path.open("a", encoding="utf-8", newline="\n") as fh:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+        with (out / "texts.jsonl").open("a", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps({"id": label["id"], "pages": texts}, ensure_ascii=False) + "\n")
         scored = score_document(label, row)
         fields = list(scored["fields"].values())
         print(
@@ -218,6 +260,10 @@ def main() -> int:
         "model_ms_p50": pct(model_ms, 0.5),
         "model_ms_p95": pct(model_ms, 0.95),
     }
+    summary["runs"] = summarise_runs([(label, done.get(label["id"])) for label in labels])
+    summary["robustness"] = summarise_robustness(
+        [score_robustness(label, done.get(label["id"])) for label in labels]
+    )
     (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     (out / "scored.jsonl").write_text(
         "".join(json.dumps(s) + "\n" for s in scored_all), encoding="utf-8"
@@ -233,6 +279,7 @@ def main() -> int:
                     "line_items",
                     "timing",
                     "routing",
+                    "robustness",
                 )
                 if k in summary
             },

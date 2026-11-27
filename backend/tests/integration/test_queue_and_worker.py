@@ -67,6 +67,7 @@ def test_worker_runs_the_whole_pipeline_on_a_pdf(
     run = api.get(f"/api/v1/documents/{doc_id}/extraction", headers=reviewer).json()
     assert run["provider"] == "fixture"  # the test environment has no model
     assert run["version"] == 1
+    assert (run["calls"], run["attempts"], run["repaired"]) == (1, 1, False)
     assert run["data"]["invoice_number"] == "INV-2026-0042"
     assert run["data"]["total"] == "294.00"
     assert run["evidence"]["fields"]["total"]["grounded"] is True

@@ -1,0 +1,5 @@
+# Browser tests follow the backend's lint rules and its test exceptions.
+extend = "../backend/pyproject.toml"
+
+[lint.per-file-ignores]
+"**" = ["S105", "S106", "PT018"]

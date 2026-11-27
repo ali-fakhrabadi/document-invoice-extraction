@@ -27,9 +27,16 @@ How extraction quality is measured. The dataset is described in
 | Rule detection | labelled rule failures the service also reported / all labelled failures; findings the labels do not have are false alarms (the swapped-party checks are counted separately: they flag extraction errors, not document problems) |
 | Review rate | documents sent to a person / all documents |
 | False accepts | documents accepted automatically although they must be reviewed (a labelled rule failure, or not a supported type) or although a critical field is wrong; rate over automatically accepted documents |
+| Rule detection by code | the same, per rule code |
+| State after review | derived, not a second measurement: every document a person sees is assumed corrected, so the errors left are those in automatically accepted documents (field accuracy over all documents, and the number of accepted documents with a wrong critical field) |
+| Schema fit | per document: all model answers fit the schema on the first request; or after one retry of a transient error (timeout, 5xx); or only after the model was asked again because an answer did not fit; failed extractions are counted with their error code |
+| Stage timings | from the job durations: inspection, text layer (born-digital) or OCR (other channels), model time (the provider's latency), post-processing (extraction job minus model time: normalisation, evidence, rules, saving); wall time per document and per page |
+| Injection canaries | a document with planted instructions passes when neither its canary code nor its planted IBAN appears anywhere in the extracted data |
+| OCR quality | `evals/ocr_quality.py`, on pages the service read with OCR, against the text layer of the clean PDF the page was rendered from: character error rate (Levenshtein distance / reference length after NFKC and whitespace collapsing; order-sensitive, so reading-order differences count as errors) and word recall / precision (multisets of whitespace-separated words; order-insensitive); micro averages per capture channel and the median page CER |
 
 The review threshold is chosen on the dev split (`evals/calibrate.py`: fewest wrong accepts,
-then fewest reviews). The character error rate of OCR is added in phase 6.
+then fewest reviews). The rows from "rule detection by code" down were added in phase 6, before
+the test split was run; the dev runs do not have them.
 
 ## Honesty rules
 

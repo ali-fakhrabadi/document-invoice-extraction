@@ -211,6 +211,24 @@ def test_vat_ids_fit_their_country_format(raw: str, expected: str) -> None:
     assert n.tax_id(raw) == expected
 
 
+# Test split, run 1: the model sometimes copies the printed label with the number.
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("EIN: 10-5358264", "10-5358264"),
+        ("EIN 54-2862187", "54-2862187"),
+        ("Tax ID: 73-2257758", "73-2257758"),
+        ("VAT No.: GB984 0875 76", "GB984087576"),
+        ("VAT No. GB 984 0875 76", "GB984087576"),
+        ("USt-IdNr. DE 389 665 530", "DE389665530"),
+        ("VAT Reg No IE 3416538R", "IE3416538R"),
+        ("NO123456789MVA", "NO123456789MVA"),  # a number that starts like a label word
+    ],
+)
+def test_labels_in_front_of_tax_ids_are_dropped(raw: str, expected: str) -> None:
+    assert n.tax_id(raw) == expected
+
+
 def test_ibans_fit_their_country_format() -> None:
     assert n.iban("IEO4 ZGJW 7191 2040 7523 84") == "IE04ZGJW71912040752384"
     assert n.iban("GB82 WEST 1234 5698 7654 32") == "GB82WEST12345698765432"

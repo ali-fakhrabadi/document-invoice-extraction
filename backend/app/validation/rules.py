@@ -2,9 +2,9 @@
 
 The rule codes and their definitions are the contract in ``evals/datasetgen/rules.py``; this
 is the service's own implementation. On top of the contract the service checks two things the
-dataset does not seed: ``vendor_is_own_company`` (the vendor's VAT ID is one of the buyer's
-own) and ``buyer_is_own_company`` (a purchase order "from" one of the buyer's own companies):
-signs that the parties were swapped.
+dataset does not seed: ``vendor_is_own_company`` (the vendor's VAT ID or name is one of the
+buyer's own) and ``buyer_is_own_company`` (a purchase order "from" one of the buyer's own
+companies): signs that the parties were swapped.
 
 Rules never change the data. Each finding names the fields it concerns, so the review screen
 can point at them.
@@ -152,6 +152,8 @@ def amount_rules(data: dict[str, Any], kind: str, land: str | None) -> list[Find
             )
     for i, tax in enumerate(taxes):
         rate, base, amount = _d(tax.get("rate")), _d(tax.get("base")), _d(tax.get("amount"))
+        if base is None and len(taxes) == 1 and not gross:
+            base = subtotal  # one rate and no base read: it is the rate of the whole net amount
         if (
             rate is not None
             and base is not None
@@ -305,11 +307,13 @@ def invoice_rules(
         found.append(
             Finding("invalid_vendor_tax_id", f"{tax_id} fails its checksum", ("vendor_tax_id",))
         )
-    if tax_id and tax_id in master.own_tax_ids:
+    if (tax_id and tax_id in master.own_tax_ids) or fold(
+        data.get("vendor_name") or ""
+    ) in master.own_names:
         found.append(
             Finding(
                 "vendor_is_own_company",
-                "The vendor VAT ID is one of our own: vendor and customer swapped?",
+                "The vendor is one of our own companies: vendor and customer swapped?",
                 ("vendor_tax_id", "vendor_name"),
             )
         )

@@ -138,7 +138,8 @@ services:
       migrate: {condition: service_completed_successfully}
     deploy:
       resources:
-        limits: {cpus: "1.0", memory: 512M}
+        # CPU-bound under load (k6, docs/testing.md): raise with API_CPUS for more reviewers.
+        limits: {cpus: "${API_CPUS:-1.0}", memory: 512M}
 
   # Claims jobs from the PostgreSQL queue. Document parsers run in sandboxed child processes
   # (memory and CPU-time limits, wall-clock timeout). Reaches the model host over `edge`.

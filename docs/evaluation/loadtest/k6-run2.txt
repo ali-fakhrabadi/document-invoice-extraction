@@ -1,0 +1,51 @@
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{kind:list}
+    ✗ 'p(95)<500' p(95)=607.36ms
+
+    http_req_duration{kind:read}
+    ✓ 'p(95)<500' p(95)=481.53ms
+
+    http_req_duration{kind:upload}
+    ✓ 'p(95)<1500' p(95)=623.05ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 9993    26.628732/s
+    checks_succeeded...: 100.00% 9993 out of 9993
+    checks_failed......: 0.00%   0 out of 9993
+
+    ✓ upload accepted
+    ✓ list 200
+    ✓ queue 200
+    ✓ read 200
+
+    HTTP
+    http_req_duration..............: min=8.44ms  med=210.49ms avg=221.87ms p(90)=477.6ms  p(95)=535.5ms  p(99)=683.38ms max=1.3s     count=11224
+      { expected_response:true }...: min=8.44ms  med=210.49ms avg=221.87ms p(90)=477.6ms  p(95)=535.5ms  p(99)=683.38ms max=1.3s     count=11224
+      { kind:list }................: min=11.49ms med=307.59ms avg=298.7ms  p(90)=564.52ms p(95)=607.36ms p(99)=775.27ms max=1.3s     count=3276 
+      { kind:read }................: min=9.05ms  med=218.6ms  avg=221.8ms  p(90)=403.06ms p(95)=481.53ms p(99)=598.63ms max=995.32ms count=6552 
+      { kind:upload }..............: min=20.49ms med=168.88ms avg=246.59ms p(90)=567.24ms p(95)=623.05ms p(99)=847.7ms  max=1.2s     count=165  
+    http_req_failed................: 0.00%  0 out of 11224
+    http_reqs......................: 11224  29.909025/s
+
+    EXECUTION
+    iteration_duration.............: min=29.24ms med=2.39s    avg=2.07s    p(90)=2.72s    p(95)=2.87s    p(99)=3.33s    max=3.62s    count=1773 
+    iterations.....................: 1773   4.724581/s
+    vus............................: 13     min=0          max=21
+    vus_max........................: 24     min=24         max=24
+
+    NETWORK
+    data_received..................: 55 MB  146 kB/s
+    data_sent......................: 5.5 MB 15 kB/s
+
+
+
+time="2026-11-27T02:29:44Z" level=error msg="thresholds on metrics 'http_req_duration{kind:list}' have been crossed"

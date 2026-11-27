@@ -215,11 +215,20 @@ def _coerce(body: str, pattern: str) -> str | None:
     return "".join(out)
 
 
+# A label copied with the value: "EIN: 12-3456789", "VAT No. GB 123 4567 89", "USt-IdNr. DE…".
+_TAX_ID_LABEL = re.compile(
+    r"^(?:(?:VAT|TAX|EIN|TIN|UST|MWST|IDNR|ID|NO|NR|NUMBER|REG)\b[\s.#\-/]*)+(?=[A-Z0-9])"
+)
+
+
 def tax_id(value: object) -> str | None:
-    """EU VAT IDs compacted and fitted to their country format; US EINs keep ``12-3456789``."""
+    """EU VAT IDs compacted and fitted to their country format; US EINs keep ``12-3456789``.
+
+    A label in front of the number (``EIN: 12-3456789``) is dropped first."""
     if value is None:
         return None
     raw = unicodedata.normalize("NFKC", str(value)).strip().upper()
+    raw = _TAX_ID_LABEL.sub("", raw.rsplit(":", 1)[-1].strip())
     if re.fullmatch(r"\d{2}\s?-\s?\d{7}", raw):
         return re.sub(r"\s", "", raw)
     cleaned = compact(raw)

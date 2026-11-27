@@ -171,6 +171,10 @@ class ExtractionOut(BaseModel):
     provider: str
     model: str
     calls: int
+    # Requests sent to the model (retries included) and whether any answer had to be asked for
+    # again because it did not fit the schema.
+    attempts: int
+    repaired: bool
     input_tokens: int
     output_tokens: int
     latency_ms: int
@@ -193,6 +197,10 @@ class ExtractionOut(BaseModel):
             provider=run.provider,
             model=run.model,
             calls=run.calls,
+            attempts=sum(
+                int(part.get("attempts", 1)) for part in run.raw or [] if "answer" in part
+            ),
+            repaired=any(part.get("repaired") for part in run.raw or []),
             input_tokens=run.input_tokens,
             output_tokens=run.output_tokens,
             latency_ms=run.latency_ms,

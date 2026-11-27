@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import re
 import time
 import uuid
 from collections.abc import Iterator
@@ -135,7 +136,8 @@ def test_bill_body_and_external_id() -> None:
             "currency": "GBP", "total": "294.00", "po_number": "PO-1",
             "line_items": [{"description": "Paper", "quantity": "10", "unit_price": "24.50",
                             "amount": "245.00", "tax_rate": "20"}]}  # fmt: skip
-    assert netsuite.external_id("V1", "INV/2026 1", credit=False) == "inv-V1-INV-2026-1"
+    assert netsuite.external_id("V1", "INV-2026-1", credit=False) == "inv-V1-INV-2026-1"
+    assert netsuite.external_id("V1", "INV-2026-1", credit=True) == "crd-V1-INV-2026-1"
     body = netsuite.bill_body(data, "V1", "DOC-1001", credit=False)
     assert body["entity"] == {"id": "V1"} and body["tranId"] == "INV/2026 1"
     assert body["dueDate"] == "2026-12-02" and body["item"]["items"][0]["rate"] == "24.50"
@@ -207,3 +209,21 @@ def test_demo_erp_faults_and_webhook_inbox(erp: TestClient) -> None:
     assert (ok.status_code, forged.status_code) == (200, 401)
     inbox = erp.get("/admin/inbox", headers=admin).json()
     assert [m["valid"] for m in inbox] == [True, False]
+
+
+def test_external_ids_never_merge_two_document_numbers() -> None:
+    # Cleaning "INV/2026 1" to "INV-2026-1" alone would let one invoice overwrite another
+    # vendor bill of the same vendor in the ERP.
+    plain = netsuite.external_id("V1", "INV-2026-1", credit=False)
+    slashed = netsuite.external_id("V1", "INV/2026 1", credit=False)
+    spaced = netsuite.external_id("V1", "INV 2026/1", credit=False)
+    assert len({plain, slashed, spaced}) == 3
+    assert slashed.startswith("inv-V1-INV-2026-1_")
+    assert slashed == netsuite.external_id("V1", "INV/2026 1", credit=False)  # stable
+    assert netsuite.external_id("V2", "INV/2026 1", credit=False) != slashed
+    long_a, long_b = "A" * 100 + "1", "A" * 100 + "2"
+    assert netsuite.external_id("V1", long_a, False) != netsuite.external_id("V1", long_b, False)
+    assert all(
+        re.fullmatch(r"[A-Za-z0-9_-]{1,90}", x)
+        for x in (plain, slashed, netsuite.external_id("V1", long_a, False))
+    )
