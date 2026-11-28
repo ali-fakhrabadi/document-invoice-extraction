@@ -264,3 +264,6 @@ window or the vendor only in the footer; the prompt rule did not fix that, so ph
 - Walkthrough recording script (`e2e/record_demo.py`, `scripts/record-demo.sh`). The first
   recording stopped at the second scene: the shared model host had rebooted and its model
   server had not come back, so the demo invoice failed with "model endpoint unreachable".
+  After the model server was started again the whole recording was re-run (the invoice was
+  accepted automatically) and joined into a 78 s video
+  ([video-recording-notes.md](demo/video-recording-notes.md)).

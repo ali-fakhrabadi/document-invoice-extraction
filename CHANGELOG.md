@@ -5,7 +5,8 @@
 - Document and review-queue tables fit a phone screen.
 - Architecture, limitations and screenshot documents; README with screenshots, architecture
   and a documentation index.
-- Branding images rendered from templates with measured numbers; walkthrough recording script.
+- Branding images rendered from templates with measured numbers; walkthrough recording script
+  and the 78 s walkthrough video.
 
 ## 0.6.0 - phase 6 (unreleased)
 

@@ -91,6 +91,11 @@ Claude and OpenAI providers are implemented and contract-tested but NOT RUN on t
 
 All screenshots and what each one shows: [docs/screenshots.md](docs/screenshots.md).
 
+**Walkthrough video** (78 s, no sound): [10-document-invoice-extraction-demo.mp4](assets/demo/10-document-invoice-extraction-demo.mp4):
+upload, automatic acceptance, a correction in review, a receipt photo, a planted instruction
+and the exports, recorded from the running system
+([how it was made](docs/demo/video-recording-notes.md)).
+
 ## Architecture
 
 ![Architecture](assets/branding/invoice-extraction-architecture.png)
