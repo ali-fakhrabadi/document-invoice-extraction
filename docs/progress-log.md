@@ -267,3 +267,16 @@ window or the vendor only in the footer; the prompt rule did not fix that, so ph
   After the model server was started again the whole recording was re-run (the invoice was
   accepted automatically) and joined into a 78 s video
   ([video-recording-notes.md](demo/video-recording-notes.md)).
+
+## 2026-11-28: phase 8, publishing
+
+- Before the first push the whole history was scanned for secrets (gitleaks, as in CI). It
+  found the access tokens of the load-test runs: k6's `--summary-export` writes `setup()`'s
+  return value, which held the token. They had expired 15 minutes after they were issued on
+  2026-11-27. Redacted in the three summaries, `scripts/loadtest.sh` now removes the token from
+  every new summary, and `.gitleaksignore` lists the three findings in the history with the
+  reason. Gitleaks over the full history then found nothing.
+- Repository created on GitHub, CI green on the first push (backend, frontend, secret scan,
+  containers), then made public with topics and the social preview image.
+- Portfolio item published with the test-split numbers from run 2, the screenshots, the
+  walkthrough video and a link to this repository.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 - phase 8
+
+- Published: public repository, social preview image, portfolio item.
+- Load-test summaries no longer keep the access token from `setup()`; the three earlier
+  summaries are redacted and their history findings listed in `.gitleaksignore`.
+
 ## 0.7.0 - phase 7 (unreleased)
 
 - Document and review-queue tables fit a phone screen.
