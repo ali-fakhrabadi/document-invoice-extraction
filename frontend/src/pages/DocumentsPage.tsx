@@ -160,37 +160,39 @@ export function DocumentsPage() {
       <ErrorNote error={error} />
       {page && page.items.length === 0 && <Empty>No documents yet.</Empty>}
       {page && page.items.length > 0 && (
-        <table className="table">
-          <thead>
-            <tr>
-              <th>Reference</th>
-              <th>File</th>
-              <th>Type</th>
-              <th>Status</th>
-              <th className="num">Pages</th>
-              <th>Received</th>
-            </tr>
-          </thead>
-          <tbody>
-            {page.items.map((d) => (
-              <tr key={d.id}>
-                <td>
-                  <Link to={`/documents/${d.id}`}>{d.reference}</Link>
-                </td>
-                <td className="truncate" title={d.original_filename}>
-                  {d.original_filename}
-                  <span className="muted small"> · {size(d.size_bytes)}</span>
-                </td>
-                <td>{humanize(d.doc_type)}</td>
-                <td>
-                  <Badge value={d.status} />
-                </td>
-                <td className="num">{d.page_count ?? "—"}</td>
-                <td>{formatDate(d.created_at)}</td>
+        <div className="table-wrap">
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th className="wide-only">File</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th className="num wide-only">Pages</th>
+                <th className="wide-only">Received</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {page.items.map((d) => (
+                <tr key={d.id}>
+                  <td>
+                    <Link to={`/documents/${d.id}`}>{d.reference}</Link>
+                  </td>
+                  <td className="truncate wide-only" title={d.original_filename}>
+                    {d.original_filename}
+                    <span className="muted small"> · {size(d.size_bytes)}</span>
+                  </td>
+                  <td>{humanize(d.doc_type)}</td>
+                  <td>
+                    <Badge value={d.status} />
+                  </td>
+                  <td className="num wide-only">{d.page_count ?? "—"}</td>
+                  <td className="wide-only">{formatDate(d.created_at)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       {page && page.total > LIMIT && (
         <nav className="pager" aria-label="Pages">

@@ -1,17 +1,18 @@
 # Invoice and Document Data Extraction
 
+![Invoice and Document Data Extraction](assets/branding/10-document-invoice-extraction-cover.png)
+
 Turn PDF and scanned invoices, receipts and other business documents into validated, structured
 JSON with an LLM: upload, OCR for scans, schema-validated extraction, accounting checks (totals,
 VAT, dates, duplicates, PO match), human review for low-confidence fields, and export or ERP push.
 Independent reference project; synthetic data only.
 
-> **Status: phase 6 of 8.** Everything below is built and tested, and the benchmark on the test
-> split has run twice (before and after the fixes its first run led to): see
-> [docs/benchmark.md](docs/benchmark.md).
-> Documentation and presentation follow; see [the implementation plan](docs/implementation-plan.md)
-> and [the progress log](docs/progress-log.md).
+> **Status: complete reference project.** Built, tested and measured on a two-host lab
+> deployment; the benchmark on the test split ran twice (before and after the fixes its first
+> run led to). How it was built: [the implementation plan](docs/implementation-plan.md) and
+> [the progress log](docs/progress-log.md). What it does not do: [docs/limitations.md](docs/limitations.md).
 
-## What works now
+## What it does
 
 - **Upload** (`POST /api/v1/documents`): PDF, PNG, JPEG or TIFF up to 20 MiB. The type is detected
   from the file's content, never from its name or Content-Type. Files are stored under their
@@ -79,6 +80,25 @@ results in [docs/evaluation/test/](docs/evaluation/test/)):
 
 Claude and OpenAI providers are implemented and contract-tested but NOT RUN on the benchmark.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Review: swapped parties flagged](assets/screenshots/05-swapped-parties-flagged.png) | ![Receipt photo read by OCR](assets/screenshots/07-receipt-photo-ocr.png) |
+| The model took our own company as the vendor; a check sent the invoice to review, with the evidence on the page | A phone photo of a receipt, cropped and deskewed, with a confidence per field |
+| ![Planted instruction ignored](assets/screenshots/09-planted-instruction-ignored.png) | ![Review queue](assets/screenshots/03-review-queue.png) |
+| A planted instruction in the small print was ignored; the document was exported to the webhook and the ERP | The review queue with the reason for every document |
+
+All screenshots and what each one shows: [docs/screenshots.md](docs/screenshots.md).
+
+## Architecture
+
+![Architecture](assets/branding/invoice-extraction-architecture.png)
+
+FastAPI API and a worker that takes each step as a job from PostgreSQL; parsing and OCR in a
+sandboxed child process; the model behind one provider interface; a demo ERP and a signed
+webhook as delivery targets. Details: [docs/architecture.md](docs/architecture.md).
+
 ## Run it
 
 ```bash
@@ -118,10 +138,27 @@ evaluation tests; 5 browser end-to-end tests passed; the load test with no faile
 | `frontend/` | the review screen (React, TypeScript, Vite) behind unprivileged nginx |
 | `deploy/` | PostgreSQL role setup |
 | `evals/` | dataset generator and renderer, the dataset (`evals/dataset/`), the benchmark runner, scoring and OCR quality, their tests |
-| `e2e/` | browser end-to-end tests (Playwright) |
+| `e2e/` | browser end-to-end tests (Playwright) and the walkthrough recording |
 | `loadtest/` | the k6 load test |
-| `scripts/` | secrets, demo users, lock files, checks, smoke test |
-| `docs/` | plan, progress log, deployment, benchmark and raw results, tests, security review |
+| `scripts/` | secrets, demo users, lock files, checks, smoke test, browser tests, load test, demo recording |
+| `docs/` | plan, progress log, architecture, deployment, benchmark and raw results, tests, security review, limitations |
+| `assets/` | screenshots, branding images (rendered from `assets/branding/source/`), the dataset contact sheet |
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [architecture.md](docs/architecture.md) | containers, a document's path, providers |
+| [extraction-pipeline.md](docs/extraction-pipeline.md) | text and OCR, classification, schemas, the model, normalisation and evidence |
+| [validation-and-review.md](docs/validation-and-review.md) | rules, master data, the review decision, review |
+| [exports-and-integrations.md](docs/exports-and-integrations.md) | downloads, webhook, NetSuite adapter, demo ERP, delivery records |
+| [benchmark.md](docs/benchmark.md) | test-split results, both runs, failure analysis |
+| [evaluation-methodology.md](docs/evaluation-methodology.md) | how every metric is defined and scored |
+| [testing.md](docs/testing.md) | test layers, browser tests, load test |
+| [security.md](docs/security.md) | threat model, findings of the review, known limits |
+| [deployment.md](docs/deployment.md) | the two-host lab deployment and its record |
+| [limitations.md](docs/limitations.md) | what it does not do, measured weak spots |
+| [screenshots.md](docs/screenshots.md) | every screenshot, explained |
 
 ## License
 

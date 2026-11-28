@@ -27,37 +27,39 @@ export function ReviewQueuePage() {
       <ErrorNote error={error} />
       {page && page.items.length === 0 && <Empty>Nothing to review.</Empty>}
       {page && page.items.length > 0 && (
-        <table className="table">
-          <thead>
-            <tr>
-              <th>Reference</th>
-              <th>Type</th>
-              <th>Why it is here</th>
-              <th>Received</th>
-            </tr>
-          </thead>
-          <tbody>
-            {page.items.map((item) => (
-              <tr key={item.document.id}>
-                <td>
-                  <Link to={`/documents/${item.document.id}`}>{item.document.reference}</Link>
-                  <div className="muted small truncate">{item.document.original_filename}</div>
-                </td>
-                <td>{humanize(item.document.doc_type)}</td>
-                <td>
-                  <ul className="chips">
-                    {item.reasons.map((r) => (
-                      <li key={r} className={r.startsWith("rule:") ? "chip warn" : "chip"}>
-                        {reasonLabel(r)}
-                      </li>
-                    ))}
-                  </ul>
-                </td>
-                <td>{formatDate(item.document.created_at)}</td>
+        <div className="table-wrap">
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th className="wide-only">Type</th>
+                <th>Why it is here</th>
+                <th className="wide-only">Received</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {page.items.map((item) => (
+                <tr key={item.document.id}>
+                  <td>
+                    <Link to={`/documents/${item.document.id}`}>{item.document.reference}</Link>
+                    <div className="muted small truncate">{item.document.original_filename}</div>
+                  </td>
+                  <td className="wide-only">{humanize(item.document.doc_type)}</td>
+                  <td>
+                    <ul className="chips">
+                      {item.reasons.map((r) => (
+                        <li key={r} className={r.startsWith("rule:") ? "chip warn" : "chip"}>
+                          {reasonLabel(r)}
+                        </li>
+                      ))}
+                    </ul>
+                  </td>
+                  <td className="wide-only">{formatDate(item.document.created_at)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 - phase 7 (unreleased)
+
+- Document and review-queue tables fit a phone screen.
+- Architecture, limitations and screenshot documents; README with screenshots, architecture
+  and a documentation index.
+- Branding images rendered from templates with measured numbers; walkthrough recording script.
+
 ## 0.6.0 - phase 6 (unreleased)
 
 - Benchmark on the test split with the real model (run 1, then run 2 after the fixes below),

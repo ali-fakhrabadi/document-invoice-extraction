@@ -245,3 +245,22 @@ window or the vendor only in the footer; the prompt rule did not fix that, so ph
   merge two invoice numbers that differ only in punctuation (`INV/1` and `INV-1`), so one bill
   could overwrite another (fixed, hashed suffix); the demo ERP seed script was not executable
   in git, which would have failed CI's stack job (fixed).
+
+## 2026-11-28: phase 7, documentation and presentation
+
+- Screenshots of the deployed review screen after test run 2 ([screenshots.md](screenshots.md)).
+  They showed the document and review-queue tables running off a phone screen; fixed (the
+  less important columns hide below 600 px, the tables scroll in place) and redeployed.
+- Branding in the portfolio series style, rendered from HTML templates with the numbers read
+  from the run 2 summary (`assets/branding/source/render.py`): cover, social preview, catalog
+  images, architecture diagram, video cards.
+- New documents: [architecture.md](architecture.md), [limitations.md](limitations.md),
+  [screenshots.md](screenshots.md); the README gained screenshots, the architecture and a
+  documentation index.
+- Found while taking the screenshots, documented and not changed (changing them would alter
+  the measured behaviour after the test runs): a text value found across several lines is
+  highlighted, and its OCR confidence taken, on the first line of the match rather than the
+  line that holds it ([limitations.md](limitations.md#evidence-highlighting)).
+- Walkthrough recording script (`e2e/record_demo.py`, `scripts/record-demo.sh`). The first
+  recording stopped at the second scene: the shared model host had rebooted and its model
+  server had not come back, so the demo invoice failed with "model endpoint unreachable".

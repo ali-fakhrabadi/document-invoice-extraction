@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Architecture</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  html, body { width: 1600px; height: 1200px; }
+  .wrap { position: absolute; inset: 0; padding: 64px 80px 0; }
+  h1 { margin-top: 38px; font-size: 56px; font-weight: 800; letter-spacing: -.03em; }
+  .sub { margin-top: 10px; font-size: 25px; color: var(--muted); }
+  svg { position: absolute; left: 0; top: 0; }
+  .n rect { fill: rgba(17, 29, 51, .97); stroke: #2a3a56; stroke-width: 2; }
+  .n.b rect { stroke: #60a5fa; } .n.t rect { stroke: #2dd4bf; } .n.a rect { stroke: #2dd4bf; fill: rgba(15, 118, 110, .22); }
+  .n.w rect { stroke: #eab308; fill: rgba(234, 179, 8, .10); }
+  .nt { fill: #fff; font: 700 23px "Inter"; }
+  .ns { fill: #9fb0c9; font: 400 17.5px "Inter"; }
+  .lane { fill: #60a5fa; font: 700 19px "JetBrains Mono"; letter-spacing: .1em; }
+  .lane.t { fill: #2dd4bf; }
+  .arrow { stroke: #6f7f99; stroke-width: 3; fill: none; marker-end: url(#a); }
+  .al { fill: #9fb0c9; font: 400 17px "JetBrains Mono"; }
+  .chip rect { fill: rgba(17, 29, 51, .9); stroke: #2a3a56; stroke-width: 2; }
+  .ct { fill: #c9d1d9; font: 500 20px "Inter"; }
+  .ck { fill: #2dd4bf; font: 700 22px "Inter"; }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+  <div class="top"><div class="brand"><i>A</i>ALI F. <span>Invoice &amp; Document Data Extraction</span></div>
+    <div class="kind mono"><i></i>Architecture</div></div>
+  <h1>From a scan or PDF to an ERP record</h1>
+  <p class="sub">A worker takes each step as a job from PostgreSQL; a person sees only the documents a check flags.</p>
+</div>
+<svg width="1600" height="1200" viewBox="0 0 1600 1200">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6f7f99"/></marker></defs>
+
+  <text class="lane" x="80" y="330">1 · READ (SANDBOXED WORKER)</text>
+  <g class="n"><rect x="80" y="350" width="200" height="130" rx="14"/><text class="nt" x="100" y="392">Upload</text><text class="ns" x="100" y="424">PDF · PNG · JPEG</text><text class="ns" x="100" y="450">TIFF, by content</text></g>
+  <g class="n b"><rect x="332" y="350" width="200" height="130" rx="14"/><text class="nt" x="352" y="392">Job queue</text><text class="ns" x="352" y="424">PostgreSQL,</text><text class="ns" x="352" y="450">SKIP LOCKED</text></g>
+  <g class="n"><rect x="584" y="350" width="200" height="130" rx="14"/><text class="nt" x="604" y="392">Inspect</text><text class="ns" x="604" y="424">child process,</text><text class="ns" x="604" y="450">memory/CPU limits</text></g>
+  <g class="n"><rect x="836" y="350" width="200" height="130" rx="14"/><text class="nt" x="856" y="392">Read text</text><text class="ns" x="856" y="424">text layer or</text><text class="ns" x="856" y="450">Tesseract OCR</text></g>
+  <g class="n"><rect x="1088" y="350" width="200" height="130" rx="14"/><text class="nt" x="1108" y="392">Classify</text><text class="ns" x="1108" y="424">invoice, receipt,</text><text class="ns" x="1108" y="450">PO, claim, credit</text></g>
+  <g class="n t"><rect x="1340" y="350" width="200" height="130" rx="14"/><text class="nt" x="1360" y="392">LLM</text><text class="ns" x="1360" y="424">fills the type's</text><text class="ns" x="1360" y="450">JSON schema</text></g>
+  <path class="arrow" d="M280 415 L328 415"/><path class="arrow" d="M532 415 L580 415"/><path class="arrow" d="M784 415 L832 415"/>
+  <path class="arrow" d="M1036 415 L1084 415"/><path class="arrow" d="M1288 415 L1336 415"/>
+  <path class="arrow" d="M1440 480 L1440 560 L46 560 L46 735 L76 735"/>
+  <text class="al" x="560" y="548">Ollama (local) · Claude · OpenAI behind one interface</text>
+
+  <text class="lane t" x="80" y="630">2 · CHECK, DECIDE, DELIVER</text>
+  <g class="n"><rect x="80" y="660" width="190" height="150" rx="14"/><text class="nt" x="98" y="702">Normalise</text><text class="ns" x="98" y="734">dates, amounts,</text><text class="ns" x="98" y="760">VAT IDs, IBANs</text></g>
+  <g class="n"><rect x="291" y="660" width="190" height="150" rx="14"/><text class="nt" x="309" y="702">Evidence</text><text class="ns" x="309" y="734">each value found</text><text class="ns" x="309" y="760">on the page</text></g>
+  <g class="n b"><rect x="502" y="660" width="190" height="150" rx="14"/><text class="nt" x="520" y="702">Rules</text><text class="ns" x="520" y="734">totals, VAT, PO,</text><text class="ns" x="520" y="760">duplicates, IBAN</text></g>
+  <g class="n w"><rect x="713" y="660" width="190" height="150" rx="14"/><text class="nt" x="731" y="702">Review</text><text class="ns" x="731" y="734">only flagged or</text><text class="ns" x="731" y="760">unsure documents</text></g>
+  <g class="n a"><rect x="924" y="660" width="190" height="150" rx="14"/><text class="nt" x="942" y="702">Accepted</text><text class="ns" x="942" y="734">a version per</text><text class="ns" x="942" y="760">correction</text></g>
+  <g class="n"><rect x="1135" y="660" width="190" height="150" rx="14"/><text class="nt" x="1153" y="702">Webhook</text><text class="ns" x="1153" y="734">HMAC-signed,</text><text class="ns" x="1153" y="760">retried</text></g>
+  <g class="n t"><rect x="1346" y="660" width="194" height="150" rx="14"/><text class="nt" x="1364" y="702">ERP push</text><text class="ns" x="1364" y="734">bill or credit,</text><text class="ns" x="1364" y="760">by external ID</text></g>
+  <path class="arrow" d="M270 735 L287 735"/><path class="arrow" d="M481 735 L498 735"/><path class="arrow" d="M692 735 L709 735"/>
+  <path class="arrow" d="M903 735 L920 735"/><path class="arrow" d="M1114 735 L1131 735"/><path class="arrow" d="M1070 810 L1070 838 L1443 838 L1443 814"/>
+  <path class="arrow" d="M597 810 L597 862 L990 862 L990 814"/>
+  <text class="al" x="612" y="890">no finding and confident: accepted directly</text>
+
+  <g class="chip"><rect x="80" y="910" width="700" height="80" rx="14"/><text class="ck" x="104" y="959">✓</text><text class="ct" x="140" y="959">Hostile files parsed in a limited child process</text></g>
+  <g class="chip"><rect x="820" y="910" width="720" height="80" rx="14"/><text class="ck" x="844" y="959">✓</text><text class="ct" x="880" y="959">Document text fenced: planted instructions are data</text></g>
+  <g class="chip"><rect x="80" y="1010" width="700" height="80" rx="14"/><text class="ck" x="104" y="1059">✓</text><text class="ct" x="140" y="1059">Swapped vendor and customer flagged for review</text></g>
+  <g class="chip"><rect x="820" y="1010" width="720" height="80" rx="14"/><text class="ck" x="844" y="1059">✓</text><text class="ct" x="880" y="1059">Every change and model call in the audit log</text></g>
+  <text class="al" x="80" y="1145">Docker Compose · nginx + React · FastAPI · worker · PostgreSQL 17 · demo ERP · Ollama on a second host</text>
+</svg>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Catalog features</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  html, body { width: 1600px; height: 1200px; }
+  .wrap { position: absolute; inset: 0; padding: 72px 88px 0; }
+  h1 { margin-top: 46px; font-size: 64px; line-height: 1.08; font-weight: 800; letter-spacing: -.03em; }
+  .grid { margin-top: 46px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .f { padding: 28px 32px 30px; min-height: 210px; }
+  .f h2 { font-size: 32px; font-weight: 700; letter-spacing: -.01em; display: flex; align-items: center; gap: 16px; }
+  .f h2 i { flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(45, 212, 191, .14); border: 2px solid var(--green2);
+    color: var(--green); display: grid; place-items: center; font-style: normal; font-size: 22px; }
+  .f p { margin-top: 14px; font-size: 24px; line-height: 1.4; color: var(--muted); }
+  .f p b { color: var(--cyan); font-weight: 600; }
+  .foot { position: absolute; left: 88px; bottom: 48px; }
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="dots"></div>
+<div class="wrap">
+  <div class="top"><div class="brand"><i>A</i>ALI F. <span>Python · AI · DevOps · Security</span></div>
+    <div class="kind mono"><i></i>What you get</div></div>
+  <h1>Extraction you can <em>check</em></h1>
+  <div class="grid">
+    <div class="card f"><h2><i>✓</i>Any capture channel</h2><p>Born-digital PDFs, scans, faxes and phone photos; OCR with deskew and cropping. Measured: <b>{{fields}}</b> fields correct on the test set.</p></div>
+    <div class="card f"><h2><i>✓</i>Your fields, as a schema</h2><p>Invoices, credit notes, receipts, purchase orders, claim forms. Model answers that fit the schema at once: <b>{{schema_first_try}}</b>; line-item F1 <b>{{line_f1}}</b>.</p></div>
+    <div class="card f"><h2><i>✓</i>Accounting checks</h2><p>Totals, VAT per rate, VAT ID and IBAN checksums, PO match, changed bank details. Seeded problems found: <b>{{rules}}</b>; duplicates <b>{{duplicates}}</b>.</p></div>
+    <div class="card f"><h2><i>✓</i>Review only where needed</h2><p>Evidence highlighted on the page, corrections kept as versions. Documents that needed a person and got one: <b>{{must_review}}</b>.</p></div>
+    <div class="card f"><h2><i>✓</i>ERP and webhooks</h2><p>Signed webhook and a NetSuite-style record API push, idempotent by external ID, with delivery records and retries.</p></div>
+    <div class="card f"><h2><i>✓</i>Safe with hostile files</h2><p>Sandboxed parsing, fenced prompts, planted instructions ignored: <b>{{injections}}</b>. Local model, or Claude / OpenAI.</p></div>
+  </div>
+</div>
+<p class="foot footnote mono">Figures from the reference project's benchmark: {{documents}} synthetic documents, llama3.1 8B on CPU-only lab machines.</p>
+</body>
+</html>
