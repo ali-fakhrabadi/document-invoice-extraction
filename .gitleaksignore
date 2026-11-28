@@ -1,0 +1,8 @@
+# Access tokens from the load-test runs, written into the k6 summaries by --summary-export
+# (setup() returned them). Each expired 15 minutes after it was issued on 2026-11-27 and belonged
+# to a user of a throwaway stack that was removed right after the run; the lab stack is reachable
+# only on a private network. Redacted in the files since; the test script now removes the token
+# from every new summary (scripts/loadtest.sh).
+495e1a6e2919151ac5827ce8c90dd667c9b276b5:docs/evaluation/loadtest/k6-run1-summary.json:jwt:36
+495e1a6e2919151ac5827ce8c90dd667c9b276b5:docs/evaluation/loadtest/k6-run2-summary.json:jwt:36
+495e1a6e2919151ac5827ce8c90dd667c9b276b5:docs/evaluation/loadtest/k6-run3-api2cpu-summary.json:jwt:209
