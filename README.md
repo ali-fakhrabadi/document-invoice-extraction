@@ -1,11 +1,13 @@
 # Invoice and Document Data Extraction
 
-![Invoice and Document Data Extraction](assets/branding/10-document-invoice-extraction-cover.png)
-
 Turn PDF and scanned invoices, receipts and other business documents into validated, structured
 JSON with an LLM: upload, OCR for scans, schema-validated extraction, accounting checks (totals,
 VAT, dates, duplicates, PO match), human review for low-confidence fields, and export or ERP push.
 Independent reference project; synthetic data only.
+
+![Upload, OCR and LLM extraction, checks, automatic acceptance and the review queue, recorded from the running system](assets/demo/10-document-invoice-extraction-demo.gif)
+
+*18 s excerpt at 1.5x speed. Full walkthrough: [video (78 s)](assets/demo/10-document-invoice-extraction-demo.mp4).*
 
 > **Status: complete reference project.** Built, tested and measured on a two-host lab
 > deployment; the benchmark on the test split ran twice (before and after the fixes its first
