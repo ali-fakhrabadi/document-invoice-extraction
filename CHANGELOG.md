@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 - 2026-12-10
+
+- First tagged release. No code changes since 0.8.0.
+- Demo GIF at the top of the README, cut from the walkthrough video.
+- Contributing guide, issue templates and private vulnerability reporting.
+
 ## 0.8.0 - phase 8
 
 - Published: public repository, social preview image, portfolio item.
